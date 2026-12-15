@@ -30,11 +30,12 @@ button,input,select{font:inherit}
 /* header */
 header{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--bg)}
 :root header{background:light-dark(#161a22,#0c0e12);color:#fff}
-.top{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px Archivo,sans-serif;color:#fff}
 .logo svg{width:34px;height:34px}
-nav{display:flex;gap:2px;flex-wrap:nowrap;flex:1;align-items:center}
-nav a{white-space:nowrap;padding:10px 10px;border-radius:8px;text-decoration:none;color:#d9dde6;font-weight:600;font-size:15.5px;min-height:44px;display:flex;align-items:center}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:1340px;margin:0 auto;padding:8px max(5vw,16px)}
+.row2{background:light-dark(#232833,#171a21);border-top:1px solid #ffffff14}
+nav a{padding:8px 10px;border-radius:8px;text-decoration:none;color:#e4e7ee;font:700 clamp(15px,1.6vw,18px) Archivo,sans-serif;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;background:#ffffff0d}
 nav a:hover{background:#ffffff14;color:#fff}
 nav a.on{background:var(--red);color:#fff}
 .tools{display:flex;gap:8px;align-items:center}
@@ -45,7 +46,7 @@ nav a.on{background:var(--red);color:#fff}
 .sbtn{background:none;border:1px solid #ffffff33;color:#fff;border-radius:8px;width:44px;height:42px;display:grid;place-items:center;cursor:pointer}
 .results input{width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px;margin-bottom:4px}
 .logo{flex:none}
-@media(max-width:1240px){.top{flex-wrap:wrap}.menu{display:block;margin-left:auto}nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;order:5}nav.open{display:flex}}
+@media(max-width:440px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .proto{background:var(--brass);color:#1a1400;font-size:14px;text-align:center;padding:5px 16px;font-weight:600}
 
 /* hero */
@@ -174,10 +175,7 @@ footer a:hover{color:#fff}
 .results button{display:block;width:100%;text-align:start;background:none;border:0;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--ink)}
 .results button:hover{background:var(--panel)}
 .results small{display:block;color:var(--soft);font-size:13px}
-.grp{display:flex;flex-wrap:nowrap;gap:2px}
-.grp.lib{margin-left:10px;padding-left:10px;border-left:1px solid #ffffff2e}
 
-@media(max-width:1240px){.grp{flex-direction:column}.grp.lib{margin:6px 0 0;padding:6px 0 0;border-left:0;border-top:1px solid #ffffff2e}}
 .doors{display:grid;gap:16px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .door{color:#fff;text-decoration:none;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:6px;min-height:220px;transition:transform .15s}
 .door:hover{transform:translateY(-3px)}
@@ -211,13 +209,12 @@ footer a:hover{color:#fff}
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#b3172b"/><path d="M8 24h14l8-8v16l-8-6H8z" fill="#efb320"/><circle cx="12" cy="24" r="3" fill="#fff"/><path d="M20 12h4v6h-4z" fill="#fff"/></svg>
       Bandroom
     </a>
-    <button class="menu" id="menu" aria-expanded="false">Menu</button>
-    <nav id="nav"></nav>
     <div class="tools">
       <div class="search"><button class="sbtn" id="sbtn" aria-label="Zoeken" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><div class="results" id="res"><input id="q" type="search" placeholder="Zoeken" aria-label="Zoeken" autocomplete="off"><div id="hits"></div></div></div>
       <select class="lang" id="lang" aria-label="Taal"></select>
     </div>
   </div>
+  <div class="row2"><nav id="nav" aria-label="Doelgroepen"></nav></div>
 </header>
 <main id="main"></main>
 <footer class="band">
@@ -682,10 +679,9 @@ function chrome(){
 function route(){
  let h=location.hash.slice(1);if(!V[h])h='home';
  const ln=k=>`<a href="#${k}" class="${k===h?'on':''}">${esc(u().nav[k])}</a>`;
- $('#nav').innerHTML=`<span class="grp">${USR.map(ln).join('')}</span><span class="grp lib">${LIB.map(ln).join('')}</span>`;
+ $('#nav').innerHTML=USR.map(ln).join('');
  $('#main').innerHTML=V[h]();
  if(h==='tutor'&&pendingQ){$('#askq').value=pendingQ;pendingQ=''}
- $('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
  document.title='Bandroom · '+u().nav[h];
 }
 function rerender(keepScroll){const y=scrollY;route();if(keepScroll)scrollTo(0,y)}
@@ -708,7 +704,6 @@ document.addEventListener('submit',e=>{if(e.target.id==='ask'){e.preventDefault(
  const b=document.createElement('div');b.className='m a';b.textContent=L==='nl'?'In de echte site antwoordt de assistent hier, met links naar de lessen en klankvoorbeelden die bij je vraag passen.':'On the real site the assistant answers here, with links to the lessons and sound models that fit your question.';m.append(b);$('#askq').value=''}});
 $('#lang').addEventListener('change',e=>{L=e.target.value;try{localStorage.setItem('br-lang',L)}catch(x){}chrome();rerender(true)});
 $('#sbtn').addEventListener('click',()=>{const r=$('#res');const o=!r.classList.contains('show');r.classList.toggle('show',o);$('#sbtn').setAttribute('aria-expanded',o);if(o)$('#q').focus()});
-$('#menu').addEventListener('click',()=>{const n=$('#nav');n.classList.toggle('open');$('#menu').setAttribute('aria-expanded',n.classList.contains('open'))});
 $('#q').addEventListener('input',()=>{const q=$('#q').value.trim().toLowerCase();const r=$('#hits');if(q.length<2){r.innerHTML='';return}
  const hits=index().filter(x=>x.n.toLowerCase().includes(q)).slice(0,8);
  r.innerHTML=hits.length?hits.map(x=>`<button data-go="${x.k}" >${esc(x.n)}<small>${esc(u().nav[x.k])}</small></button>`).join(''):`<div style="padding:10px 12px">${esc(u().noRes)}</div>`;
