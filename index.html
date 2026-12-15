@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bandroom prototype</title>
-<meta name="claude:search" content="Includes a vision page and a science page with the papers behind it. Clickable prototype of Bandroom, a free learning website for wind and brass band players, teachers and conductors. The home page opens with four entries, play-along, sound models, theory and AI assistant, next to the illustration. A menu row leads to pages per group, beginners, returners, seniors and teachers, each with a start plan, steps and questions. In Dutch or English. Red and brass colours with an illustrated living room where a player plays along with a band on the TV.">
+<meta name="claude:search" content="Includes a vision page and a science page with the papers behind it. Clickable prototype of Bandroom, a free learning website for wind and brass band players, teachers and conductors. The home page opens with four entries, play-along, sound models, theory and AI assistant, next to the illustration. A menu row leads to pages per life stage, from primary school to retirement, plus teachers; each shows what matters at that stage, a start plan for beginners, returners or experienced players, steps and questions. In Dutch or English. Red and brass colours with an illustrated living room where a player plays along with a band on the TV.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -34,9 +34,9 @@ header{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--bg)}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 28px Archivo,sans-serif;color:#fff}
 .logo svg{width:42px!important;height:42px!important}
 .logo svg{width:34px;height:34px}
-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:1340px;margin:0 auto;padding:8px max(5vw,16px)}
+nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:1340px;margin:0 auto;padding:8px max(5vw,16px)}
 .row2{background:light-dark(#232833,#171a21);border-top:1px solid #ffffff14}
-nav a{padding:8px 10px;border-radius:8px;text-decoration:none;color:#e4e7ee;font:700 clamp(15px,1.6vw,18px) Archivo,sans-serif;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;background:#ffffff0d}
+nav a{padding:8px 10px;border-radius:8px;text-decoration:none;color:#e4e7ee;font:700 clamp(14px,1.25vw,17px)/1.15 Archivo,sans-serif;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;background:#ffffff0d}
 nav a:hover{background:#ffffff14;color:#fff}
 nav a.on{background:var(--red);color:#fff}
 .tools{display:flex;gap:8px;align-items:center}
@@ -77,7 +77,12 @@ nav a.on{background:var(--red);color:#fff}
 .search input{width:min(60vw,280px);min-height:40px;border-radius:8px;border:1px solid #ffffff33;background:#ffffff12;color:#fff;padding:0 12px 0 36px;font-size:16px}
 .search input::placeholder{color:#aab1bf}
 .logo{flex:none}
-@media(max-width:440px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:560px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.themes{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:16px}
+.themes div{border-top:3px solid var(--red);padding-top:10px}
+.themes b{display:block;font:700 19px Archivo,sans-serif;margin-bottom:4px}
+.themes span{color:var(--soft);font-size:16px}
+.uhead .age{font-weight:700;color:#fff;margin:0 0 6px}
 .proto{background:var(--brass);color:#1a1400;font-size:14px;text-align:center;padding:5px 16px;font-weight:600}
 
 /* hero */
@@ -275,11 +280,11 @@ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 
 const UI={
 nl:{proto:'Prototype van bandroom.eu. Alle inhoud is voorbeeldinhoud.',search:'Zoeken',noRes:'Niets gevonden',
-nav:{home:'Home',beginners:'Beginners',herintreders:'Herintreders',senioren:'Senioren',docenten:'Docenten',klank:'Klankvoorbeelden',meespelen:'Meespelen',leren:'Theorie',tutor:'AI-assistent',over:'Visie',wetenschap:'Wetenschap'},
+nav:{home:'Home',basisschool:'Basisschool',middelbaar:'Middelbare school',student:'Student',volwassen:'Volwassen',kindergroot:'Kinderen groot',pensioen:'Pensioen',docenten:'Docenten',klank:'Klankvoorbeelden',meespelen:'Meespelen',leren:'Theorie',tutor:'AI-assistent',over:'Visie',wetenschap:'Wetenschap'},
 toastPlay:'In de echte site start hier de video op YouTube.',toastLesson:'In de echte site opent hier de les: video, uitleg en een korte zelftoets.',
 soon:'Binnenkort',all:'Alles',min:'min'},
 en:{proto:'Prototype of bandroom.eu. All content is sample content.',search:'Search',noRes:'Nothing found',
-nav:{home:'Home',beginners:'Beginners',herintreders:'Returners',senioren:'Seniors',docenten:'Teachers',klank:'Sound models',meespelen:'Play along',leren:'Theory',tutor:'AI assistant',over:'Vision',wetenschap:'Science'},
+nav:{home:'Home',basisschool:'Primary school',middelbaar:'Secondary school',student:'Student',volwassen:'Adult',kindergroot:'Kids grown up',pensioen:'Retired',docenten:'Teachers',klank:'Sound models',meespelen:'Play along',leren:'Theory',tutor:'AI assistant',over:'Vision',wetenschap:'Science'},
 toastPlay:'On the real site this starts the video on YouTube.',toastLesson:'On the real site this opens the lesson: video, explanation and a short self-check.',
 soon:'Coming soon',all:'All',min:'min'}
 };
@@ -591,34 +596,109 @@ V.leren=()=>{const nl=L==='nl';return head('leren',
 `<section class="band"><div class="wrap">${tabs2('leren')}<div class="topics">${TOPICS.map((tp,i)=>`<div class="topic"><h3><i>${i+1}</i>${esc(t(tp.n))}</h3><ul>${tp.l.map(([n,m])=>`<li><button data-lesson>${esc(t(n))}</button><span>${m} ${u().min}</span></li>`).join('')}</ul>${tp.r?`<a class="more" href="${JK+tp.r[1]}" target="_blank" rel="noopener">${nl?'Verder lezen':'Read more'}: ${esc(tp.r[0])}</a>`:''}</div>`).join('')}</div>
 <p class="note">${nl?'Voorbeeldtitels.':'Sample titles.'}</p></div></section>`};
 
-let tab={beginners:0};
-const userPage=id=>()=>{const nl=L==='nl';const U=USERS[id];const ti=tab[id]||0;const w=WHO.find(x=>x.id===U.tabs[ti].w);return `
-<section class="uhead band" style="background:${U.c}"><div class="wrap">
- <div class="crumb"><a href="#home">Bandroom</a> / ${esc(t(U.h))}</div>
- <div class="uh"><span class="big">${ICON[U.ic]}</span><div><h1>${esc(t(U.h))}</h1><p>${esc(t(U.lead))}</p></div></div>
+const PH={
+basisschool:{ic:'seed',c:'#b3172b',age:{nl:'ongeveer 6 tot 12 jaar',en:'about 6 to 12'},h:{nl:'Basisschool',en:'Primary school'},
+ lead:{nl:'Spelenderwijs leren, elke dag een paar minuten, met ouders die meekijken en meeluisteren.',en:'Learning through play, a few minutes a day, with parents who watch and listen along.'},
+ pl:{b:'jong',h:'jong',g:'tiener'},
+ th:[[{nl:'Ouders',en:'Parents'},{nl:'Je hoeft geen muziek te kennen om te helpen: zet de play-along op de tv en luister mee.',en:'You don\'t need to know music to help: put the play-along on the TV and listen along.'}],
+  [{nl:'Kort en vaak',en:'Short and often'},{nl:'Vijf tot tien minuten per dag werkt beter dan één lange sessie per week.',en:'Five to ten minutes a day works better than one long weekly session.'}],
+  [{nl:'Een instrument kiezen en huren',en:'Choosing and renting an instrument'},{nl:'Wat past bij een kind, en waarom huren via de vereniging vaak slim is.',en:'What suits a child, and why renting through the band is often smart.'}],
+  [{nl:'Samen spelen',en:'Playing together'},{nl:'Het opleidingsorkest is de eerste stap. Thuis meespelen maakt die stap kleiner.',en:'The training band is the first step. Playing along at home makes it smaller.'}],
+  [{nl:'Plezier',en:'Fun'},{nl:'Muziek die het kind zelf leuk vindt, van kinderliedjes tot pop.',en:'Music the child enjoys, from children\'s songs to pop.'}]],
+ faq:[[{nl:'Hoe help ik mijn kind als ik zelf geen muziek ken?',en:'How do I help if I don\'t know music?'},{nl:'Luister mee en vraag of het lijkt op het klankvoorbeeld. Kort en vaak, en vooral met plezier.',en:'Listen along and ask whether it sounds like the model. Short and often, and above all for fun.'}],
+  [{nl:'Op welke leeftijd kan mijn kind beginnen?',en:'At what age can my child start?'},{nl:'Veel kinderen beginnen rond hun achtste. Overleg met de docent welk instrument past.',en:'Many children start around eight. Ask the teacher which instrument suits.'}],
+  [{nl:'Mijn kind wil niet oefenen. Wat nu?',en:'My child won\'t practise. What now?'},{nl:'Maak het klein en leuk: één play-along per dag, met muziek die je kind kiest.',en:'Make it small and fun: one play-along a day, with music your child picks.'}]],
+ ask:{nl:['Hoe houd ik het oefenen leuk?','Welk instrument past bij mijn kind?','Wat is een klankvoorbeeld?'],en:['How do I keep practice fun?','Which instrument suits my child?','What is a sound model?']}},
+middelbaar:{ic:'listen',c:'#1c3a5a',age:{nl:'ongeveer 12 tot 18 jaar',en:'about 12 to 18'},h:{nl:'Middelbare school',en:'Secondary school'},
+ lead:{nl:'School, sport, vrienden en muziek: met slim oefenen en muziek die je zelf kiest blijf je groeien, ook met weinig tijd.',en:'School, sport, friends and music: with smart practice and music you choose, you keep growing, even with little time.'},
+ pl:{b:'tiener',h:'terug',g:'ervaren'},
+ th:[[{nl:'Druk, druk, druk',en:'Busy, busy, busy'},{nl:'Meer bereiken in minder tijd: kort, gericht en met een klankvoorbeeld.',en:'Achieve more in less time: short, focused and with a sound model.'}],
+  [{nl:'Je eigen muziek',en:'Your own music'},{nl:'Pop met de originele clip, naast het orkestrepertoire.',en:'Pop with the original clip, next to band repertoire.'}],
+  [{nl:'Een beugel',en:'Braces'},{nl:'Hoe je doorspeelt met een beugel, en wat je de eerste weken kunt verwachten.',en:'How to keep playing with braces, and what to expect in the first weeks.'}],
+  [{nl:'Examens',en:'Exams'},{nl:'Voorbereiden op de HaFaBra-examens A, B en C.',en:'Preparing for the HaFaBra exams A, B and C.'}],
+  [{nl:'Blijven of stoppen',en:'Stay or stop'},{nl:'Rond deze leeftijd stoppen veel spelers. Wat helpt om het leuk te houden.',en:'Many players stop at this age. What helps keep it fun.'}]],
+ faq:[[{nl:'Ik heb bijna geen tijd. Heeft oefenen dan zin?',en:'I hardly have time. Is practising worth it?'},{nl:'Ja. Tien minuten gericht oefenen met een klankvoorbeeld levert meer op dan een uur zonder doel.',en:'Yes. Ten focused minutes with a sound model achieve more than an hour without a goal.'}],
+  [{nl:'Ik krijg een beugel. Kan ik blijven spelen?',en:'I\'m getting braces. Can I keep playing?'},{nl:'Meestal wel. De eerste weken zijn wennen; begin weer kort en vaak, en geef je lippen tijd.',en:'Usually yes. The first weeks take getting used to; start again short and often, and give your lips time.'}],
+  [{nl:'Hoe bereid ik examen A of B voor?',en:'How do I prepare for exam A or B?'},{nl:'Combineer de theorielessen met Earz en speel de examenstukken eerst mee met het voorbeeld.',en:'Combine the theory lessons with Earz and play the exam pieces along with the model first.'}]],
+ ask:{nl:['Hoe speel ik met een beugel?','Welke pop kan ik spelen?','Hoe bereid ik examen B voor?'],en:['How do I play with braces?','Which pop songs can I play?','How do I prepare for exam B?']}},
+student:{ic:'learn',c:'#5b2a6e',age:{nl:'ongeveer 18 tot 25 jaar',en:'about 18 to 25'},h:{nl:'Student',en:'Student'},
+ lead:{nl:'Nieuwe stad, nieuw ritme. Blijf spelen tijdens je studie: met een studentenorkest, stil oefenen op je kamer en play-alongs als je eigen orkest er even niet is.',en:'New city, new rhythm. Keep playing while you study: with a student band, quiet practice in your room and play-alongs when your own band is far away.'},
+ pl:{b:'laat',h:'terug',g:'ervaren'},
+ th:[[{nl:'Verhuizen',en:'Moving'},{nl:'Een orkest vinden in je studiestad, of op afstand lid blijven.',en:'Finding a band in your new city, or staying a member from afar.'}],
+  [{nl:'Oefenen op je kamer',en:'Practising in your room'},{nl:'Stil oefenen met een demper, en wanneer dat wel en niet werkt.',en:'Quiet practice with a mute, and when it does and doesn\'t work.'}],
+  [{nl:'Weinig geld',en:'Little money'},{nl:'Alles op Bandroom is gratis. Wat je verder echt nodig hebt.',en:'Everything on Bandroom is free. What else you really need.'}],
+  [{nl:'Nieuwe muziek',en:'New music'},{nl:'Bigband, popband, studentenorkest: andere stijlen proberen.',en:'Big band, pop band, student band: trying other styles.'}]],
+ faq:[[{nl:'Ik kan op mijn kamer niet hard spelen. Wat nu?',en:'I can\'t play loud in my room. What now?'},{nl:'Gebruik een oefendemper voor korte sessies, en speel in het orkest of een oefenruimte op volle sterkte.',en:'Use a practice mute for short sessions, and play full out in the band or a practice room.'}],
+  [{nl:'Hoe vind ik een orkest in mijn studiestad?',en:'How do I find a band in my new city?'},{nl:'Veel steden hebben studentenorkesten en verenigingen die graag nieuwe spelers zien. Vraag rond en speel een repetitie mee.',en:'Many cities have student bands and local bands happy to welcome new players. Ask around and join a rehearsal.'}],
+  [{nl:'Ik speel minder dan vroeger. Ga ik achteruit?',en:'I play less than before. Am I getting worse?'},{nl:'Een beetje misschien, maar het komt snel terug. Kort en vaak houdt je op peil.',en:'Maybe a little, but it comes back quickly. Short and often keeps you in shape.'}]],
+ ask:{nl:['Werkt een oefendemper goed?','Hoe blijf ik in vorm met weinig tijd?','Hoe speel ik in een bigband?'],en:['Does a practice mute work?','How do I stay in shape with little time?','How do I play in a big band?']}},
+volwassen:{ic:'along',c:'#0f5c5c',age:{nl:'ongeveer 25 tot 50 jaar',en:'about 25 to 50'},h:{nl:'Volwassen',en:'Adult'},
+ lead:{nl:'Werk, gezin en weinig vrije tijd. Of je nu begint, terugkomt of al jaren speelt: korte, slimme sessies passen in elk leven.',en:'Work, family and little free time. Whether you start, return or have played for years: short, smart sessions fit any life.'},
+ pl:{b:'laat',h:'terug',g:'ervaren'},
+ th:[[{nl:'Tijd',en:'Time'},{nl:'Tien minuten per dag, op het moment dat het jou uitkomt.',en:'Ten minutes a day, whenever it suits you.'}],
+  [{nl:'Laat beginnen',en:'Starting late'},{nl:'Volwassenen leren anders en begrijpen vaak sneller waarom iets werkt.',en:'Adults learn differently and often grasp faster why something works.'}],
+  [{nl:'Terugkomen',en:'Coming back'},{nl:'Een rustig plan voor de eerste acht weken.',en:'A calm plan for the first eight weeks.'}],
+  [{nl:'Samen met je kind',en:'With your child'},{nl:'Samen leren en meespelen, thuis voor de tv.',en:'Learning and playing along together, at home in front of the TV.'}]],
+ faq:[[{nl:'Ben ik niet te oud om te beginnen?',en:'Am I too old to start?'},{nl:'Nee. Je leert op elke leeftijd; volwassenen begrijpen vaak sneller waarom iets werkt.',en:'No. You learn at any age; adults often grasp faster why something works.'}],
+  [{nl:'Hoe pas ik oefenen in een vol leven?',en:'How do I fit practice into a busy life?'},{nl:'Kort en vaak: een paar keer tien minuten, met eerst even luisteren naar het voorbeeld.',en:'Short and often: ten minutes a few times, listening to the model first.'}],
+  [{nl:'Kan ik samen met mijn kind leren?',en:'Can I learn together with my child?'},{nl:'Ja, de play-alongs werken voor jong en oud, en samen oefenen is extra leuk.',en:'Yes, the play-alongs work for young and old, and practising together is extra fun.'}]],
+ ask:{nl:['Hoe begin ik op mijn 35e?','Hoe pak ik het na tien jaar weer op?','Hoe oefen ik met weinig tijd?'],en:['How do I start at 35?','How do I pick it up after ten years?','How do I practise with little time?']}},
+kindergroot:{ic:'back',c:'#8a5a12',age:{nl:'ongeveer 50 tot 67 jaar',en:'about 50 to 67'},h:{nl:'Kinderen groot',en:'Kids grown up'},
+ lead:{nl:'De kinderen zijn de deur uit en er is weer tijd. Het moment om weer te gaan spelen, of om een stap verder te komen.',en:'The kids have left home and there is time again. The moment to start playing again, or to take the next step.'},
+ pl:{b:'laat',h:'terug',g:'ervaren'},
+ th:[[{nl:'Weer tijd',en:'Time again'},{nl:'Een plan om je speeluren goed te besteden.',en:'A plan to spend your playing hours well.'}],
+  [{nl:'Weer beginnen',en:'Starting again'},{nl:'Na jaren weer spelen zonder je lippen te overbelasten.',en:'Playing again after years without overloading your lips.'}],
+  [{nl:'Ambitie',en:'Ambition'},{nl:'Ensembles, solo\'s en een hoger niveau.',en:'Ensembles, solos and a higher level.'}],
+  [{nl:'Je lichaam verandert',en:'Your body changes'},{nl:'Adem, lippen en ogen: wat je merkt en hoe je je oefenen aanpast.',en:'Breath, lips and eyes: what you notice and how to adapt your practice.'}]],
+ faq:[[{nl:'Ik heb twintig jaar niet gespeeld. Kan ik weer beginnen?',en:'I haven\'t played for twenty years. Can I start again?'},{nl:'Ja. Wat je ooit goed leerde, komt meestal snel terug. Vooral je spieren hebben tijd nodig.',en:'Yes. What you once learned well usually comes back quickly. Mostly your muscles need time.'}],
+  [{nl:'Ik wil verder komen. Hoe?',en:'I want to improve. How?'},{nl:'Werk met klankvoorbeelden, neem jezelf op en zoek een docent voor gerichte feedback.',en:'Work with sound models, record yourself and find a teacher for focused feedback.'}],
+  [{nl:'Ik lees de noten minder goed.',en:'I read the notes less well.'},{nl:'Vergroot je bladmuziek of speel van een tablet. Bij de play-alongs staan de noten groot in beeld.',en:'Enlarge your sheet music or read from a tablet. The play-alongs show the notes large on screen.'}]],
+ ask:{nl:['Hoe bouw ik mijn bereik weer op?','Welk ensemble past bij mij?','Hoeveel moet ik oefenen om beter te worden?'],en:['How do I rebuild my range?','Which ensemble suits me?','How much should I practise to improve?']}},
+pensioen:{ic:'heart',c:'#7a3b1d',age:{nl:'vanaf ongeveer 67 jaar',en:'from about 67'},h:{nl:'Pensioen',en:'Retired'},
+ lead:{nl:'Tijd volop. Blijven spelen met plezier: over adem, lippen, gehoor, gebit en ogen, en het orkest als plek om samen te zijn.',en:'Plenty of time. Keep playing with pleasure: about breath, lips, hearing, teeth and eyes, and the band as a place to be together.'},
+ pl:{b:'laat',h:'terug',g:'senior'},
+ th:[[{nl:'Adem en lippen',en:'Breath and lips'},{nl:'Ontspannen ademen, en kort en vaak oefenen met rust ertussen.',en:'Relaxed breathing, and short, frequent practice with rest in between.'}],
+  [{nl:'Gehoor',en:'Hearing'},{nl:'Oordoppen voor musici en een gehoortest.',en:'Musicians\' earplugs and a hearing test.'}],
+  [{nl:'Gebit',en:'Teeth'},{nl:'Spelen met een kroon, brug of prothese.',en:'Playing with a crown, bridge or dentures.'}],
+  [{nl:'Ogen',en:'Eyes'},{nl:'Grote noten op een tablet of op de tv.',en:'Large notes on a tablet or the TV.'}],
+  [{nl:'Samen',en:'Together'},{nl:'Het orkest als sociale plek, en seniorenorkesten overdag.',en:'The band as a social place, and daytime senior bands.'}]],
+ faq:[[{nl:'Kan ik op mijn leeftijd nog beter worden?',en:'Can I still improve at my age?'},{nl:'Ja. Je kunt op elke leeftijd nieuwe vaardigheden leren. Het gaat soms wat langzamer, maar met goed oefenen blijf je vooruitgaan.',en:'Yes. You can learn new skills at any age. It may go a little slower, but with good practice you keep improving.'}],
+  [{nl:'Wat doe ik als mijn gebit verandert?',en:'What if my teeth change?'},{nl:'Vertel je tandarts dat je een blaasinstrument speelt. Geef je lippen na een behandeling tijd om te wennen.',en:'Tell your dentist you play a wind instrument. After treatment, give your lips time to adapt.'}],
+  [{nl:'Ik word sneller moe. Moet ik stoppen?',en:'I tire more quickly. Should I stop?'},{nl:'Nee, pas je oefenen aan: korter, vaker en met meer rust.',en:'No, adapt your practice: shorter, more often and with more rest.'}]],
+ ask:{nl:['Ik ben 72, kan ik nog beginnen?','Hoe warm ik op als ik stijf ben?','Welke oordoppen zijn goed?'],en:['I\'m 72, can I still start?','How do I warm up when I\'m stiff?','Which earplugs are good?']}}
+};
+const LV=[['b',{nl:'Ik begin net',en:'I\'m just starting'}],['h',{nl:'Ik speel weer',en:'I\'m playing again'}],['g',{nl:'Ik speel al jaren',en:'I\'ve played for years'}]];
+let lv='b';
+const phasePage=id=>()=>{const nl=L==='nl';const P=PH[id];const w=WHO.find(x=>x.id===P.pl[lv]);
+ const S=lv==='b'?USERS.beginners:lv==='h'?USERS.herintreders:{ph:{nl:'Je route',en:'Your path'},on:4,steps:STAGES.map((s,i)=>[{nl:'Stap '+(i+1),en:'Step '+(i+1)},s.n,s.d])};
+ return `
+<section class="uhead band" style="background:${P.c}"><div class="wrap">
+ <div class="crumb"><a href="#home">Bandroom</a> / ${esc(t(P.h))}</div>
+ <div class="uh"><span class="big">${ICON[P.ic]}</span><div><h1>${esc(t(P.h))}</h1><p class="age">${esc(t(P.age))}</p><p>${esc(t(P.lead))}</p></div></div>
 </div></section>
 <section class="band"><div class="wrap">
- ${U.tabs.length>1?`<div class="who" role="tablist">${U.tabs.map((x,i)=>`<button class="chip ${i===ti?'on':''}" role="tab" aria-selected="${i===ti}" data-tab="${id}" data-i="${i}">${esc(t(x.n))}</button>`).join('')}</div>`:''}
- <div class="split" style="margin-top:${U.tabs.length>1?26:0}px;align-items:start">
+ <h2>${nl?'Wat speelt er in deze fase':'What matters at this stage'}</h2>
+ <div class="themes">${P.th.map(([a,b])=>`<div><b>${esc(t(a))}</b><span>${esc(t(b))}</span></div>`).join('')}</div>
+</div></section>
+<section class="band panel"><div class="wrap">
+ <div class="who" role="tablist">${LV.map(([k,n])=>`<button class="chip ${k===lv?'on':''}" role="tab" aria-selected="${k===lv}" data-lv="${k}">${esc(t(n))}</button>`).join('')}</div>
+ <div class="split" style="margin-top:26px;align-items:start">
   <div><h2>${nl?'Begin hier':'Start here'}</h2><p class="lead">${esc(t(w.d))}</p>
    <b>${nl?'HaFaBra-niveau':'HaFaBra level'}</b><div class="levels">${['A','B','C','D'].map(x=>`<span class="${x===w.lv?'on':''}">${x}</span>`).join('')}</div></div>
   <ol class="plan">${w.p.map(([k,n,s])=>`<li><span class="k">${esc(t(KIND[k]))}</span><span class="t"><b>${esc(t(n))}</b><small>${esc(t(s))}</small></span><button class="pl2" data-${k==='les'?'lesson':'play'} aria-label="Open">${ICON.play}</button></li>`).join('')}</ol>
  </div>
-</div></section>
-<section class="band panel"><div class="wrap">
- <h2>${esc(t(U.ph))}</h2>
- <div class="steps">${U.steps.map(([a,b,c],i)=>`<div class="${i<U.on?'on':''}"><small>${esc(t(a))}</small><b>${esc(t(b))}</b><span>${esc(t(c))}</span></div>`).join('')}</div>
+ <h2 style="margin-top:36px">${esc(t(S.ph))}</h2>
+ <div class="steps">${S.steps.map(([a,b,c],i)=>`<div class="${i<S.on?'on':''}"><small>${esc(t(a))}</small><b>${esc(t(b))}</b><span>${esc(t(c))}</span></div>`).join('')}</div>
 </div></section>
 <section class="band"><div class="wrap split" style="align-items:start">
  <div><h2>${nl?'Vaak gestelde vragen':'Frequently asked questions'}</h2>
-  <div class="faq">${U.faq.map(([q,a])=>`<details><summary>${esc(t(q))}</summary><p>${esc(t(a))}</p></details>`).join('')}</div></div>
- <div class="askbox"><h2>${nl?'Vraag het de AI-assistent':'Ask the AI assistant'}</h2><p>${nl?'Staat je vraag er niet bij? De assistent antwoordt op elk uur, met de lessen van Bandroom als bron.':'Is your question not listed? The assistant answers at any hour, using Bandroom\'s lessons as its source.'}</p>
-  <div class="sugg">${U.ask[L].map(s=>`<button class="chip" data-ask>${esc(s)}</button>`).join('')}</div></div>
+  <div class="faq">${P.faq.map(([q,a])=>`<details><summary>${esc(t(q))}</summary><p>${esc(t(a))}</p></details>`).join('')}</div></div>
+ <div class="askbox"><h2>${nl?'Vraag het de AI-assistent':'Ask the AI assistant'}</h2><p>${nl?'Staat je vraag er niet bij? De assistent antwoordt op elk uur, met de lessen en artikelen van Bandroom als bron.':'Is your question not listed? The assistant answers at any hour, using Bandroom\'s lessons and articles as its source.'}</p>
+  <div class="sugg">${P.ask[L].map(s=>`<button class="chip" data-ask>${esc(s)}</button>`).join('')}</div></div>
 </div></section>
 <p class="note band" style="padding-block:0 28px">${nl?'Voorbeeldinhoud.':'Sample content.'}</p>`};
-V.beginners=userPage('beginners');
-V.herintreders=userPage('herintreders');
-V.senioren=userPage('senioren');
+Object.keys(PH).forEach(k=>V[k]=phasePage(k));
+
 
 V.tutor=()=>{const nl=L==='nl';return head('tutor',
  nl?'AI-assistent':'AI assistant',
@@ -722,7 +802,7 @@ function index(){const r=[];
  KLANK.forEach(k=>r.push({n:t(k.n)+' · '+t(k.i),k:'klank'}));
  PA.forEach(p=>r.push({n:t(p.n),k:'meespelen'}));
  TOPICS.forEach(tp=>tp.l.forEach(([n])=>r.push({n:t(n),k:'leren'})));
- Object.entries(USERS).forEach(([k,x])=>r.push({n:t(x.h)+' · '+t(x.s),k}));
+ Object.entries(PH).forEach(([k,x])=>r.push({n:t(x.h)+' · '+t(x.age),k}));
 
  TEACH.forEach(x=>r.push({n:t(x.n),k:'docenten'}));
  SCI.forEach(x=>r.push({n:t(x.n),k:'wetenschap'}));
@@ -731,7 +811,7 @@ function index(){const r=[];
 
 /* ---------- shell ---------- */
 let pendingQ='';
-const USR=['beginners','herintreders','senioren','docenten'],LIB=['meespelen','klank','leren','tutor'];
+const USR=['basisschool','middelbaar','student','volwassen','kindergroot','pensioen','docenten'],LIB=['meespelen','klank','leren','tutor'];
 function chrome(){
  document.documentElement.lang=L;
  $('#protobar').textContent=u().proto;
@@ -758,7 +838,7 @@ document.addEventListener('click',e=>{
  const g=e.target.closest('[data-l]');if(g&&!g.disabled){e.preventDefault();L=g.dataset.l;try{localStorage.setItem('br-lang',L)}catch(x){}chrome();rerender(true);return}
  const kf=e.target.closest('[data-kf]');if(kf){klankF=kf.dataset.kf;rerender(true);return}
  const pf=e.target.closest('[data-pf]');if(pf){paF=pf.dataset.pf;rerender(true);return}
- const tb=e.target.closest('[data-tab]');if(tb){tab[tb.dataset.tab]=+tb.dataset.i;rerender(true);return}
+ const lb=e.target.closest('[data-lv]');if(lb){lv=lb.dataset.lv;rerender(true);return}
  const ak=e.target.closest('[data-ask]');if(ak){pendingQ=ak.textContent;location.hash='tutor';return}
  if(e.target.closest('[data-scroll]')){document.querySelector('.doors').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});return}
  const jp=e.target.closest('[data-jump]');if(jp){e.preventDefault();document.getElementById(jp.dataset.jump)?.scrollIntoView({block:'start'});return}
