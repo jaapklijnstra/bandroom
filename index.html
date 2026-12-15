@@ -213,7 +213,7 @@ body.inenv>header,body.inenv>#protobar,body.inenv>footer{display:none}
 }
 .hero.start{min-height:0;display:block;padding-block:clamp(20px,5vw,56px)}
 .hero.start .wrap{display:block;max-width:760px}
-.start .kick{display:flex;align-items:center;gap:12px;font:800 30px Archivo,sans-serif;color:#fff;margin:0 0 14px}.start .kick svg{width:48px;height:48px}
+.start .kick{display:flex;align-items:center;gap:10px;font:800 24px Archivo,sans-serif;color:#fff;margin:0 0 14px}.start .kick svg{width:36px;height:36px}
 .start h1{font:800 clamp(30px,5vw,48px)/1.05 Archivo,sans-serif;margin:6px 0 10px;color:#fff}
 .start .sub{font-size:clamp(16px,2vw,19px);line-height:1.45;color:#ffe9ea;margin:0}
 .steps3{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
@@ -231,17 +231,10 @@ body.inenv>header,body.inenv>#protobar,body.inenv>footer{display:none}
 .gp:hover,.gp:focus-visible{border-color:var(--red)}
 .gp b{font:800 16px/1.15 Archivo,sans-serif}.gp small{grid-column:1;color:var(--soft);font-size:13px;line-height:1.2}
 .gp span{grid-row:1;grid-column:2;color:var(--red);font-size:24px;font-weight:700}
-body.onhome>header,body.onhome>footer{display:none}.hero.start .wrap{display:flex;flex-direction:column;justify-content:flex-start;min-height:calc(100dvh - 2*clamp(20px,5vw,56px))}
-.hero.start .khead{margin-bottom:24px}
-.hero.start .lchips{margin-top:20px}
-.hero.start .steps3{margin-top:32px}
-.start .gpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero.start .wrap>*{width:100%;max-width:760px;margin-left:0;margin-right:0;box-sizing:border-box}.hero.start .wrap{align-items:flex-start;max-width:760px;margin-inline:auto}
-.start .gp{justify-content:space-between;min-height:48px}
-.hero.start .claim{margin-top:36px;margin-bottom:auto}.hero.start .intro{margin-top:auto}
-.khead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.hero.start .khead .kick{margin:0}.hero.start .about{color:var(--soft);font-size:15px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.hero.start .claim{font:700 clamp(19px,2.4vw,24px)/1.3 Archivo,sans-serif;color:var(--red);margin:36px 0 auto}
-
-.start .gp{display:inline-flex;gap:4px;min-height:46px;padding:6px 10px 6px 14px;border-radius:999px}
-.start .gp b{font-size:clamp(13.5px,3.7vw,15px);white-space:nowrap}.start .gp span{font-size:18px}
+body.onhome>header,body.onhome>footer{display:none}.khead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.hero.start .khead .kick{margin:0}.hero.start .about{color:var(--soft);font-size:15px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.hero.start .claim{font:700 clamp(19px,2.4vw,24px)/1.3 Archivo,sans-serif;color:var(--red);margin:44px 0 0}
+.start .gpick{display:flex;flex-wrap:wrap;gap:8px}
+.start .gp{display:inline-flex;gap:8px;min-height:40px;padding:6px 12px 6px 14px;border-radius:999px}
+.start .gp b{font-size:15px}.start .gp span{font-size:18px}
 
 .hero.start{background:var(--bg);color:var(--ink)}
 .hero.start .kick,.hero.start h1{color:var(--ink)}
@@ -411,6 +404,7 @@ footer a:hover{color:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .sweep{animation:sw 6s linear infinite}
 @keyframes sw{from{transform:translateX(0)}to{transform:translateX(-300px)}}
+.hero.start .khead{margin-bottom:28px}.hero.start .lchips{margin-top:24px}.hero.start .steps3{margin-top:40px}.start .gpick{gap:12px}.start .gp{min-height:48px}
 </style>
 </head>
 <body>
@@ -729,8 +723,8 @@ const WEEK=`<svg viewBox="0 0 320 180" aria-hidden="true">
 const V={};
 V.home=()=>{const nl=L==='nl';const grp=[...Object.keys(PH).filter(k=>TH[k]),'docenten'];return `
 <section class="hero start band"><div class="wrap">
- <div class="khead"><p class="kick"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#b3172b"/><path d="M8 24h14l8-8v16l-8-6H8z" fill="#efb320"/><circle cx="12" cy="24" r="3" fill="#fff"/><path d="M20 12h4v6h-4z" fill="#fff"/></svg>Bandroom</p><a class="about" href="#over">${esc(u().nav.over)}</a></div>
  <div class="intro">
+  <div class="khead"><p class="kick"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#b3172b"/><path d="M8 24h14l8-8v16l-8-6H8z" fill="#efb320"/><circle cx="12" cy="24" r="3" fill="#fff"/><path d="M20 12h4v6h-4z" fill="#fff"/></svg>Bandroom</p><a class="about" href="#over">${esc(u().nav.over)}</a></div>
   <h1>${nl?'De leeromgeving voor blazers':'The learning environment for wind players'}</h1>
   <p class="sub">${nl?'Klankvoorbeelden, meespelen, theorie en een AI-assistent.':'Sound models, play-alongs, theory and an AI assistant.'}</p>
   <div class="lchips">${LANGS.filter(([c])=>UI[c]).map(([c])=>`<button class="lchip ${c===L?'on':''}" data-l="${c}">${{nl:'Nederlands',en:'English'}[c]}</button>`).join('')}</div>
