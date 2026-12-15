@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bandroom prototype</title>
-<meta name="claude:search" content="Includes a vision page and a science page with the papers behind it. Clickable prototype of Bandroom, a free learning website for wind and brass band players, teachers and conductors. The home page opens with four entries, play-along, sound models, theory and AI assistant, next to the illustration. A menu row leads to pages per life stage, each with its own look and tone (playful for children, bold for teens, calm with large print for retirees), from primary school to retirement, plus teachers; each shows what matters at that stage, a start plan for beginners, returners or experienced players, steps and questions. In Dutch or English. Red and brass colours with an illustrated living room where a player plays along with a band on the TV.">
+<meta name="claude:search" content="Focused on wind players, starting with brass. Includes a vision page and a science page with the papers behind it. Clickable prototype of Bandroom, a free learning website for wind and brass band players, teachers and conductors. The home page opens with four entries, play-along, sound models, theory and AI assistant, next to the illustration. A menu row leads to pages per life stage, each with its own look and tone (playful for children, bold for teens, calm with large print for retirees), from primary school to retirement, plus teachers; each shows what matters at that stage, a start plan for beginners, returners or experienced players, steps and questions. In Dutch or English. Red and brass colours with an illustrated living room where a player plays along with a band on the TV.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&family=Baloo+2:wght@500;700;800&family=Anton&family=Space+Grotesk:wght@400;500;700&family=Lora:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -339,7 +339,7 @@ const u=()=>UI[L];
 
 /* ---------- data ---------- */
 const FAM=[
-{id:'koper',nl:'Koper',en:'Brass'},{id:'hout',nl:'Hout',en:'Woodwind'},{id:'slag',nl:'Slagwerk',en:'Percussion'}];
+{id:'koper',nl:'Koper',en:'Brass'},{id:'hout',nl:'Hout (eerste voorbeelden)',en:'Woodwind (first examples)'}];
 const KLANK=[
 {f:'koper',i:{nl:'Cornet',en:'Cornet'},n:{nl:'Lange tonen in het middenregister',en:'Long notes in the middle register'},d:{nl:'Hoor hoe een ronde, vrije toon klinkt, en speel hem na.',en:'Hear what a round, free tone sounds like, then copy it.'},m:'2:10',c:'#b3172b'},
 {f:'koper',i:{nl:'Trombone',en:'Trombone'},n:{nl:'Langzame lipbindingen',en:'Slow lip slurs'},d:{nl:'Van toon naar toon zonder de klank te verliezen.',en:'From note to note without losing the sound.'},m:'3:05',c:'#1c3a5a'},
@@ -349,14 +349,12 @@ const KLANK=[
 {f:'koper',i:{nl:'Tuba',en:'Tuba'},n:{nl:'Het fundament: lange lage tonen',en:'The foundation: long low notes'},d:{nl:'Hoe de basis van het orkest klinkt.',en:'What the foundation of the band sounds like.'},m:'2:20',c:'#3b3f48'},
 {f:'hout',i:{nl:'Klarinet',en:'Clarinet'},n:{nl:'Over de breuk',en:'Across the break'},d:{nl:'Soepel van laag naar hoog register.',en:'Smoothly from the low to the high register.'},m:'2:30',c:'#1c3a5a'},
 {f:'hout',i:{nl:'Altsaxofoon',en:'Alto saxophone'},n:{nl:'Aanzet op één toon',en:'Tonguing on one note'},d:{nl:'Licht, kort en precies, in drie tempi.',en:'Light, short and precise, in three tempos.'},m:'1:45',c:'#b3172b'},
-{f:'hout',i:{nl:'Dwarsfluit',en:'Flute'},n:{nl:'Klankkleur in het lage register',en:'Tone colour in the low register'},d:{nl:'Een volle lage fluitklank, zonder ruis.',en:'A full low flute sound, without air noise.'},m:'2:05',c:'#0f6a6a'},
-{f:'slag',i:{nl:'Kleine trom',en:'Snare drum'},n:{nl:'Roffels, langzaam naar snel',en:'Rolls, slow to fast'},d:{nl:'Gelijke slagen, hoor en zie het verschil.',en:'Even strokes: hear and see the difference.'},m:'3:15',c:'#3b3f48'},
-{f:'slag',i:{nl:'Pauken',en:'Timpani'},n:{nl:'Stemmen en laten klinken',en:'Tuning and letting it ring'},d:{nl:'Waar je slaat bepaalt hoe het klinkt.',en:'Where you strike shapes the sound.'},m:'2:45',c:'#8a5a12'}
+{f:'hout',i:{nl:'Dwarsfluit',en:'Flute'},n:{nl:'Klankkleur in het lage register',en:'Tone colour in the low register'},d:{nl:'Een volle lage fluitklank, zonder ruis.',en:'A full low flute sound, without air noise.'},m:'2:05',c:'#0f6a6a'}
 ];
 
 const PA=[
 {g:'koralen',n:{nl:'Rode Boekje: koralen voor cornet',en:'Rode Boekje: chorales for cornet'},d:{nl:'Tien koralen, eerste en tweede stem, met klankvoorbeeld en bladmuziek in beeld.',en:'Ten chorales, first and second voice, with sound model and sheet music on screen.'},m:{nl:'10 video\'s',en:'10 videos'},c:'#b3172b',url:'https://www.youtube.com/playlist?list=PLb0I9lRsMeAocVTSJmUfq7kM0vngYsTQT',real:1},
-{g:'koralen',n:{nl:'Koralen voor de hele bezetting',en:'Chorales for the full band'},d:{nl:'Elk koraal per stem: hoog koper, laag koper, hout, slagwerk.',en:'Each chorale per voice: high brass, low brass, woodwind, percussion.'},m:{nl:'per stem',en:'per voice'},c:'#1c3a5a'},
+{g:'koralen',n:{nl:'Koralen voor de hele bezetting',en:'Chorales for the full band'},d:{nl:'Elk koraal per stem: hoog koper, laag koper, en later ook hout.',en:'Each chorale per voice: high brass, low brass, and later woodwind too.'},m:{nl:'per stem',en:'per voice'},c:'#1c3a5a'},
 {g:'pop',n:{nl:'Pop met de originele clip (WindPlayer)',en:'Pop with the original clip (WindPlayer)'},d:{nl:'De echte muziekvideo, met jouw partij synchroon in beeld en printbare bladmuziek. 16 nummers, voor altsax en trompet.',en:'The real music video, with your part in sync on screen and printable sheet music. 16 songs, for alto sax and trumpet.'},m:{nl:'Bes en Es',en:'Bb and Eb'},c:'#5b2a6e',url:'https://windplayer.nl',real:1,lbl:{nl:'Naar WindPlayer',en:'Go to WindPlayer'}},
 {g:'methode',n:{nl:'Methode-oefeningen, niveau A',en:'Method exercises, level A'},d:{nl:'Eerst het klankvoorbeeld, dan samen, dan alleen met begeleiding.',en:'First the sound model, then together, then alone with backing.'},m:{nl:'24 oefeningen',en:'24 exercises'},c:'#0f6a6a'},
 {g:'orkest',n:{nl:'Concertrepertoire per partij',en:'Concert repertoire per part'},d:{nl:'De dirigent deelt één link: elke speler oefent thuis met de eigen partij.',en:'The conductor shares one link: every player practises their own part at home.'},m:{nl:'per partij',en:'per part'},c:'#8a5a12'},
@@ -609,7 +607,7 @@ V.home=()=>{const nl=L==='nl';return `
  <div>${SCENE.replace('aria-label=""',`aria-label="${nl?'Een speler met cornet speelt thuis mee met een orkest op de tv':'A cornet player at home plays along with a band on the TV'}"`)}</div>
 </div></section>`};
 
-let klankF='all';
+let klankF='koper';
 V.klank=()=>{const nl=L==='nl';const list=KLANK.filter(k=>klankF==='all'||k.f===klankF);return head('klank',
  nl?'Klankvoorbeelden':'Sound models',
  nl?'Je leert een klank door hem vaak te horen. Elk voorbeeld is kort, per instrument, en zo gemaakt dat je hem direct kunt naspelen.':'You learn a sound by hearing it often. Every model is short, per instrument, and made so you can copy it straight away.')+
@@ -864,6 +862,8 @@ V.over=()=>{const nl=L==='nl';const T=(a,b)=>nl?a:b;return head('over',
 
 <h2>2 ${T('De sector','The sector')}</h2>
 <p>${T('Harmonieën, fanfares en brassbands spelen in bijna elke stad en elk dorp van Noordwest-Europa, van Nederland en Vlaanderen tot Duitsland en het Verenigd Koninkrijk. Ze bestaan dankzij spelers die leren spelen en blijven spelen. Bandroom helpt precies daar: tussen de lessen en repetities door, en in de lange zomerstop.','Wind, fanfare and brass bands play in almost every town and village of north-west Europe, from the Netherlands and Flanders to Germany and the United Kingdom. They exist thanks to players who learn to play and keep playing. Bandroom helps exactly there: between lessons and rehearsals, and over the long summer break.')}</p>
+<h3>2.1 ${T('Eerst de blazers, te beginnen met koper','Wind players first, starting with brass')}</h3>
+<p>${T('Bandroom richt zich op blazers. Het begint bij het koper: een groep met een groot aandeel in de amateurorkesten, die veel gemeen heeft, van de lipklep en de akoestiek tot het oefenen en het repertoire. Houtblazers volgen daarna.','Bandroom focuses on wind players. It starts with brass: a group with a large share in amateur bands that has much in common, from the lip valve and acoustics to practice and repertoire. Woodwind follows after that.')}</p>
 
 <h2>3 ${T('De visie: het repetitielokaal thuis','The vision: the band room at home')}</h2>
 <p>${T('Je leert een instrument bespelen door vaak te horen hoe het kan klinken en dat na te doen. Klankvoorbeelden en play-alongs maken dat mogelijk, overal en op elk moment, voor bijna geen kosten. Bandroom bundelt de beste praktijk uit heel Europa, gebaseerd op actuele kennis van akoestiek, motorisch leren en mediagebruik.','You learn an instrument by hearing often how it can sound and copying it. Sound models and play-alongs make that possible anywhere, any time, at almost no cost. Bandroom brings together the best practice from across Europe, based on current knowledge of acoustics, motor learning and media use.')}</p>
@@ -911,7 +911,7 @@ function chrome(){
  $('#q').placeholder=u().search;$('#q').setAttribute('aria-label',u().search);
  $('#lang').innerHTML=LANGS.map(([c,l])=>`<option value="${c}" ${c===L?'selected':''} ${UI[c]?'':'disabled'}>${l}${UI[c]?'':' · '+esc(u().soon)}</option>`).join('');
  const nl=L==='nl';
- $('#foot').innerHTML=`<div><b>Bandroom</b><p>${nl?'Gratis leeromgeving voor harmonie, fanfare en brassband in Noordwest-Europa.':'Free learning environment for wind, fanfare and brass bands in north-west Europe.'}</p><p style="font-size:14px">bandroom.eu · ${esc(u().proto)}</p></div>
+ $('#foot').innerHTML=`<div><b>Bandroom</b><p>${nl?'Gratis leeromgeving voor blazers in harmonie, fanfare en brassband in Noordwest-Europa, te beginnen met koper.':'Free learning environment for wind players in wind, fanfare and brass bands across north-west Europe, starting with brass.'}</p><p style="font-size:14px">bandroom.eu · ${esc(u().proto)}</p></div>
  <div><b>${nl?'Voor wie':'Who for'}</b>${USR.map(k=>`<a href="#${k}">${esc(u().nav[k])}</a>`).join('')}</div>
  <div><b>${nl?'Bibliotheek':'Library'}</b>${[...LIB,'wetenschap','over'].map(k=>`<a href="#${k}">${esc(u().nav[k])}</a>`).join('')}</div>
  <div><b>${nl?'Taal':'Language'}</b>${LANGS.map(([c,l])=>UI[c]?`<a href="#" data-l="${c}">${l==='NL'?'Nederlands':'English'}</a>`:`<a aria-disabled="true" style="opacity:.5">${{DE:'Deutsch',FY:'Frysk',FR:'Français'}[l]} · ${esc(u().soon)}</a>`).join('')}</div>`;
