@@ -718,7 +718,6 @@ V.home=()=>{const nl=L==='nl';const grp=[...Object.keys(PH).filter(k=>TH[k]),'do
  <ol class="steps3">
   <li class="gli"><div><div class="gpick">${grp.map(k=>`<a class="gp" href="#${k}"><b>${esc(u().nav[k])}</b><small>${k==='docenten'?(nl?'en dirigenten':'and conductors'):esc(t(PH[k].age))}</small><span aria-hidden="true">›</span></a>`).join('')}</div></div></li>
  </ol>
- <p class="hlinks"><a href="#over">${esc(u().nav.over)}</a><a href="#wetenschap">${esc(u().nav.wetenschap)}</a></p>
 </div></section>`};
 
 let klankF='all';
