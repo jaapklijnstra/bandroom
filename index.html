@@ -53,10 +53,16 @@ nav a.on{background:var(--red);color:#fff}
 .sci{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
 .sci article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .sci .k{font-size:13px;font-weight:700;background:var(--panel);border-radius:6px;padding:3px 8px;color:var(--soft)}
-.sci small{color:var(--soft);font-size:15px}
 .sci p{color:var(--soft);font-size:16px;margin:0 0 6px}
-.sci .btn{margin-top:auto;min-height:44px;font-size:16px}
-.sci .soon{margin-top:auto;font-weight:700;color:var(--red);font-size:15px}
+.sci .btn{min-height:44px;font-size:16px}
+.jump{display:flex;gap:8px;margin:0 0 10px;padding-bottom:4px}
+.jump a{flex:none;text-decoration:none;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;display:flex;align-items:center}
+.jump a:hover{border-color:var(--red);color:var(--red)}
+.sg{margin-top:clamp(28px,4vw,48px);scroll-margin-top:230px}
+.sg .lead{margin-bottom:16px}
+.sci .btns{margin-top:auto}
+.more{display:block;margin-top:12px;font-weight:700;color:var(--red);text-decoration:none}
+.more:hover{text-decoration:underline}
 .doc{max-width:860px}
 .doc h2{margin-top:1.4em}.doc h2:first-child{margin-top:0}
 .doc h3{margin-top:1.1em}
@@ -312,10 +318,10 @@ const PA=[
 const PAG=[{id:'koralen',nl:'Koralen en gezangen',en:'Chorales and hymns'},{id:'pop',nl:'Pop',en:'Pop'},{id:'methode',nl:'Methode',en:'Method'},{id:'orkest',nl:'Orkestrepertoire',en:'Band repertoire'},{id:'zomer',nl:'Zomer',en:'Summer'}];
 
 const TOPICS=[
-{n:{nl:'Klank en luisteren',en:'Sound and listening'},l:[[{nl:'Waarom eerst luisteren, dan spelen',en:'Why listen first, then play'},3],[{nl:'Voorbeelduren: hoeveel luister jij?',en:'Model hours: how much do you listen?'},4],[{nl:'Neem jezelf op en vergelijk',en:'Record yourself and compare'},5]]},
-{n:{nl:'Speeltechniek',en:'Playing technique'},l:[[{nl:'Ademen zonder te forceren',en:'Breathing without forcing'},4],[{nl:'De lippen als klep',en:'The lips as a valve'},5],[{nl:'Tong en aanzet',en:'Tongue and attack'},3]]},
-{n:{nl:'Slim oefenen',en:'Practising well'},l:[[{nl:'Kort en vaak werkt beter dan lang',en:'Short and often beats long'},3],[{nl:'Afwisselen in je oefensessie',en:'Mixing it up in a practice session'},4],[{nl:'Rust en slaap horen bij leren',en:'Rest and sleep are part of learning'},3]]},
-{n:{nl:'Hoe geluid werkt',en:'How sound works'},l:[[{nl:'Resonantie: waarom een toon vastklikt',en:'Resonance: why a note slots in'},5],[{nl:'Zuiver spelen in de zaal',en:'Playing in tune in the room'},4],[{nl:'Wat een mondstuk wel en niet doet',en:'What a mouthpiece does and doesn\'t do'},4]]},
+{r:['Exposure to Musical Models','exposure-to-musical-models'],n:{nl:'Klank en luisteren',en:'Sound and listening'},l:[[{nl:'Waarom eerst luisteren, dan spelen',en:'Why listen first, then play'},3],[{nl:'Voorbeelduren: hoeveel luister jij?',en:'Model hours: how much do you listen?'},4],[{nl:'Neem jezelf op en vergelijk',en:'Record yourself and compare'},5]]},
+{r:['The Lip-Reed Valve','the-lip-reed-valve'],n:{nl:'Speeltechniek',en:'Playing technique'},l:[[{nl:'Ademen zonder te forceren',en:'Breathing without forcing'},4],[{nl:'De lippen als klep',en:'The lips as a valve'},5],[{nl:'Tong en aanzet',en:'Tongue and attack'},3]]},
+{r:['How Long Does It Take to Learn a Brass Instrument?','brass-learning-calculator'],n:{nl:'Slim oefenen',en:'Practising well'},l:[[{nl:'Kort en vaak werkt beter dan lang',en:'Short and often beats long'},3],[{nl:'Afwisselen in je oefensessie',en:'Mixing it up in a practice session'},4],[{nl:'Rust en slaap horen bij leren',en:'Rest and sleep are part of learning'},3]]},
+{r:['Resonance, Impedance and Slotting','resonance-impedance-and-slotting'],n:{nl:'Hoe geluid werkt',en:'How sound works'},l:[[{nl:'Resonantie: waarom een toon vastklikt',en:'Resonance: why a note slots in'},5],[{nl:'Zuiver spelen in de zaal',en:'Playing in tune in the room'},4],[{nl:'Wat een mondstuk wel en niet doet',en:'What a mouthpiece does and doesn\'t do'},4]]},
 {n:{nl:'Theorie en gehoor',en:'Theory and ear training'},l:[[{nl:'Ritmes lezen in vijf stappen',en:'Reading rhythms in five steps'},5],[{nl:'Intervallen herkennen',en:'Recognising intervals'},4],[{nl:'Voorbereiden op het HaFaBra-examen A',en:'Preparing for HaFaBra exam A'},5]]},
 {n:{nl:'Samenspel',en:'Playing together'},l:[[{nl:'Blend: opgaan in je groep',en:'Blend: merging with your section'},4],[{nl:'Balans in het orkest',en:'Balance in the band'},3],[{nl:'De dirigent volgen',en:'Following the conductor'},3]]},
 {n:{nl:'Repertoire en stijl',en:'Repertoire and style'},l:[[{nl:'Een koraal laten zingen',en:'Making a chorale sing'},4],[{nl:'Marsen: helder en licht',en:'Marches: clear and light'},3],[{nl:'Pop spelen op een blaasinstrument',en:'Playing pop on a wind instrument'},4]]},
@@ -582,7 +588,7 @@ V.meespelen=()=>{const nl=L==='nl';const list=PA.filter(p=>paF==='all'||p.g===pa
 V.leren=()=>{const nl=L==='nl';return head('leren',
  nl?'Theoretische achtergronden':'Theoretical background',
  nl?'Korte lessen van 2 tot 5 minuten. Elke les begint met iets om te spelen en eindigt met iets dat je daarna zelf kunt.':'Short lessons of 2 to 5 minutes. Every lesson starts with something to play and ends with something you can then do on your own.')+
-`<section class="band"><div class="wrap">${tabs2('leren')}<div class="topics">${TOPICS.map((tp,i)=>`<div class="topic"><h3><i>${i+1}</i>${esc(t(tp.n))}</h3><ul>${tp.l.map(([n,m])=>`<li><button data-lesson>${esc(t(n))}</button><span>${m} ${u().min}</span></li>`).join('')}</ul></div>`).join('')}</div>
+`<section class="band"><div class="wrap">${tabs2('leren')}<div class="topics">${TOPICS.map((tp,i)=>`<div class="topic"><h3><i>${i+1}</i>${esc(t(tp.n))}</h3><ul>${tp.l.map(([n,m])=>`<li><button data-lesson>${esc(t(n))}</button><span>${m} ${u().min}</span></li>`).join('')}</ul>${tp.r?`<a class="more" href="${JK+tp.r[1]}" target="_blank" rel="noopener">${nl?'Verder lezen':'Read more'}: ${esc(tp.r[0])}</a>`:''}</div>`).join('')}</div>
 <p class="note">${nl?'Voorbeeldtitels.':'Sample titles.'}</p></div></section>`};
 
 let tab={beginners:0};
@@ -637,19 +643,41 @@ V.docenten=()=>{const nl=L==='nl';const card=(x,i)=>`<div class="tile"><span cla
  <div class="btns"><a class="btn y" href="#leren">${nl?'Bekijk de lessen':'See the lessons'}</a><a class="btn w" href="#wetenschap">${nl?'Wetenschap':'Science'}</a></div></div>
 </div></section>`};
 
-const SCI=[
-{g:{nl:'Boek',en:'Book'},n:'Breathing, lips, tongue – and the sound?',a:'Klijnstra (2026)',d:{nl:'Reviewversie, december 2026, in het Engels. Over adem, lippen, tong en klank: wat akoestisch onderzoek laat zien en wat dat betekent voor spelen en lesgeven.',en:'Review version, December 2026. On breath, lips, tongue and sound: what acoustic research shows and what it means for playing and teaching.'},l:{nl:'Pdf volgt',en:'PDF to follow'}},
-{g:{nl:'Docentenstuk',en:'Teacher paper'},n:'De eerste drie maanden op trompet, cornet of bugel',a:'Klijnstra',d:{nl:'Akoestiek en motorisch leren toegepast op een cursus van tien repetities voor beginners en herintreders. Voortgang gemeten in voorbeelduren.',en:'Acoustics and motor learning applied to a ten-rehearsal course for beginners and returners. Progress measured in model hours.'},l:{nl:'Pdf volgt',en:'PDF to follow'}},
-{g:{nl:'Visiestuk',en:'Vision paper'},n:{nl:'Het repetitielokaal thuis',en:'The band room at home'},a:'Klijnstra (2026)',d:{nl:'Een gratis digitale leeromgeving met klankvoorbeelden, play-alongs en actuele kennis, voor sneller leren en meer spelers voor het leven.',en:'A free digital learning environment with sound models, play-alongs and current knowledge, for faster learning and more lifelong players.'},h:'#over',l:{nl:'Lees de samenvatting',en:'Read the summary'}},
-{g:{nl:'Artikelen',en:'Articles'},n:{nl:'Akoestiek en motorisch leren op jaapklijnstra.nl',en:'Acoustics and motor learning on jaapklijnstra.nl'},a:'Klijnstra',d:{nl:'De lip als klep, resonantie en het vastklikken van tonen, oefentijd en motorisch leren, en een mondstukgids.',en:'The lip as a valve, resonance and slotting, practice time and motor learning, and a mouthpiece guide.'},h:'https://www.jaapklijnstra.nl',l:{nl:'Naar de artikelen',en:'Go to the articles'}},
-{g:{nl:'Onderzoeksoverzichten',en:'Research digests'},n:{nl:'Per onderwerp in twee pagina\'s',en:'Two pages per topic'},a:'Bandroom',d:{nl:'Wat onderzoek laat zien over klank, oefenen en samenspelen, en apart wat dat betekent voor je les.',en:'What research shows about sound, practice and playing together, and separately what it means for your lessons.'},l:{nl:'Volgt',en:'Coming soon'}}
+const JK='https://www.jaapklijnstra.nl/';
+const SCIG=[
+{n:{nl:'Akoestiek',en:'Acoustics'},d:{nl:'Hoe de toon ontstaat: lippen, lucht en instrument.',en:'How the tone is made: lips, air and instrument.'},i:[
+ {g:{nl:'Artikel',en:'Article'},n:'The Lip-Reed Valve',d:{nl:'Hoe het openen en sluiten van de lippen samenwerkt met de druk in het mondstuk en de trillende luchtkolom, zodat een toon blijft klinken.',en:'How lip opening and closing works with mouthpiece pressure and the vibrating air column to sustain a tone.'},u:JK+'the-lip-reed-valve'},
+ {g:{nl:'Artikel',en:'Article'},n:'The High Tongue and the Garden-Hose Analogy',d:{nl:'Tonghoogte, de lipklep en de druk in de mond, en wat de tuinslang-demonstratie echt laat zien.',en:'Tongue height, the lip valve and mouth pressure, and what the garden-hose demonstration really shows.'},u:JK+'the-high-tongue-and-the-garden-hose-analogy'},
+ {g:{nl:'Artikel',en:'Article'},n:'Resonance, Impedance and “Slotting”',d:{nl:'Resonantie, toonstabiliteit, buigen en schittering bij trompet, cornet en bugel.',en:'Resonance, pitch stability, bending and brassiness in trumpet, cornet and flugelhorn.'},u:JK+'resonance-impedance-and-slotting'}]},
+{n:{nl:'Leren en oefenen',en:'Learning and practice'},d:{nl:'Motorisch leren, klankvoorbeelden en slim omgaan met oefentijd.',en:'Motor learning, sound models and using practice time well.'},i:[
+ {g:{nl:'Boek',en:'Book'},n:'Breathing, lips, tongue — and the sound?',d:{nl:'Een onderzoek naar koperpedagogiek, akoestiek en motorisch leren, in tien hoofdstukken. Met een Nederlandse samenvatting van twee pagina\'s.',en:'An investigation of brass pedagogy, acoustics and motor learning in ten chapters, with a two-page Dutch summary.'},u:JK+'breathing-lips-tongue-and-the-sound',x:[{nl:'Nederlandse samenvatting (pdf)',en:'Dutch summary (PDF)'},JK+'downloads/ademhaling-lippen-tong-en-de-klank-samenvatting-nl.pdf']},
+ {g:{nl:'Paper',en:'Paper'},n:'Exposure to Musical Models',d:{nl:'Waarom luisteren naar klankvoorbeelden een vast onderdeel van het leren hoort te zijn: in de les, in het orkest en bij zelfstandig spelen.',en:'Why listening to musical models belongs in the curriculum: in lessons, ensembles and independent playing.'},u:JK+'exposure-to-musical-models'},
+ {g:{nl:'Rekenhulp',en:'Calculator'},n:'How Long Does It Take to Learn a Brass Instrument?',d:{nl:'Bereken hoe je speeluren per week zich verhouden tot voorlopige mijlpalen voor niveau A en B.',en:'See how weekly playing hours relate to provisional A and B level benchmarks.'},u:JK+'brass-learning-calculator'},
+ {g:{nl:'Analyse',en:'Analysis'},n:'Mouthpiece Buzzing: Practising a Different Task',d:{nl:'Waarom bromoefeningen op het losse mondstuk kostbare oefentijd vragen, vooral voor amateurs.',en:'Why buzzing on the detached mouthpiece costs valuable practice time, especially for amateurs.'},u:JK+'mouthpiece-buzzing'},
+ {g:{nl:'Analyse',en:'Analysis'},n:'Breathing Exercises: A Waste of Time?',d:{nl:'Ademoefeningen, de strijd om hoge tonen, en waarom tijd op het instrument zelf telt.',en:'Breathing drills, the high-note struggle, and why time on the instrument counts.'},u:JK+'breathing-exercises'},
+ {g:{nl:'Praktische gids',en:'Practical guide'},n:'High Brass Mouthpieces',d:{nl:'Klank, inspanning, controle en speeluren: een mondstuk kiezen dat past bij de speler en de muziek.',en:'Sound, effort, control and playing hours: choosing a mouthpiece for the player and the music.'},u:JK+'trumpet-mouthpieces'}]},
+{n:{nl:'Spelen voor het leven',en:'Playing for life'},d:{nl:'Wat mensen laat beginnen, groeien en blijven spelen.',en:'What makes people start, grow and keep playing.'},i:[
+ {g:{nl:'Artikel',en:'Article'},n:'WindPlayer: Making Lifelong Playing Attractive',d:{nl:'Hoe favoriete muziek en synchrone partijen zelfstandig spelen aantrekkelijk maken.',en:'How favourite music and synchronised parts make independent playing attractive.'},u:JK+'windplayer-lifelong-playing'},
+ {g:{nl:'Overzicht',en:'Overview'},n:'The World of Wind Players',d:{nl:'Geschiedenis, cultuur en nieuwe vormen van samen blazen: van harmonie en brassband tot straatorkest en crossover.',en:'History, culture and new forms of playing together: from wind band and brass band to street bands and crossover.'},u:JK+'the-world-of-wind-players'},
+ {g:{nl:'Visiestuk',en:'Vision paper'},n:{nl:'Het repetitielokaal thuis',en:'The band room at home'},d:{nl:'De visie achter Bandroom: een gratis leeromgeving voor sneller leren en meer spelers voor het leven.',en:'The vision behind Bandroom: a free learning environment for faster learning and more lifelong players.'},u:'#over'}]},
+{n:{nl:'Commentaar',en:'Commentary'},d:{nl:'Analyses van bekende lesmethoden en adviezen, getoetst aan de akoestiek.',en:'Analyses of well-known teaching advice, checked against acoustics.'},i:[
+ {g:{nl:'Artikel',en:'Article'},n:'When Embouchure Classification Replaces Acoustics',d:{nl:'Embouchuretypen, luchtstroom en akoestische terugkoppeling: wat zegt het bewijs?',en:'Embouchure types, airflow and acoustic feedback: what does the evidence say?'},u:JK+'when-embouchure-classification-replaces-acoustics'}]},
+{n:{nl:'Luisteren en volgen',en:'Listen and follow'},d:{nl:'Voor onderweg en voor wie op de hoogte wil blijven.',en:'For on the move and for staying up to date.'},i:[
+ {g:{nl:'Podcast',en:'Podcast'},n:'The Science of Brass Playing',d:{nl:'Engelstalige podcast over koper spelen, onder meer over mondstukken.',en:'English podcast on brass playing, including mouthpieces.'},u:'https://open.spotify.com/show/2h2DkV0HA9TvTxSj1Fky9x'},
+ {g:{nl:'Nieuwsbrief',en:'Newsletter'},n:'Substack',d:{nl:'Nieuwe artikelen en essays, in je mailbox.',en:'New articles and essays, in your inbox.'},u:'https://substack.com/@jaapklijnstra'},
+ {g:{nl:'Volgt',en:'Coming'},n:{nl:'Onderzoeksoverzichten per onderwerp',en:'Research digests per topic'},d:{nl:'Wat onderzoek laat zien, in twee pagina\'s, en apart wat dat betekent voor je les.',en:'What research shows, in two pages, and separately what it means for your lessons.'}}]}
 ];
+const SCI=SCIG.flatMap(g=>g.i);
 const tabs2=(on)=>{const nl=L==='nl';return `<div class="filters">${[['leren',nl?'Korte lessen':'Short lessons'],['wetenschap',nl?'Wetenschap':'Science']].map(([k,n])=>`<a class="chip ${k===on?'on':''}" href="#${k}">${n}</a>`).join('')}</div>`};
+const ext=h=>h.startsWith('http')?'target="_blank" rel="noopener"':'';
 V.wetenschap=()=>{const nl=L==='nl';return head('wetenschap',
  nl?'Wetenschap':'Science',
- nl?'De stukken achter Bandroom. Onderzoek en lesadvies staan apart, zodat je altijd weet waar een advies op rust.':'The papers behind Bandroom. Research and teaching advice are kept apart, so you always know what advice rests on.')+
+ nl?'Kennis en beste praktijk bij elkaar: artikelen, boeken en analyses over akoestiek, leren en het blazersleven. Onderzoek, interpretatie en lesadvies staan steeds apart.':'Knowledge and best practice together: articles, books and analyses on acoustics, learning and the life of wind players. Research, interpretation and teaching advice are always kept apart.')+
 `<section class="band"><div class="wrap">${tabs2('wetenschap')}
-<div class="sci">${SCI.map(x=>`<article><span class="k">${esc(t(x.g))}</span><h3>${esc(t(x.n))}</h3><small>${esc(x.a)}</small><p>${esc(t(x.d))}</p>${x.h?`<a class="btn o" href="${x.h}" ${x.h.startsWith('http')?'target="_blank" rel="noopener"':''}>${esc(t(x.l))}</a>`:`<span class="soon">${esc(t(x.l))}</span>`}</article>`).join('')}</div>
+<div class="scroll jump">${SCIG.map((g,i)=>`<a href="#wetenschap" data-jump="g${i}">${i+1} ${esc(t(g.n))}</a>`).join('')}</div>
+${SCIG.map((g,i)=>`<section class="sg" id="g${i}"><h2>${i+1} ${esc(t(g.n))}</h2><p class="lead">${esc(t(g.d))}</p>
+<div class="sci">${g.i.map(x=>`<article><span class="k">${esc(t(x.g))}</span><h3>${esc(t(x.n))}</h3><p>${esc(t(x.d))}</p><div class="btns">${x.u?`<a class="btn o" href="${x.u}" ${ext(x.u)}>${x.u.startsWith('#')?(nl?'Lees de samenvatting':'Read the summary'):(nl?'Lees':'Read')}</a>`:''}${x.x?`<a class="btn o" href="${x.x[1]}" ${ext(x.x[1])}>${esc(t(x.x[0]))}</a>`:''}</div></article>`).join('')}</div></section>`).join('')}
+<p class="note">${nl?'De meeste stukken zijn in het Engels. Nederlandse en andere vertalingen volgen.':'Most papers are in English. Dutch and other translations will follow.'}</p>
 </div></section>`};
 
 V.over=()=>{const nl=L==='nl';const T=(a,b)=>nl?a:b;return head('over',
@@ -733,6 +761,7 @@ document.addEventListener('click',e=>{
  const tb=e.target.closest('[data-tab]');if(tb){tab[tb.dataset.tab]=+tb.dataset.i;rerender(true);return}
  const ak=e.target.closest('[data-ask]');if(ak){pendingQ=ak.textContent;location.hash='tutor';return}
  if(e.target.closest('[data-scroll]')){document.querySelector('.doors').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});return}
+ const jp=e.target.closest('[data-jump]');if(jp){e.preventDefault();document.getElementById(jp.dataset.jump)?.scrollIntoView({block:'start'});return}
  if(e.target.closest('[data-play]')){toast(u().toastPlay);return}
  if(e.target.closest('[data-lesson]')){toast(u().toastLesson);return}
  const s=e.target.closest('[data-sugg]');if(s){$('#askq').value=s.textContent;$('#askq').focus();return}
