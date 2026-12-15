@@ -372,7 +372,6 @@ footer a:hover{color:#fff}
 </style>
 </head>
 <body>
-<div class="proto" id="protobar">Prototype · voorbeeldinhoud</div>
 <header>
   <div class="util"><div class="uin">
       <div class="ulinks" id="ulinks"></div>
@@ -1024,11 +1023,10 @@ const lk=k=>env?`#${env}-${k}`:`#${k}`;
 const USR=['basisschool','middelbaar','student','volwassen','kindergroot','pensioen','docenten'],LIB=['meespelen','klank','leren','tutor'];
 function chrome(){
  document.documentElement.lang=L;
- $('#protobar').textContent=u().proto;
  $('#q').placeholder=u().search;$('#q').setAttribute('aria-label',u().search);
  $('#lang').innerHTML=LANGS.map(([c,l])=>`<option value="${c}" ${c===L?'selected':''} ${UI[c]?'':'disabled'}>${l}${UI[c]?'':' · '+esc(u().soon)}</option>`).join('');
  const nl=L==='nl';
- $('#foot').innerHTML=`<div><b>Bandroom</b><p>${nl?'Gratis leeromgeving voor alle blazers in harmonie, fanfare en brassband in Noordwest-Europa.':'Free learning environment for all wind players in wind, fanfare and brass bands across north-west Europe.'}</p><p style="font-size:14px">bandroom.eu · ${esc(u().proto)}</p></div>
+ $('#foot').innerHTML=`<div><b>Bandroom</b><p>${nl?'Gratis leeromgeving voor alle blazers in harmonie, fanfare en brassband in Noordwest-Europa.':'Free learning environment for all wind players in wind, fanfare and brass bands across north-west Europe.'}</p><p style="font-size:14px">bandroom.eu</p></div>
  <div><b>${nl?'Voor wie':'Who for'}</b>${USR.map(k=>`<a href="#${k}">${esc(u().nav[k])}</a>`).join('')}</div>
  <div><b>${nl?'Bibliotheek':'Library'}</b>${[...LIB,'wetenschap','over'].map(k=>`<a href="#${k}">${esc(u().nav[k])}</a>`).join('')}</div>
  <div><b>${nl?'Taal':'Language'}</b>${LANGS.map(([c,l])=>UI[c]?`<a href="#" data-l="${c}">${l==='NL'?'Nederlands':'English'}</a>`:`<a aria-disabled="true" style="opacity:.5">${{DE:'Deutsch',FY:'Frysk',FR:'Français'}[l]} · ${esc(u().soon)}</a>`).join('')}</div>`;
