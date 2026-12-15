@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandroom prototype</title>
+<meta name="claude:search" content="Clickable prototype of Bandroom, a free learning website for wind and brass band players, teachers and conductors. The home page opens with four entries, play-along, sound models, theory and AI assistant, next to the illustration. Visitors can also start from their own group, beginners, returners, seniors or teachers, each with a start plan, steps and questions, or go straight to sound models, play-alongs, short lessons and an AI tutor, in Dutch or English. Red and brass colours with an illustrated living room where a player plays along with a band on the TV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#13151a);--ink:light-dark(#161a22,#eef0f4);--soft:light-dark(#4a5160,#b3b9c6);
+--red:#b3172b;--redd:light-dark(#8e1022,#c9283d);--brass:#efb320;--blue:light-dark(#1c3a5a,#25496f);
+--panel:light-dark(#f4f1ec,#1c1f26);--line:light-dark(#e2ddd5,#2c303a);--card:light-dark(#ffffff,#191c22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+a{color:inherit}
+p{margin:0 0 1em;max-width:68ch}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--bg)}
+:root header{background:light-dark(#161a22,#0c0e12);color:#fff}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px Archivo,sans-serif;color:#fff}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:2px;flex-wrap:nowrap;flex:1;align-items:center}
+nav a{white-space:nowrap;padding:10px 10px;border-radius:8px;text-decoration:none;color:#d9dde6;font-weight:600;font-size:15.5px;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:#ffffff14;color:#fff}
+nav a.on{background:var(--red);color:#fff}
+.tools{display:flex;gap:8px;align-items:center}
+.search{position:relative}
+.menu{display:none;background:none;border:1px solid #ffffff44;color:#fff;border-radius:8px;min-height:44px;padding:0 14px;font-weight:700}
+.lang{appearance:none;background:#ffffff12;color:#fff;border:1px solid #ffffff33;border-radius:8px;min-height:42px;padding:0 12px;font-weight:700;font-size:15px;cursor:pointer}
+.lang option{color:#161a22;background:#fff}
+.sbtn{background:none;border:1px solid #ffffff33;color:#fff;border-radius:8px;width:44px;height:42px;display:grid;place-items:center;cursor:pointer}
+.results input{width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px;margin-bottom:4px}
+.logo{flex:none}
+@media(max-width:1240px){.top{flex-wrap:wrap}.menu{display:block;margin-left:auto}nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;order:5}nav.open{display:flex}}
+.proto{background:var(--brass);color:#1a1400;font-size:14px;text-align:center;padding:5px 16px;font-weight:600}
+
+/* hero */
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:19px;color:#ffe9ea}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ht{background:var(--card);color:var(--ink);border-radius:14px;padding:18px;text-decoration:none;display:flex;flex-direction:column;gap:4px;transition:transform .15s;min-height:170px}
+.ht:hover{transform:translateY(-3px)}
+.ht .ic{width:48px;height:48px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;margin-bottom:8px}
+.ht .ic svg{width:26px;height:26px}
+.ht b{font:800 clamp(20px,2.1vw,26px)/1.1 Archivo,sans-serif}
+.ht span:last-child{color:var(--soft);font-size:16px}
+@media(max-width:420px){.hgrid{grid-template-columns:minmax(0,1fr)}.ht{min-height:0}}
+.hero svg.scene{width:100%;height:auto;display:block;border-radius:14px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:17px}
+.btn.y{background:var(--brass);color:#1a1400}
+.btn.w{border-color:#ffffffaa;color:#fff;background:none}
+.btn.r{background:var(--red);color:#fff}
+.btn.o{border-color:var(--line);background:var(--card);color:var(--ink)}
+.facts{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-weight:600;color:#fff}
+.facts span{display:flex;gap:6px;align-items:center}
+.facts svg{width:18px;height:18px;color:var(--brass)}
+
+/* tiles */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .15s}
+.tile:hover{transform:translateY(-2px);border-color:var(--red)}
+.tile .ic{width:46px;height:46px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;margin-bottom:6px}
+.tile .ic svg{width:26px;height:26px}
+.tile p{color:var(--soft);margin:0;font-size:16px}
+.panel{background:var(--panel)}
+.who{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:44px;padding:0 16px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.chip:hover,.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lead{font-size:19px;color:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+.week{background:var(--blue);color:#fff}
+.week p{color:#dbe6f2}
+.tv{background:#0b0d12;border-radius:14px;aspect-ratio:16/9;position:relative;overflow:hidden;border:8px solid #22262e}
+.tv svg{width:100%;height:100%;display:block}
+
+/* principles */
+.prin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:22px}
+.prin div{border-top:3px solid var(--red);padding-top:12px}
+.prin b{display:block;font:700 19px Archivo,sans-serif;margin-bottom:4px}
+.prin span{color:var(--soft);font-size:16px}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/9;display:grid;place-items:center;position:relative;color:#fff}
+.thumb .pl{width:56px;height:56px;border-radius:50%;background:#ffffffe6;color:var(--red);display:grid;place-items:center;border:0;cursor:pointer}
+.thumb .pl svg{width:24px;height:24px;margin-left:3px}
+.thumb small{position:absolute;right:8px;bottom:8px;background:#000a;padding:2px 7px;border-radius:5px;font-size:13px;font-weight:600}
+.thumb em{position:absolute;left:8px;top:8px;background:#000a;padding:2px 8px;border-radius:5px;font-size:13px;font-style:normal;font-weight:600}
+.card .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .b p{margin:0;color:var(--soft);font-size:16px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;font-weight:600;background:var(--panel);border-radius:6px;padding:2px 8px;color:var(--soft)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 22px}
+.pagehead{background:var(--panel);border-bottom:1px solid var(--line)}
+.pagehead p{font-size:19px;color:var(--soft)}
+.crumb{font-size:15px;color:var(--soft);margin-bottom:10px}
+.crumb a{text-decoration:none;font-weight:600}
+
+/* lessons */
+.topics{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.topic h3{display:flex;gap:10px;align-items:center}
+.topic h3 i{font-style:normal;width:34px;height:34px;border-radius:9px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:16px;flex:none}
+.topic ul{list-style:none;padding:0;margin:10px 0 0}
+.topic li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.topic li button{background:none;border:0;padding:0;color:var(--ink);text-align:start;cursor:pointer;font-weight:600;min-height:28px}
+.topic li button:hover{color:var(--red);text-decoration:underline}
+.topic li span{color:var(--soft);font-size:15px;white-space:nowrap}
+
+/* route */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:24px 0;counter-reset:s}
+.steps div{padding:18px 18px 18px 0;border-top:6px solid var(--line);position:relative}
+.steps div.on{border-color:var(--red)}
+.steps b{font:800 20px Archivo,sans-serif;display:block;margin:6px 0 4px}
+.steps span{color:var(--soft);font-size:16px}
+.steps small{font-weight:700;color:var(--red);font-size:14px}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}.steps div{border-top:0;border-left:6px solid var(--line);padding:10px 0 10px 16px}.steps div.on{border-color:var(--red)}}
+.levels{display:flex;gap:6px;margin:10px 0 0;flex-wrap:wrap}
+.levels span{min-width:46px;min-height:40px;display:grid;place-items:center;border-radius:8px;border:1.5px solid var(--line);font-weight:800;font-family:Archivo,sans-serif}
+.levels span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plan{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.plan li{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.plan li b{font-family:Archivo,sans-serif}
+.plan .k{font-size:13px;font-weight:700;background:var(--panel);border-radius:6px;padding:3px 8px;white-space:nowrap;color:var(--soft)}
+.plan .t{flex:1}
+.plan .t small{display:block;color:var(--soft);font-size:15px}
+
+/* tutor */
+.chat{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;max-width:820px}
+.msgs{padding:20px;display:flex;flex-direction:column;gap:14px;min-height:320px}
+.m{max-width:85%;padding:12px 16px;border-radius:14px;font-size:16px}
+.m.u{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.m.a{align-self:flex-start;background:var(--panel);border-bottom-left-radius:4px}
+.m.a .src{display:block;margin-top:8px;font-size:14px;color:var(--soft)}
+.m.a .src a{font-weight:600}
+.ask{display:flex;gap:8px;border-top:1px solid var(--line);padding:12px}
+.ask input{flex:1;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px}
+.sugg{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+
+/* misc */
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.ex{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.ex a{display:block;padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.ex a b{font-family:Archivo,sans-serif;font-size:19px;display:block}
+.ex a span{color:var(--soft);font-size:16px}
+footer{background:light-dark(#161a22,#0c0e12);color:#c9ced8;font-size:16px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+footer b{color:#fff;display:block;margin-bottom:8px;font-family:Archivo,sans-serif}
+footer a{display:block;text-decoration:none;padding:3px 0;color:#c9ced8}
+footer a:hover{color:#fff}
+@media(max-width:820px){footer .wrap{grid-template-columns:1fr 1fr}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;max-width:min(92vw,560px);box-shadow:0 8px 30px #0005;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast.show{opacity:1}
+.results{position:absolute;right:0;top:48px;width:min(92vw,380px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px #0006;padding:6px;display:none;z-index:40}
+.results.show{display:block}
+.results button{display:block;width:100%;text-align:start;background:none;border:0;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.results button:hover{background:var(--panel)}
+.results small{display:block;color:var(--soft);font-size:13px}
+.grp{display:flex;flex-wrap:nowrap;gap:2px}
+.grp.lib{margin-left:10px;padding-left:10px;border-left:1px solid #ffffff2e}
+
+@media(max-width:1240px){.grp{flex-direction:column}.grp.lib{margin:6px 0 0;padding:6px 0 0;border-left:0;border-top:1px solid #ffffff2e}}
+.doors{display:grid;gap:16px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.door{color:#fff;text-decoration:none;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:6px;min-height:220px;transition:transform .15s}
+.door:hover{transform:translateY(-3px)}
+.door b{font:800 clamp(24px,2.6vw,30px)/1.1 Archivo,sans-serif}
+.door span:not(.big){font-size:17px;opacity:.9}
+.door em{font-style:normal;font-weight:700;margin-top:auto;color:var(--brass)}
+.big{width:56px;height:56px;border-radius:14px;background:#ffffff22;display:grid;place-items:center;margin-bottom:8px;flex:none;color:#fff}
+.big svg{width:32px;height:32px}
+.uhead{color:#fff}
+.uhead .crumb,.uhead .crumb a{color:#ffffffcc}
+.uhead p{font-size:19px;color:#ffffffe6}
+.uh{display:flex;gap:20px;align-items:flex-start}
+@media(max-width:600px){.uh{flex-direction:column;gap:6px}}
+.pl2{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer}
+.pl2 svg{width:18px;height:18px;margin-left:2px}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;list-style-position:outside}
+.faq p{color:var(--soft);margin:0 0 12px}
+.askbox{background:var(--panel);border-radius:16px;padding:24px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.sweep{animation:sw 6s linear infinite}
+@keyframes sw{from{transform:translateX(0)}to{transform:translateX(-300px)}}
+</style>
+</head>
+<body>
+<div class="proto" id="protobar">Prototype van bandroom.eu. Alle inhoud is voorbeeldinhoud.</div>
+<header>
+  <div class="top">
+    <a class="logo" href="#home" aria-label="Bandroom home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#b3172b"/><path d="M8 24h14l8-8v16l-8-6H8z" fill="#efb320"/><circle cx="12" cy="24" r="3" fill="#fff"/><path d="M20 12h4v6h-4z" fill="#fff"/></svg>
+      Bandroom
+    </a>
+    <button class="menu" id="menu" aria-expanded="false">Menu</button>
+    <nav id="nav"></nav>
+    <div class="tools">
+      <div class="search"><button class="sbtn" id="sbtn" aria-label="Zoeken" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><div class="results" id="res"><input id="q" type="search" placeholder="Zoeken" aria-label="Zoeken" autocomplete="off"><div id="hits"></div></div></div>
+      <select class="lang" id="lang" aria-label="Taal"></select>
+    </div>
+  </div>
+</header>
+<main id="main"></main>
+<footer class="band">
+  <div class="wrap" id="foot"></div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const ICON={
+listen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>',
+play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>',
+along:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M10 8l5 2.5-5 2.5z"/></svg>',
+learn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6M9 11h6"/></svg>',
+route:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h8a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h8"/></svg>',
+chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',
+teach:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4h18v11H3zM8 20l4-5 4 5"/><path d="M7 8h6M7 11h9"/></svg>',
+seed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21V11"/><path d="M12 13C12 8 8 5 3 5c0 5 4 8 9 8zM12 11c0-4 3-7 9-7 0 5-3 8-9 8"/></svg>',
+back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4v6h6"/><path d="M4.5 10A8 8 0 1 1 6 17"/></svg>',
+heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg>',
+check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>'
+};
+
+const UI={
+nl:{proto:'Prototype van bandroom.eu. Alle inhoud is voorbeeldinhoud.',search:'Zoeken',noRes:'Niets gevonden',
+nav:{home:'Home',beginners:'Beginners',herintreders:'Herintreders',senioren:'Senioren',docenten:'Docenten',klank:'Klankvoorbeelden',meespelen:'Meespelen',leren:'Theorie',tutor:'AI-assistent',over:'Over'},
+toastPlay:'In de echte site start hier de video op YouTube.',toastLesson:'In de echte site opent hier de les: video, uitleg en een korte zelftoets.',
+soon:'Binnenkort',all:'Alles',min:'min'},
+en:{proto:'Prototype of bandroom.eu. All content is sample content.',search:'Search',noRes:'Nothing found',
+nav:{home:'Home',beginners:'Beginners',herintreders:'Returners',senioren:'Seniors',docenten:'Teachers',klank:'Sound models',meespelen:'Play along',leren:'Theory',tutor:'AI assistant',over:'About'},
+toastPlay:'On the real site this starts the video on YouTube.',toastLesson:'On the real site this opens the lesson: video, explanation and a short self-check.',
+soon:'Coming soon',all:'All',min:'min'}
+};
+const LANGS=[['nl','NL'],['en','EN'],['de','DE'],['fy','FY'],['fr','FR']];
+let L='nl';
+try{L=localStorage.getItem('br-lang')||'nl'}catch(e){}
+if(!UI[L])L='nl';
+const t=o=>o==null?'':(typeof o==='string'?o:(o[L]??o.nl));
+const u=()=>UI[L];
+
+/* ---------- data ---------- */
+const FAM=[
+{id:'koper',nl:'Koper',en:'Brass'},{id:'hout',nl:'Hout',en:'Woodwind'},{id:'slag',nl:'Slagwerk',en:'Percussion'}];
+const KLANK=[
+{f:'koper',i:{nl:'Cornet',en:'Cornet'},n:{nl:'Lange tonen in het middenregister',en:'Long notes in the middle register'},d:{nl:'Hoor hoe een ronde, vrije toon klinkt, en speel hem na.',en:'Hear what a round, free tone sounds like, then copy it.'},m:'2:10',c:'#b3172b'},
+{f:'koper',i:{nl:'Trombone',en:'Trombone'},n:{nl:'Langzame lipbindingen',en:'Slow lip slurs'},d:{nl:'Van toon naar toon zonder de klank te verliezen.',en:'From note to note without losing the sound.'},m:'3:05',c:'#1c3a5a'},
+{f:'koper',i:{nl:'Bugel',en:'Flugelhorn'},n:{nl:'Koraal, eerste stem',en:'Chorale, first voice'},d:{nl:'Een zingende, warme bugelklank in een rustig koraal.',en:'A warm, singing flugelhorn sound in a slow chorale.'},m:'2:40',c:'#8a5a12'},
+{f:'koper',i:{nl:'Euphonium',en:'Euphonium'},n:{nl:'Legato over het hele register',en:'Legato across the whole range'},d:{nl:'Laag en hoog met dezelfde kleur.',en:'Low and high with the same colour.'},m:'2:55',c:'#5b2a6e'},
+{f:'koper',i:{nl:'Hoorn',en:'Horn'},n:{nl:'Zacht beginnen, toon laten groeien',en:'Start soft, let the tone grow'},d:{nl:'Crescendo zonder dat de klank hard wordt.',en:'Crescendo without a hard sound.'},m:'1:50',c:'#0f6a6a'},
+{f:'koper',i:{nl:'Tuba',en:'Tuba'},n:{nl:'Het fundament: lange lage tonen',en:'The foundation: long low notes'},d:{nl:'Hoe de basis van het orkest klinkt.',en:'What the foundation of the band sounds like.'},m:'2:20',c:'#3b3f48'},
+{f:'hout',i:{nl:'Klarinet',en:'Clarinet'},n:{nl:'Over de breuk',en:'Across the break'},d:{nl:'Soepel van laag naar hoog register.',en:'Smoothly from the low to the high register.'},m:'2:30',c:'#1c3a5a'},
+{f:'hout',i:{nl:'Altsaxofoon',en:'Alto saxophone'},n:{nl:'Aanzet op één toon',en:'Tonguing on one note'},d:{nl:'Licht, kort en precies, in drie tempi.',en:'Light, short and precise, in three tempos.'},m:'1:45',c:'#b3172b'},
+{f:'hout',i:{nl:'Dwarsfluit',en:'Flute'},n:{nl:'Klankkleur in het lage register',en:'Tone colour in the low register'},d:{nl:'Een volle lage fluitklank, zonder ruis.',en:'A full low flute sound, without air noise.'},m:'2:05',c:'#0f6a6a'},
+{f:'slag',i:{nl:'Kleine trom',en:'Snare drum'},n:{nl:'Roffels, langzaam naar snel',en:'Rolls, slow to fast'},d:{nl:'Gelijke slagen, hoor en zie het verschil.',en:'Even strokes: hear and see the difference.'},m:'3:15',c:'#3b3f48'},
+{f:'slag',i:{nl:'Pauken',en:'Timpani'},n:{nl:'Stemmen en laten klinken',en:'Tuning and letting it ring'},d:{nl:'Waar je slaat bepaalt hoe het klinkt.',en:'Where you strike shapes the sound.'},m:'2:45',c:'#8a5a12'}
+];
+
+const PA=[
+{g:'koralen',n:{nl:'Rode Boekje: koralen voor cornet',en:'Rode Boekje: chorales for cornet'},d:{nl:'Tien koralen, eerste en tweede stem, met klankvoorbeeld en bladmuziek in beeld.',en:'Ten chorales, first and second voice, with sound model and sheet music on screen.'},m:{nl:'10 video\'s',en:'10 videos'},c:'#b3172b',url:'https://www.youtube.com/playlist?list=PLb0I9lRsMeAocVTSJmUfq7kM0vngYsTQT',real:1},
+{g:'koralen',n:{nl:'Koralen voor de hele bezetting',en:'Chorales for the full band'},d:{nl:'Elk koraal per stem: hoog koper, laag koper, hout, slagwerk.',en:'Each chorale per voice: high brass, low brass, woodwind, percussion.'},m:{nl:'per stem',en:'per voice'},c:'#1c3a5a'},
+{g:'pop',n:{nl:'Pop met de originele clip',en:'Pop with the original clip'},d:{nl:'De echte muziekvideo, met jouw partij synchroon in beeld en printbare bladmuziek.',en:'The real music video, with your part in sync on screen and printable sheet music.'},m:{nl:'Bes en Es',en:'Bb and Eb'},c:'#5b2a6e'},
+{g:'methode',n:{nl:'Methode-oefeningen, niveau A',en:'Method exercises, level A'},d:{nl:'Eerst het klankvoorbeeld, dan samen, dan alleen met begeleiding.',en:'First the sound model, then together, then alone with backing.'},m:{nl:'24 oefeningen',en:'24 exercises'},c:'#0f6a6a'},
+{g:'orkest',n:{nl:'Concertrepertoire per partij',en:'Concert repertoire per part'},d:{nl:'De dirigent deelt één link: elke speler oefent thuis met de eigen partij.',en:'The conductor shares one link: every player practises their own part at home.'},m:{nl:'per partij',en:'per part'},c:'#8a5a12'},
+{g:'zomer',n:{nl:'Zomerlijst: elke week een nieuw stuk',en:'Summer list: a new piece every week'},d:{nl:'Acht weken meespelen tijdens het zomerreces, zodat je in september fit terugkomt.',en:'Eight weeks of playing along over the summer break, so you return fit in September.'},m:{nl:'8 weken',en:'8 weeks'},c:'#b3172b'}
+];
+const PAG=[{id:'koralen',nl:'Koralen en gezangen',en:'Chorales and hymns'},{id:'pop',nl:'Pop',en:'Pop'},{id:'methode',nl:'Methode',en:'Method'},{id:'orkest',nl:'Orkestrepertoire',en:'Band repertoire'},{id:'zomer',nl:'Zomer',en:'Summer'}];
+
+const TOPICS=[
+{n:{nl:'Klank en luisteren',en:'Sound and listening'},l:[[{nl:'Waarom eerst luisteren, dan spelen',en:'Why listen first, then play'},3],[{nl:'Voorbeelduren: hoeveel luister jij?',en:'Model hours: how much do you listen?'},4],[{nl:'Neem jezelf op en vergelijk',en:'Record yourself and compare'},5]]},
+{n:{nl:'Speeltechniek',en:'Playing technique'},l:[[{nl:'Ademen zonder te forceren',en:'Breathing without forcing'},4],[{nl:'De lippen als klep',en:'The lips as a valve'},5],[{nl:'Tong en aanzet',en:'Tongue and attack'},3]]},
+{n:{nl:'Slim oefenen',en:'Practising well'},l:[[{nl:'Kort en vaak werkt beter dan lang',en:'Short and often beats long'},3],[{nl:'Afwisselen in je oefensessie',en:'Mixing it up in a practice session'},4],[{nl:'Rust en slaap horen bij leren',en:'Rest and sleep are part of learning'},3]]},
+{n:{nl:'Hoe geluid werkt',en:'How sound works'},l:[[{nl:'Resonantie: waarom een toon vastklikt',en:'Resonance: why a note slots in'},5],[{nl:'Zuiver spelen in de zaal',en:'Playing in tune in the room'},4],[{nl:'Wat een mondstuk wel en niet doet',en:'What a mouthpiece does and doesn\'t do'},4]]},
+{n:{nl:'Theorie en gehoor',en:'Theory and ear training'},l:[[{nl:'Ritmes lezen in vijf stappen',en:'Reading rhythms in five steps'},5],[{nl:'Intervallen herkennen',en:'Recognising intervals'},4],[{nl:'Voorbereiden op het HaFaBra-examen A',en:'Preparing for HaFaBra exam A'},5]]},
+{n:{nl:'Samenspel',en:'Playing together'},l:[[{nl:'Blend: opgaan in je groep',en:'Blend: merging with your section'},4],[{nl:'Balans in het orkest',en:'Balance in the band'},3],[{nl:'De dirigent volgen',en:'Following the conductor'},3]]},
+{n:{nl:'Repertoire en stijl',en:'Repertoire and style'},l:[[{nl:'Een koraal laten zingen',en:'Making a chorale sing'},4],[{nl:'Marsen: helder en licht',en:'Marches: clear and light'},3],[{nl:'Pop spelen op een blaasinstrument',en:'Playing pop on a wind instrument'},4]]},
+{n:{nl:'Lichaam en gezondheid',en:'Body and health'},l:[[{nl:'Blijven spelen na je zestigste',en:'Keep playing after sixty'},5],[{nl:'Je gehoor beschermen',en:'Protecting your hearing'},3],[{nl:'Houding, gebit en spelen',en:'Posture, teeth and playing'},4]]}
+];
+
+const STAGES=[
+{n:{nl:'Luisteren',en:'Listen'},d:{nl:'Hoor hoe het moet klinken, vaak en kort.',en:'Hear how it should sound, often and briefly.'}},
+{n:{nl:'Meespelen',en:'Play along'},d:{nl:'Speel samen met het voorbeeld.',en:'Play together with the model.'}},
+{n:{nl:'Alleen en vergelijken',en:'Alone and compare'},d:{nl:'Neem jezelf op en luister terug.',en:'Record yourself and listen back.'}},
+{n:{nl:'Zelf voorbereiden',en:'Prepare on your own'},d:{nl:'Studeer een nieuw stuk in zonder hulp.',en:'Learn a new piece without help.'}}
+];
+const WHO=[
+{id:'jong',n:{nl:'Jonge beginner',en:'Young beginner'},a:{nl:'8 tot 14 jaar, en ouders',en:'Ages 8 to 14, and parents'},lv:'A',st:1,
+ d:{nl:'Spelenderwijs leren, elke dag een paar minuten. Ouders zien wat hun kind oefent en hoe het moet klinken.',en:'Learning through play, a few minutes a day. Parents see what their child practises and how it should sound.'},
+ p:[['klank',{nl:'Lange tonen op je eigen instrument',en:'Long notes on your own instrument'},{nl:'2 minuten per dag',en:'2 minutes a day'}],['les',{nl:'Kort en vaak werkt beter dan lang',en:'Short and often beats long'},{nl:'voor ouders',en:'for parents'}],['mee',{nl:'Methode-oefeningen, niveau A',en:'Method exercises, level A'},{nl:'oefening 1 tot 6',en:'exercises 1 to 6'}],['mee',{nl:'Pop met de originele clip',en:'Pop with the original clip'},{nl:'als beloning',en:'as a treat'}]]},
+{id:'tiener',n:{nl:'Tiener',en:'Teenager'},a:{nl:'14 tot 20 jaar',en:'Ages 14 to 20'},lv:'B',st:2,
+ d:{nl:'Muziek die je zelf kiest, en sneller beter worden met minder tijd.',en:'Music you choose yourself, and getting better faster with less time.'},
+ p:[['mee',{nl:'Pop met de originele clip',en:'Pop with the original clip'},{nl:'kies je nummer',en:'pick your song'}],['les',{nl:'Afwisselen in je oefensessie',en:'Mixing it up in a practice session'},{nl:'4 minuten',en:'4 minutes'}],['les',{nl:'Neem jezelf op en vergelijk',en:'Record yourself and compare'},{nl:'met je telefoon',en:'with your phone'}],['les',{nl:'Voorbereiden op het HaFaBra-examen A',en:'Preparing for HaFaBra exam A'},{nl:'samen met Earz',en:'together with Earz'}]]},
+{id:'laat',n:{nl:'Laatbloeier',en:'Late starter'},a:{nl:'begonnen na je 40e',en:'started after 40'},lv:'A',st:1,
+ d:{nl:'Je leert anders dan een kind, en vaak sneller. Uitleg waar je om vraagt, in jouw tempo.',en:'You learn differently from a child, often faster. The explanation you want, at your own pace.'},
+ p:[['les',{nl:'De lippen als klep',en:'The lips as a valve'},{nl:'hoe het werkt',en:'how it works'}],['klank',{nl:'Lange tonen in het middenregister',en:'Long notes in the middle register'},{nl:'dagelijks',en:'daily'}],['mee',{nl:'Rode Boekje: koralen voor cornet',en:'Rode Boekje: chorales for cornet'},{nl:'stem 1',en:'voice 1'}],['les',{nl:'Kort en vaak werkt beter dan lang',en:'Short and often beats long'},{nl:'3 minuten',en:'3 minutes'}]]},
+{id:'terug',n:{nl:'Herintreder',en:'Returner'},a:{nl:'na jaren weer spelen',en:'playing again after years'},lv:'B',st:2,
+ d:{nl:'Je kunt meer dan je denkt. Een plan voor de eerste weken, zonder je lippen te overbelasten.',en:'You can do more than you think. A plan for the first weeks without overloading your lips.'},
+ p:[['les',{nl:'Ademen zonder te forceren',en:'Breathing without forcing'},{nl:'week 1',en:'week 1'}],['klank',{nl:'Langzame lipbindingen',en:'Slow lip slurs'},{nl:'week 1 tot 3',en:'weeks 1 to 3'}],['mee',{nl:'Koralen voor de hele bezetting',en:'Chorales for the full band'},{nl:'je eigen stem',en:'your own voice'}],['les',{nl:'Rust en slaap horen bij leren',en:'Rest and sleep are part of learning'},{nl:'3 minuten',en:'3 minutes'}]]},
+{id:'ervaren',n:{nl:'Ervaren orkestlid',en:'Experienced band member'},a:{nl:'je wilt verder groeien',en:'you want to keep growing'},lv:'C',st:3,
+ d:{nl:'Klank, zuiverheid en samenspel naar een hoger plan, en partijen thuis al klaar voor de repetitie.',en:'Sound, tuning and ensemble to the next level, and your parts ready at home before rehearsal.'},
+ p:[['les',{nl:'Resonantie: waarom een toon vastklikt',en:'Resonance: why a note slots in'},{nl:'5 minuten',en:'5 minutes'}],['les',{nl:'Zuiver spelen in de zaal',en:'Playing in tune in the room'},{nl:'4 minuten',en:'4 minutes'}],['mee',{nl:'Concertrepertoire per partij',en:'Concert repertoire per part'},{nl:'voor de repetitie',en:'before rehearsal'}],['les',{nl:'Blend: opgaan in je groep',en:'Blend: merging with your section'},{nl:'4 minuten',en:'4 minutes'}]]},
+{id:'senior',n:{nl:'Speler van 60+',en:'Player 60+'},a:{nl:'fit blijven om te spelen',en:'staying fit to play'},lv:'C',st:3,
+ d:{nl:'Blijven spelen met plezier: adem, lippen, gehoor en gebit, en hoe je je oefenen aanpast.',en:'Keep playing with pleasure: breath, lips, hearing and teeth, and how to adapt your practice.'},
+ p:[['les',{nl:'Blijven spelen na je zestigste',en:'Keep playing after sixty'},{nl:'5 minuten',en:'5 minutes'}],['les',{nl:'Je gehoor beschermen',en:'Protecting your hearing'},{nl:'3 minuten',en:'3 minutes'}],['les',{nl:'Houding, gebit en spelen',en:'Posture, teeth and playing'},{nl:'4 minuten',en:'4 minutes'}],['mee',{nl:'Zomerlijst: elke week een nieuw stuk',en:'Summer list: a new piece every week'},{nl:'blijf in vorm',en:'stay in shape'}]]}
+];
+const KIND={klank:{nl:'Klankvoorbeeld',en:'Sound model'},mee:{nl:'Play-along',en:'Play-along'},les:{nl:'Les',en:'Lesson'}};
+const USERS={
+beginners:{ic:'seed',c:'#b3172b',
+ h:{nl:'Beginners',en:'Beginners'},
+ s:{nl:'Net begonnen, jong of oud',en:'Just started, young or old'},
+ lead:{nl:'Net begonnen? Hier vind je alles voor de eerste maanden: hoe het moet klinken, korte lessen en muziek om mee te spelen. Voor kinderen met hun ouders, en voor volwassenen die net beginnen.',en:'Just started? Here you find everything for the first months: how it should sound, short lessons and music to play along with. For children with their parents, and for adults who are just starting.'},
+ tabs:[{n:{nl:'Kinderen (8 tot 14) en ouders',en:'Children (8 to 14) and parents'},w:'jong'},{n:{nl:'Volwassen beginners',en:'Adult beginners'},w:'laat'}],
+ ph:{nl:'Je eerste drie maanden',en:'Your first three months'},on:4,
+ steps:[[{nl:'Maand 1',en:'Month 1'},{nl:'Luisteren en lange tonen',en:'Listening and long notes'},{nl:'Elke dag kort het klankvoorbeeld horen en naspelen.',en:'Hear the sound model briefly every day and copy it.'}],
+  [{nl:'Maand 2',en:'Month 2'},{nl:'Meespelen',en:'Playing along'},{nl:'Methode-oefeningen met begeleiding, thuis op de tv.',en:'Method exercises with backing, at home on the TV.'}],
+  [{nl:'Maand 3',en:'Month 3'},{nl:'Je eerste koraal',en:'Your first chorale'},{nl:'Een eenvoudig koraal in je eigen stem, samen met het orkest op het scherm.',en:'A simple chorale in your own voice, with the band on screen.'}],
+  [{nl:'Daarna',en:'After that'},{nl:'Klaar voor het orkest',en:'Ready for the band'},{nl:'Je hebt thuis al samenspelen geoefend, dus de stap naar het opleidingsorkest is klein.',en:'You have already practised playing together at home, so the step to the training band is small.'}]],
+ faq:[[{nl:'Hoeveel moet ik oefenen?',en:'How much should I practise?'},{nl:'Liever elke dag kort dan één keer lang. Begin met een paar keer tien minuten per dag en luister elke keer eerst even naar het klankvoorbeeld.',en:'Better a little every day than once for a long time. Start with ten minutes a few times a day, and listen to the sound model first each time.'}],
+  [{nl:'Hoe weet ik of het goed klinkt?',en:'How do I know if it sounds right?'},{nl:'Neem jezelf op met je telefoon en vergelijk met het klankvoorbeeld. Zo leert je oor wat goed is, en dat is de belangrijkste vaardigheid die je opbouwt.',en:'Record yourself on your phone and compare with the sound model. That teaches your ear what good sounds like, the most important skill you build.'}],
+  [{nl:'Ik ben ouder. Hoe help ik mijn kind?',en:'I am a parent. How do I help my child?'},{nl:'Je hoeft geen muziek te kennen. Zet de play-along op de tv, luister mee en vraag of het lijkt op het voorbeeld. Kort en vaak, en vooral met plezier.',en:'You don\'t need to know music. Put the play-along on the TV, listen along and ask whether it sounds like the model. Short and often, and above all for fun.'}],
+  [{nl:'Ben ik niet te oud om te beginnen?',en:'Am I too old to start?'},{nl:'Nee. Volwassenen leren anders dan kinderen, en begrijpen vaak sneller waarom iets werkt. De route voor volwassen beginners gaat daarvan uit.',en:'No. Adults learn differently from children, and often grasp faster why something works. The path for adult beginners builds on that.'}]],
+ ask:{nl:['Hoe houd ik mijn instrument goed vast?','Wat is een klankvoorbeeld?','Hoe lees ik dit ritme?'],en:['How do I hold my instrument?','What is a sound model?','How do I read this rhythm?']}},
+herintreders:{ic:'back',c:'#1c3a5a',
+ h:{nl:'Herintreders',en:'Returners'},
+ s:{nl:'Na jaren weer spelen',en:'Playing again after years'},
+ lead:{nl:'Jaren niet gespeeld? Je kunt meer dan je denkt. Een rustig plan voor de eerste weken, zodat je lippen weer sterk worden en je met plezier terugkomt in het orkest.',en:'Not played for years? You can do more than you think. A calm plan for the first weeks, so your lips get strong again and you return to the band with pleasure.'},
+ tabs:[{w:'terug'}],
+ ph:{nl:'Je eerste acht weken',en:'Your first eight weeks'},on:4,
+ steps:[[{nl:'Week 1 en 2',en:'Weeks 1 and 2'},{nl:'Kort en vaak',en:'Short and often'},{nl:'Een paar keer per dag 5 tot 10 minuten in het middenregister, met veel luisteren.',en:'5 to 10 minutes a few times a day in the middle register, with lots of listening.'}],
+  [{nl:'Week 3 en 4',en:'Weeks 3 and 4'},{nl:'Bereik opbouwen',en:'Building range'},{nl:'Langzame lipbindingen; stop zodra de klank dun wordt.',en:'Slow lip slurs; stop as soon as the sound gets thin.'}],
+  [{nl:'Week 5 en 6',en:'Weeks 5 and 6'},{nl:'Meespelen',en:'Playing along'},{nl:'Koralen in je eigen stem, met het orkest op het scherm.',en:'Chorales in your own voice, with the band on screen.'}],
+  [{nl:'Week 7 en 8',en:'Weeks 7 and 8'},{nl:'Terug in het orkest',en:'Back in the band'},{nl:'Je partijen thuis voorbereiden met de play-along per partij.',en:'Preparing your parts at home with the play-along per part.'}]],
+ faq:[[{nl:'Mijn lippen zijn na een paar minuten moe. Is dat normaal?',en:'My lips tire after a few minutes. Is that normal?'},{nl:'Ja, in het begin wel. Stop zodra de klank dun wordt, rust even en begin opnieuw. Kort en vaak bouwt sneller op dan lang doorzetten.',en:'Yes, at first. Stop when the sound gets thin, rest a moment and start again. Short and often builds up faster than pushing on.'}],
+  [{nl:'Ben ik het niet helemaal verleerd?',en:'Have I forgotten everything?'},{nl:'Bijna nooit. Wat je ooit goed hebt geleerd, komt meestal snel terug. Vooral de spieren hebben tijd nodig, je kennis niet.',en:'Hardly ever. What you once learned well usually comes back quickly. Mostly your muscles need time, not your knowledge.'}],
+  [{nl:'Heb ik een nieuw instrument of mondstuk nodig?',en:'Do I need a new instrument or mouthpiece?'},{nl:'Meestal niet. Begin met wat je hebt. Laat het instrument wel nakijken als het lang heeft stilgelegen.',en:'Usually not. Start with what you have, but have the instrument checked if it has been unused for a long time.'}],
+  [{nl:'Hoe pak ik het orkest weer op?',en:'How do I get back into the band?'},{nl:'Vraag de dirigent om je partijen en speel thuis mee met de play-along. Dan zit je op de eerste repetitie niet noten te leren.',en:'Ask the conductor for your parts and play along at home. Then you are not learning notes at your first rehearsal.'}]],
+ ask:{nl:['Hoe snel mag ik mijn bereik opbouwen?','Mijn toon klinkt vlak, wat nu?','Hoeveel rust heb ik nodig?'],en:['How fast can I build my range?','My tone sounds flat, what now?','How much rest do I need?']}},
+senioren:{ic:'heart',c:'#8a5a12',
+ h:{nl:'Senioren',en:'Seniors'},
+ s:{nl:'Blijven spelen na je 60e',en:'Keep playing after 60'},
+ lead:{nl:'Blijven spelen met plezier, ook na je zestigste. Over adem, lippen, gehoor en gebit, en hoe je je oefenen slim aanpast.',en:'Keep playing with pleasure after sixty. About breath, lips, hearing and teeth, and how to adapt your practice wisely.'},
+ tabs:[{w:'senior'}],
+ ph:{nl:'Vier dingen om fit te blijven',en:'Four things to stay fit'},on:4,
+ steps:[[{nl:'Adem',en:'Breath'},{nl:'Ontspannen ademen',en:'Relaxed breathing'},{nl:'Genoeg lucht zonder te forceren, ook in lange frasen.',en:'Enough air without forcing, also in long phrases.'}],
+  [{nl:'Lippen',en:'Lips'},{nl:'Kort en vaak',en:'Short and often'},{nl:'Vaker kort oefenen met rust ertussen houdt je lippen soepel.',en:'Practising briefly and often, with rest in between, keeps your lips supple.'}],
+  [{nl:'Gehoor',en:'Hearing'},{nl:'Je oren beschermen',en:'Protecting your ears'},{nl:'Oordoppen voor musici en een gehoortest helpen je goed te blijven horen.',en:'Musicians\' earplugs and a hearing test help you keep hearing well.'}],
+  [{nl:'Plezier',en:'Pleasure'},{nl:'Muziek die je mooi vindt',en:'Music you love'},{nl:'Speel mee met koralen, marsen of pop. Plezier houdt je spelen.',en:'Play along with chorales, marches or pop. Pleasure keeps you playing.'}]],
+ faq:[[{nl:'Kan ik op mijn leeftijd nog beter worden?',en:'Can I still improve at my age?'},{nl:'Ja. Je kunt op elke leeftijd nieuwe vaardigheden leren. Het gaat soms wat langzamer, maar met goed oefenen blijf je vooruitgaan.',en:'Yes. You can learn new skills at any age. It may go a little slower, but with good practice you keep improving.'}],
+  [{nl:'Wat doe ik als mijn gebit verandert?',en:'What if my teeth change?'},{nl:'Vertel je tandarts dat je een blaasinstrument speelt. Geef je lippen na een behandeling tijd om te wennen en begin weer kort en vaak.',en:'Tell your dentist you play a wind instrument. After treatment, give your lips time to adapt and start again short and often.'}],
+  [{nl:'Ik hoor minder goed in het orkest.',en:'I hear less well in the band.'},{nl:'Laat je gehoor testen en draag oordoppen voor musici. De les over je gehoor legt uit hoe je toch goed samen blijft spelen.',en:'Have your hearing tested and wear musicians\' earplugs. The lesson on hearing explains how to keep playing well together.'}],
+  [{nl:'Ik word sneller moe. Moet ik stoppen?',en:'I tire more quickly. Should I stop?'},{nl:'Nee, pas je oefenen aan: korter, vaker en met meer rust. Veel spelers spelen tot op hoge leeftijd met plezier door.',en:'No, adapt your practice: shorter, more often and with more rest. Many players keep playing with pleasure into old age.'}]],
+ ask:{nl:['Ik ben 67, kan ik nog beter worden?','Hoe warm ik op als ik stijf ben?','Welke oordoppen zijn goed?'],en:['I\'m 67, can I still improve?','How do I warm up when I\'m stiff?','Which earplugs are good?']}}
+};
+
+const TEACH=[
+{n:{nl:'Onderzoek in het kort',en:'Research digests'},d:{nl:'Akoestiek en motorisch leren in twee pagina\'s: wat onderzoek laat zien, en apart wat dat betekent voor je les.',en:'Acoustics and motor learning in two pages: what research shows, and separately what it means for your lesson.'}},
+{n:{nl:'Huiswerk in één link',en:'Homework in one link'},d:{nl:'Stel een set samen van lessen, klankvoorbeelden en play-alongs en stuur die naar je leerling.',en:'Put together lessons, sound models and play-alongs and send them to your pupil.'}},
+{n:{nl:'Play-alongs voor de repetitie',en:'Play-alongs before rehearsal'},d:{nl:'Per partij en per stem, zodat de repetitie gaat over samenspelen in plaats van noten leren.',en:'Per part and voice, so rehearsal is about playing together rather than learning notes.'}},
+{n:{nl:'Lesgeven aan groepen en volwassenen',en:'Teaching groups and adults'},d:{nl:'Werkvormen voor groepsles, laatbloeiers en herintreders.',en:'Approaches for group lessons, late starters and returners.'}},
+{n:{nl:'Feedback geven op klank',en:'Giving feedback on sound'},d:{nl:'De aandacht naar het geluid sturen in plaats van naar het lichaam.',en:'Pointing attention to the sound rather than the body.'}},
+{n:{nl:'Repetitietechniek',en:'Rehearsal technique'},d:{nl:'Stemmen, balans en de akoestiek van het repetitielokaal.',en:'Tuning, balance and the acoustics of the rehearsal room.'}}
+];
+
+const PRIN=[
+{n:{nl:'Gratis',en:'Free'},d:{nl:'Geen abonnement en geen account.',en:'No subscription and no account.'}},
+{n:{nl:'Spelen eerst',en:'Playing first'},d:{nl:'Klankvoorbeeld en play-along voorop, uitleg daaromheen.',en:'Sound model and play-along first, explanation around it.'}},
+{n:{nl:'Kort',en:'Short'},d:{nl:'Lessen van 2 tot 5 minuten, één punt per les.',en:'Lessons of 2 to 5 minutes, one point each.'}},
+{n:{nl:'Pak wat je wilt',en:'Take what you like'},d:{nl:'Een open buffet naast je les en je orkest, geen verplichte cursus.',en:'An open buffet next to your lessons and band, not a compulsory course.'}},
+{n:{nl:'Elk scherm',en:'Every screen'},d:{nl:'Telefoon op de lessenaar, laptop, of de tv met goed geluid.',en:'Phone on the stand, laptop, or the TV with good sound.'}},
+{n:{nl:'Actuele kennis',en:'Current knowledge'},d:{nl:'Gebaseerd op akoestiek en motorisch leren van nu.',en:'Based on today\'s acoustics and motor learning.'}}
+];
+
+const TUTOR={
+nl:[['u','Mijn hoge tonen klinken dun en ik word snel moe. Moet ik harder drukken?'],
+['a','Harder drukken maakt het meestal erger: de lippen kunnen dan minder vrij trillen. Begin bij de klank. Luister een paar keer naar het klankvoorbeeld van lange tonen, speel daarna een lipbinding langzaam omhoog en stop zodra de klank dun wordt. Kort en vaak werkt hier beter dan lang.',['Langzame lipbindingen','De lippen als klep','Kort en vaak werkt beter dan lang']],
+['u','Hoe lang moet ik dan per dag oefenen?'],
+['a','Voor dit doel: een paar keer per dag vijf tot tien minuten, met rust ertussen. Neem na een week jezelf op en vergelijk met het voorbeeld; dat zegt meer dan het aantal minuten.',['Neem jezelf op en vergelijk']]],
+en:[['u','My high notes sound thin and I tire quickly. Should I press harder?'],
+['a','Pressing harder usually makes it worse: the lips can vibrate less freely. Start from the sound. Listen to the long-note sound model a few times, then play a lip slur slowly upwards and stop as soon as the sound gets thin. Short and often works better than long here.',['Slow lip slurs','The lips as a valve','Short and often beats long']],
+['u','How long should I practise each day, then?'],
+['a','For this goal: five to ten minutes a few times a day, with rest in between. After a week, record yourself and compare with the model; that tells you more than the number of minutes.',['Record yourself and compare']]]
+};
+const SUGG={nl:['Hoe stem ik zuiver in het orkest?','Ik ben 67, kan ik nog beter worden?','Wat betekent dit ritme?','Hoe bereid ik examen A voor?'],en:['How do I tune in the band?','I\'m 67, can I still improve?','What does this rhythm mean?','How do I prepare for exam A?']};
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tt;
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2600)}
+const head=(k,title,lead)=>`<section class="pagehead band"><div class="wrap"><div class="crumb"><a href="#home">Bandroom</a> / ${esc(u().nav[k])}</div><h1>${title}</h1><p>${lead}</p></div></section>`;
+
+function thumb(c,label,dur){return `<div class="thumb" style="background:linear-gradient(135deg,${c},#11141a)">${label?`<em>${esc(label)}</em>`:''}<button class="pl" data-play aria-label="Play">${ICON.play}</button>${dur?`<small>${esc(dur)}</small>`:''}</div>`}
+
+/* ---------- scene ---------- */
+const SCENE=`<svg class="scene" viewBox="0 0 640 440" role="img" aria-label="${''}">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d1020"/><stop offset="1" stop-color="#9c1527"/></linearGradient>
+<linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2a14"/><stop offset="1" stop-color="#3e1c0d"/></linearGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3b6a"/><stop offset="1" stop-color="#0e1a33"/></linearGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd35a"/><stop offset="1" stop-color="#c78a0c"/></linearGradient>
+<radialGradient id="lampg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".55"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient>
+<clipPath id="tvc"><rect x="150" y="70" width="330" height="186" rx="4"/></clipPath>
+</defs>
+<rect width="640" height="440" fill="url(#wall)"/>
+<rect x="0" y="330" width="640" height="110" fill="url(#flr)"/>
+<path d="M0 330h640" stroke="#2a1208" stroke-width="3"/>
+<circle cx="575" cy="150" r="110" fill="url(#lampg)"/>
+<!-- lamp -->
+<path d="M560 330V150" stroke="#2b2b30" stroke-width="5"/><path d="M540 330h40" stroke="#2b2b30" stroke-width="6" stroke-linecap="round"/>
+<path d="M545 110h60l-12 42h-36z" fill="#f6d98a"/><path d="M575 110h30l-12 42h-18z" fill="#e3bf62"/>
+<!-- plant -->
+<path d="M40 330h50l-6-46H46z" fill="#2d2f36"/><path d="M68 284h16l-6 46h-6z" fill="#23252b"/>
+<path d="M65 284c-30-30-30-70-10-90 4 30 10 60 10 90z" fill="#2f7a46"/><path d="M65 284c10-40 30-70 55-80-8 30-25 60-55 80z" fill="#3c9457"/><path d="M65 284c-6-50 0-90 10-110 8 40 4 80-10 110z" fill="#4aa866"/>
+<!-- cabinet -->
+<rect x="130" y="278" width="370" height="52" rx="4" fill="#2b1a10"/><rect x="130" y="278" width="370" height="8" fill="#3d2618"/>
+<path d="M140 330v10M490 330v10" stroke="#1a0f08" stroke-width="6"/>
+<rect x="300" y="292" width="40" height="26" rx="3" fill="#1d120a"/>
+<!-- tv -->
+<rect x="142" y="62" width="346" height="202" rx="8" fill="#0b0c10"/>
+<g clip-path="url(#tvc)">
+<rect x="150" y="70" width="330" height="186" fill="url(#scr)"/>
+<path d="M150 200h330v56H150z" fill="#0b142a"/>
+<ellipse cx="240" cy="110" rx="60" ry="40" fill="#efb320" opacity=".18"/><ellipse cx="400" cy="100" rx="70" ry="40" fill="#fff" opacity=".08"/>
+<g fill="#08101f">
+<circle cx="200" cy="168" r="10"/><path d="M186 200c0-18 6-24 14-24s14 6 14 24z"/>
+<circle cx="250" cy="164" r="10"/><path d="M236 200c0-18 6-26 14-26s14 8 14 26z"/>
+<circle cx="300" cy="160" r="11"/><path d="M285 200c0-20 6-28 15-28s15 8 15 28z"/>
+<circle cx="352" cy="164" r="10"/><path d="M338 200c0-18 6-26 14-26s14 8 14 26z"/>
+<circle cx="404" cy="168" r="10"/><path d="M390 200c0-18 6-24 14-24s14 6 14 24z"/>
+</g>
+<g stroke="#efb320" stroke-width="3" stroke-linecap="round"><path d="M212 180l20-6"/><path d="M262 176l22-8"/><path d="M366 176l20-6"/></g>
+<circle cx="234" cy="173" r="4" fill="#efb320"/><circle cx="286" cy="167" r="5" fill="#efb320"/><circle cx="388" cy="169" r="4" fill="#efb320"/>
+<rect x="150" y="214" width="330" height="42" fill="#f4f1ec"/>
+<g stroke="#9aa0ab" stroke-width="1"><path d="M150 222h330M150 228h330M150 234h330M150 240h330M150 246h330"/></g>
+<g class="sweep" fill="#161a22">
+<ellipse cx="180" cy="240" rx="4" ry="3"/><path d="M184 240v-16" stroke="#161a22" stroke-width="1.5"/>
+<ellipse cx="210" cy="234" rx="4" ry="3"/><path d="M214 234v-16" stroke="#161a22" stroke-width="1.5"/>
+<ellipse cx="240" cy="231" rx="4" ry="3"/><path d="M244 231v-16" stroke="#161a22" stroke-width="1.5"/>
+<ellipse cx="270" cy="237" rx="4" ry="3"/><path d="M274 237v-16" stroke="#161a22" stroke-width="1.5"/>
+<ellipse cx="300" cy="228" rx="4" ry="3"/><path d="M304 228v-16" stroke="#161a22" stroke-width="1.5"/>
+<ellipse cx="330" cy="234" rx="4" ry="3"/><path d="M334 234v-16" stroke="#161a22" stroke-width="1.5"/>
+<ellipse cx="360" cy="240" rx="4" ry="3"/><path d="M364 240v-16" stroke="#161a22" stroke-width="1.5"/>
+<ellipse cx="390" cy="231" rx="4" ry="3"/><path d="M394 231v-16" stroke="#161a22" stroke-width="1.5"/>
+<ellipse cx="420" cy="225" rx="4" ry="3"/><path d="M424 225v-16" stroke="#161a22" stroke-width="1.5"/>
+<ellipse cx="450" cy="231" rx="4" ry="3"/><path d="M454 231v-16" stroke="#161a22" stroke-width="1.5"/>
+<ellipse cx="480" cy="237" rx="4" ry="3"/><path d="M484 237v-16" stroke="#161a22" stroke-width="1.5"/>
+<ellipse cx="510" cy="234" rx="4" ry="3"/><path d="M514 234v-16" stroke="#161a22" stroke-width="1.5"/>
+<ellipse cx="540" cy="228" rx="4" ry="3"/><path d="M544 228v-16" stroke="#161a22" stroke-width="1.5"/>
+<ellipse cx="570" cy="234" rx="4" ry="3"/><path d="M574 234v-16" stroke="#161a22" stroke-width="1.5"/>
+<ellipse cx="600" cy="240" rx="4" ry="3"/><path d="M604 240v-16" stroke="#161a22" stroke-width="1.5"/>
+<ellipse cx="630" cy="231" rx="4" ry="3"/><path d="M634 231v-16" stroke="#161a22" stroke-width="1.5"/>
+<ellipse cx="660" cy="225" rx="4" ry="3"/><path d="M664 225v-16" stroke="#161a22" stroke-width="1.5"/>
+<ellipse cx="690" cy="234" rx="4" ry="3"/><path d="M694 234v-16" stroke="#161a22" stroke-width="1.5"/>
+<ellipse cx="720" cy="240" rx="4" ry="3"/><path d="M724 240v-16" stroke="#161a22" stroke-width="1.5"/>
+<ellipse cx="750" cy="231" rx="4" ry="3"/><path d="M754 231v-16" stroke="#161a22" stroke-width="1.5"/>
+</g>
+<path d="M262 216v40" stroke="#b3172b" stroke-width="2.5"/>
+</g>
+<rect x="146" y="66" width="338" height="194" rx="6" fill="none" stroke="#2a2d35" stroke-width="2"/>
+<!-- music stand -->
+<path d="M210 430l30-120M270 430l-30-120M240 310v120" stroke="#1b1d22" stroke-width="4" stroke-linecap="round"/>
+<path d="M188 268l104 -8 6 52-104 8z" fill="#1b1d22"/>
+<path d="M194 272l92-7 4 42-92 7z" fill="#f4f1ec"/>
+<g stroke="#9aa0ab" stroke-width=".8"><path d="M198 282l86-6M199 288l86-6M199 294l86-6M200 300l86-6"/></g>
+<!-- player -->
+<path d="M360 440c0-60 10-96 52-110 20-6 50-6 66 6 26 20 30 60 30 104z" fill="#1c3a5a"/>
+<path d="M440 330c18 4 40 14 54 40l-34 10z" fill="#16304b"/>
+<rect x="420" y="300" width="22" height="30" rx="8" fill="#e0b08f"/>
+<circle cx="430" cy="276" r="34" fill="#e8bd9b"/>
+<path d="M396 270c0-26 16-40 36-40 22 0 36 14 36 32-10-10-30-14-50-8-10 3-18 8-22 16z" fill="#3b2418"/>
+<path d="M462 262c4 10 4 22 0 32" stroke="#3b2418" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="404" cy="284" rx="4" ry="3" fill="#c9957a"/>
+<!-- cornet -->
+<g>
+<path d="M398 290l-58 -4" stroke="url(#brass)" stroke-width="7" stroke-linecap="round"/>
+<path d="M342 272l-38 -6 0 40 38 -12z" fill="url(#brass)"/>
+<ellipse cx="304" cy="286" rx="7" ry="21" fill="#a87208"/>
+<path d="M360 288c0-14 10-22 22-22 14 0 20 10 20 20" stroke="#d49b1a" stroke-width="6" fill="none"/>
+<path d="M366 274v-12M374 272v-12M382 272v-12" stroke="#e7b43a" stroke-width="5" stroke-linecap="round"/>
+<circle cx="366" cy="260" r="3.5" fill="#fff1c2"/><circle cx="374" cy="258" r="3.5" fill="#fff1c2"/><circle cx="382" cy="258" r="3.5" fill="#fff1c2"/>
+</g>
+<path d="M372 300c-10 10-14 20-10 30 10 4 22-4 30-14z" fill="#e0b08f"/>
+<path d="M404 310c-6 10-6 20 0 26 10 0 18-10 20-20z" fill="#e0b08f"/>
+<!-- sofa edge shadow -->
+<path d="M0 440h640v-14H0z" fill="#2a1208" opacity=".5"/>
+</svg>`;
+
+const WEEK=`<svg viewBox="0 0 320 180" aria-hidden="true">
+<rect width="320" height="180" fill="#0e1a33"/>
+<ellipse cx="160" cy="60" rx="120" ry="60" fill="#efb320" opacity=".12"/>
+<g fill="#08101f"><circle cx="80" cy="88" r="9"/><path d="M66 118c0-16 6-22 14-22s14 6 14 22z"/><circle cx="130" cy="84" r="9"/><path d="M116 118c0-16 6-24 14-24s14 8 14 24z"/><circle cx="180" cy="84" r="9"/><path d="M166 118c0-16 6-24 14-24s14 8 14 24z"/><circle cx="230" cy="88" r="9"/><path d="M216 118c0-16 6-22 14-22s14 6 14 22z"/></g>
+<rect y="124" width="320" height="56" fill="#f4f1ec"/>
+<g stroke="#9aa0ab" stroke-width="1"><path d="M0 134h320M0 142h320M0 150h320M0 158h320M0 166h320"/></g>
+<g fill="#161a22"><ellipse cx="40" cy="154" rx="5" ry="3.5"/><ellipse cx="80" cy="146" rx="5" ry="3.5"/><ellipse cx="120" cy="142" rx="5" ry="3.5"/><ellipse cx="160" cy="150" rx="5" ry="3.5"/><ellipse cx="200" cy="158" rx="5" ry="3.5"/><ellipse cx="240" cy="150" rx="5" ry="3.5"/><ellipse cx="280" cy="142" rx="5" ry="3.5"/></g>
+<path d="M140 126v54" stroke="#b3172b" stroke-width="3"/>
+<circle cx="160" cy="62" r="24" fill="#ffffffe6"/><path d="M153 50l20 12-20 12z" fill="#b3172b"/>
+</svg>`;
+
+/* ---------- views ---------- */
+const V={};
+V.home=()=>{const nl=L==='nl';return `
+<section class="hero band"><div class="wrap">
+ <div>
+  <div class="hgrid">${[['meespelen','along',nl?'Meespelen':'Play along',nl?'Speel thuis mee met een orkest of de originele clip.':'Play along at home with a band or the original clip.'],
+    ['klank','listen',nl?'Klankvoorbeelden':'Sound models',nl?'Hoor hoe je instrument kan klinken, en speel het na.':'Hear how your instrument can sound, and copy it.'],
+    ['leren','learn',nl?'Theorie':'Theory',nl?'Korte achtergronden over klank, techniek en oefenen.':'Short background on sound, technique and practising.'],
+    ['tutor','chat',nl?'AI-assistent':'AI assistant',nl?'Stel je eigen vraag, op elk moment.':'Ask your own question, any time.']]
+   .map(([h,i,a,b])=>`<a class="ht" href="#${h}"><span class="ic">${ICON[i]}</span><b>${a}</b><span>${b}</span></a>`).join('')}</div>
+  <div class="facts">${(nl?['Gratis','Geen account','Telefoon, laptop of tv']:['Free','No account','Phone, laptop or TV']).map(x=>`<span>${ICON.check}${x}</span>`).join('')}</div>
+ </div>
+ <div>${SCENE.replace('aria-label=""',`aria-label="${nl?'Een speler met cornet speelt thuis mee met een orkest op de tv':'A cornet player at home plays along with a band on the TV'}"`)}</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>${nl?'Voor wie is Bandroom?':'Who is Bandroom for?'}</h2>
+ <div class="doors">${[['beginners',USERS.beginners.c,'seed',USERS.beginners.h,USERS.beginners.s],['herintreders',USERS.herintreders.c,'back',USERS.herintreders.h,USERS.herintreders.s],['senioren',USERS.senioren.c,'heart',USERS.senioren.h,USERS.senioren.s],['docenten','#0f5c5c','teach',{nl:'Docenten',en:'Teachers'},{nl:'En dirigenten',en:'And conductors'}]]
+  .map(([h,c,i,a,b])=>`<a class="door" href="#${h}" style="background:${c}"><span class="big">${ICON[i]}</span><b>${esc(t(a))}</b><span>${esc(t(b))}</span><em>${nl?'Begin hier':'Start here'} &rarr;</em></a>`).join('')}</div>
+</div></section>
+
+<section class="band week"><div class="wrap split">
+ <div class="tv">${WEEK}</div>
+ <div>
+  <h2>${nl?'Deze week: koraal in twee stemmen':'This week: a chorale in two voices'}</h2>
+  <p>${nl?'Luister eerst naar het klankvoorbeeld, speel dan de eerste of tweede stem mee. Zet hem op de tv en je speelt in je eigen huiskamer met een orkest.':'Listen to the sound model first, then play the first or second voice. Put it on the TV and you are playing with a band in your living room.'}</p>
+  <div class="btns"><a class="btn y" href="https://www.youtube.com/playlist?list=PLb0I9lRsMeAocVTSJmUfq7kM0vngYsTQT" target="_blank" rel="noopener">${nl?'Open op YouTube':'Open on YouTube'}</a><a class="btn w" href="#meespelen">${nl?'Alle play-alongs':'All play-alongs'}</a></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>${nl?'Zo werkt Bandroom':'How Bandroom works'}</h2>
+ <div class="prin" style="margin-top:18px">${PRIN.map(p=>`<div><b>${esc(t(p.n))}</b><span>${esc(t(p.d))}</span></div>`).join('')}</div>
+</div></section>`};
+
+let klankF='all';
+V.klank=()=>{const nl=L==='nl';const list=KLANK.filter(k=>klankF==='all'||k.f===klankF);return head('klank',
+ nl?'Klankvoorbeelden':'Sound models',
+ nl?'Je leert een klank door hem vaak te horen. Elk voorbeeld is kort, per instrument, en zo gemaakt dat je hem direct kunt naspelen.':'You learn a sound by hearing it often. Every model is short, per instrument, and made so you can copy it straight away.')+
+`<section class="band"><div class="wrap">
+<div class="filters" role="group">${[{id:'all',nl:u().all,en:u().all},...FAM].map(f=>`<button class="chip ${klankF===f.id?'on':''}" data-kf="${f.id}">${esc(t(f))}</button>`).join('')}</div>
+<div class="grid">${list.map(k=>`<article class="card">${thumb(k.c,t(k.i),k.m)}<div class="b"><h3>${esc(t(k.n))}</h3><p>${esc(t(k.d))}</p><div class="tags"><span>${esc(t(FAM.find(f=>f.id===k.f)))}</span><span>${esc(t(k.i))}</span></div></div></article>`).join('')}</div>
+<p class="note">${nl?'Voorbeeldinhoud. Video\'s staan op YouTube; Bandroom ordent en linkt ze.':'Sample content. Videos live on YouTube; Bandroom organises and links them.'}</p>
+</div></section>`};
+
+let paF='all';
+V.meespelen=()=>{const nl=L==='nl';const list=PA.filter(p=>paF==='all'||p.g===paF);return head('meespelen',
+ nl?'Meespelen':'Play along',
+ nl?'Speel thuis in het orkest, wanneer je wilt, ook in de lange zomerstop. Van koralen tot pop met de originele clip.':'Play in the band at home, whenever you like, also during the long summer break. From chorales to pop with the original clip.')+
+`<section class="band"><div class="wrap">
+<div class="filters">${[{id:'all',nl:u().all,en:u().all},...PAG].map(f=>`<button class="chip ${paF===f.id?'on':''}" data-pf="${f.id}">${esc(t(f))}</button>`).join('')}</div>
+<div class="grid">${list.map(p=>`<article class="card">${thumb(p.c,t(PAG.find(g=>g.id===p.g)),t(p.m))}<div class="b"><h3>${esc(t(p.n))}</h3><p>${esc(t(p.d))}</p>${p.real?`<div class="tags"><a class="btn r" style="min-height:44px;font-size:16px" href="${p.url}" target="_blank" rel="noopener">${nl?'Bekijk op YouTube':'Watch on YouTube'}</a></div>`:''}</div></article>`).join('')}</div>
+</div></section>
+<section class="band panel"><div class="wrap split">
+ <div><h2>${nl?'Zo speel je mee':'How to play along'}</h2><p class="lead">${nl?'Elke play-along heeft dezelfde opbouw, zodat je steeds zelfstandiger wordt.':'Every play-along follows the same steps, so you grow more independent each time.'}</p></div>
+ <ol class="plan">${STAGES.map((s,i)=>`<li><span class="k">${i+1}</span><span class="t"><b>${esc(t(s.n))}</b><small>${esc(t(s.d))}</small></span></li>`).join('')}</ol>
+</div></section>`};
+
+V.leren=()=>{const nl=L==='nl';return head('leren',
+ nl?'Theoretische achtergronden':'Theoretical background',
+ nl?'Korte lessen van 2 tot 5 minuten. Elke les begint met iets om te spelen en eindigt met iets dat je daarna zelf kunt.':'Short lessons of 2 to 5 minutes. Every lesson starts with something to play and ends with something you can then do on your own.')+
+`<section class="band"><div class="wrap"><div class="topics">${TOPICS.map((tp,i)=>`<div class="topic"><h3><i>${i+1}</i>${esc(t(tp.n))}</h3><ul>${tp.l.map(([n,m])=>`<li><button data-lesson>${esc(t(n))}</button><span>${m} ${u().min}</span></li>`).join('')}</ul></div>`).join('')}</div>
+<p class="note">${nl?'Voorbeeldtitels.':'Sample titles.'}</p></div></section>`};
+
+let tab={beginners:0};
+const userPage=id=>()=>{const nl=L==='nl';const U=USERS[id];const ti=tab[id]||0;const w=WHO.find(x=>x.id===U.tabs[ti].w);return `
+<section class="uhead band" style="background:${U.c}"><div class="wrap">
+ <div class="crumb"><a href="#home">Bandroom</a> / ${esc(t(U.h))}</div>
+ <div class="uh"><span class="big">${ICON[U.ic]}</span><div><h1>${esc(t(U.h))}</h1><p>${esc(t(U.lead))}</p></div></div>
+</div></section>
+<section class="band"><div class="wrap">
+ ${U.tabs.length>1?`<div class="who" role="tablist">${U.tabs.map((x,i)=>`<button class="chip ${i===ti?'on':''}" role="tab" aria-selected="${i===ti}" data-tab="${id}" data-i="${i}">${esc(t(x.n))}</button>`).join('')}</div>`:''}
+ <div class="split" style="margin-top:${U.tabs.length>1?26:0}px;align-items:start">
+  <div><h2>${nl?'Begin hier':'Start here'}</h2><p class="lead">${esc(t(w.d))}</p>
+   <b>${nl?'HaFaBra-niveau':'HaFaBra level'}</b><div class="levels">${['A','B','C','D'].map(x=>`<span class="${x===w.lv?'on':''}">${x}</span>`).join('')}</div></div>
+  <ol class="plan">${w.p.map(([k,n,s])=>`<li><span class="k">${esc(t(KIND[k]))}</span><span class="t"><b>${esc(t(n))}</b><small>${esc(t(s))}</small></span><button class="pl2" data-${k==='les'?'lesson':'play'} aria-label="Open">${ICON.play}</button></li>`).join('')}</ol>
+ </div>
+</div></section>
+<section class="band panel"><div class="wrap">
+ <h2>${esc(t(U.ph))}</h2>
+ <div class="steps">${U.steps.map(([a,b,c],i)=>`<div class="${i<U.on?'on':''}"><small>${esc(t(a))}</small><b>${esc(t(b))}</b><span>${esc(t(c))}</span></div>`).join('')}</div>
+</div></section>
+<section class="band"><div class="wrap split" style="align-items:start">
+ <div><h2>${nl?'Vaak gestelde vragen':'Frequently asked questions'}</h2>
+  <div class="faq">${U.faq.map(([q,a])=>`<details><summary>${esc(t(q))}</summary><p>${esc(t(a))}</p></details>`).join('')}</div></div>
+ <div class="askbox"><h2>${nl?'Vraag het de AI-assistent':'Ask the AI assistant'}</h2><p>${nl?'Staat je vraag er niet bij? De assistent antwoordt op elk uur, met de lessen van Bandroom als bron.':'Is your question not listed? The assistant answers at any hour, using Bandroom\'s lessons as its source.'}</p>
+  <div class="sugg">${U.ask[L].map(s=>`<button class="chip" data-ask>${esc(s)}</button>`).join('')}</div></div>
+</div></section>
+<p class="note band" style="padding-block:0 28px">${nl?'Voorbeeldinhoud.':'Sample content.'}</p>`};
+V.beginners=userPage('beginners');
+V.herintreders=userPage('herintreders');
+V.senioren=userPage('senioren');
+
+V.tutor=()=>{const nl=L==='nl';return head('tutor',
+ nl?'AI-assistent':'AI assistant',
+ nl?'De AI-assistent beantwoordt je eigen vragen, op elk uur, met de lessen en klankvoorbeelden van Bandroom als bron. Hij vervangt je docent niet; hij helpt je tussen de lessen door.':'The AI tutor answers your own questions, at any hour, using Bandroom\'s lessons and sound models as its source. It does not replace your teacher; it helps you between lessons.')+
+`<section class="band"><div class="wrap">
+<div class="chat"><div class="msgs" id="msgs">${TUTOR[L].map(([r,txt,src])=>`<div class="m ${r}">${esc(txt)}${src?`<span class="src">${nl?'Bronnen':'Sources'}: ${src.map(s=>`<a href="#leren">${esc(s)}</a>`).join(', ')}</span>`:''}</div>`).join('')}</div>
+<form class="ask" id="ask"><input id="askq" placeholder="${nl?'Stel je vraag':'Ask your question'}" aria-label="${nl?'Stel je vraag':'Ask your question'}"><button class="btn r" type="submit">${nl?'Vraag':'Ask'}</button></form></div>
+<div class="sugg">${SUGG[L].map(s=>`<button class="chip" data-sugg>${esc(s)}</button>`).join('')}</div>
+<p class="note">${nl?'Voorbeeldgesprek. In het prototype beantwoordt de assistent nog geen nieuwe vragen.':'Sample conversation. In the prototype the assistant does not answer new questions yet.'}</p>
+</div></section>`};
+
+V.docenten=()=>{const nl=L==='nl';const card=(x,i)=>`<div class="tile"><span class="ic">${ICON[i%2?'teach':'learn']}</span><h3>${esc(t(x.n))}</h3><p>${esc(t(x.d))}</p></div>`;return `
+<section class="uhead band" style="background:#0f5c5c"><div class="wrap">
+ <div class="crumb"><a href="#home">Bandroom</a> / ${esc(u().nav.docenten)}</div>
+ <div class="uh"><span class="big">${ICON.teach}</span><div><h1>${nl?'Docenten':'Teachers'}</h1><p>${nl?'Dezelfde kennis als je leerlingen, direct bruikbaar in je les. Bandroom neemt het routinewerk over, zodat jouw tijd gaat naar wat alleen jij kunt geven.':'The same knowledge as your pupils, ready to use in your lessons. Bandroom takes over the routine, so your time goes to what only you can give.'}</p></div></div>
+</div></section>
+<section class="band"><div class="wrap"><h2>${nl?'Voor je les':'For your lessons'}</h2><div class="grid" style="margin-top:18px">${[0,1,3,4].map((k,i)=>card(TEACH[k],i)).join('')}</div></div></section>
+<section class="band panel"><div class="wrap"><h2>${nl?'Ook voor dirigenten':'Also for conductors'}</h2><div class="grid" style="margin-top:18px">${[2,5].map((k,i)=>card(TEACH[k],i+1)).join('')}</div></div></section>
+<section class="band week"><div class="wrap split">
+ <div><h2>${nl?'Docenten worden niet vervangen, maar vermenigvuldigd':'Teachers are not replaced but multiplied'}</h2></div>
+ <div><p>${nl?'Wat eenmaal gemaakt is, helpt iedere leerling. Geef lessen en play-alongs mee als huiswerk, en gebruik de les om te luisteren naar deze leerling, vandaag, en de aandacht naar de klank te sturen.':'What is made once helps every pupil. Set lessons and play-alongs as homework, and use the lesson to listen to this pupil, today, and point their attention to the sound.'}</p>
+ <a class="btn y" href="#leren">${nl?'Bekijk de lessen':'See the lessons'}</a></div>
+</div></section>`};
+
+V.over=()=>{const nl=L==='nl';return head('over',
+ nl?'Over Bandroom':'About Bandroom',
+ nl?'Bandroom is een gratis digitale leeromgeving voor iedereen die speelt in harmonie, fanfare of brassband, in heel Noordwest-Europa.':'Bandroom is a free digital learning environment for everyone who plays in a wind, fanfare or brass band, across north-west Europe.')+
+`<section class="band"><div class="wrap split" style="align-items:start">
+ <div>
+  <h2>${nl?'Waarom':'Why'}</h2>
+  <p>${nl?'Je leert spelen door te horen hoe het kan klinken en dat na te doen, vaak en kort. Met klankvoorbeelden en play-alongs kan dat overal en op elk moment. Bandroom brengt het beste lesmateriaal uit heel Europa samen, gebaseerd op wat we nu weten over akoestiek en motorisch leren.':'You learn to play by hearing how it can sound and copying it, often and briefly. With sound models and play-alongs, that works anywhere and any time. Bandroom brings together the best teaching material from across Europe, based on what we now know about acoustics and motor learning.'}</p>
+  <p>${nl?'Het doel: zelfstandige spelers die hun leven lang blijven spelen, en daarmee hun orkest versterken.':'The aim: autonomous players who keep playing for life, and strengthen their band.'}</p>
+ </div>
+ <div>
+  <h2>${nl?'Achter de schermen':'Behind the scenes'}</h2>
+  <p>${nl?'Een kenniscentrum verzamelt actuele kennis en goede praktijk, toetst die, houdt onderzoek en lesadvies apart, en maakt er nieuwe klankvoorbeelden, play-alongs en lessen van.':'A knowledge centre gathers current knowledge and good practice, checks it, keeps research apart from teaching advice, and turns it into new sound models, play-alongs and lessons.'}</p>
+  <p>${nl?'Video\'s staan op YouTube; de site ordent en linkt ze. Talen: Nederlands en Engels eerst, Duits, Fries en Frans volgen.':'Videos live on YouTube; the site organises and links them. Languages: Dutch and English first, German, Frisian and French to follow.'}</p>
+ </div>
+</div></section>
+<section class="band panel"><div class="wrap">
+ <h2>${nl?'Voorbeelden die nu al werken':'Examples that already work'}</h2>
+ <div class="ex" style="margin-top:16px">
+  <a href="https://www.windplayer.nl" target="_blank" rel="noopener"><b>windplayer.nl</b><span>${nl?'Pop-play-alongs met de originele clip, de partij synchroon in beeld en bladmuziek.':'Pop play-alongs with the original clip, the part in sync on screen and sheet music.'}</span></a>
+  <a href="https://www.jaapklijnstra.nl" target="_blank" rel="noopener"><b>jaapklijnstra.nl</b><span>${nl?'Akoestiek, motorisch leren en oefenen voor koperblazers en hun docenten.':'Acoustics, motor learning and practice for brass players and their teachers.'}</span></a>
+  <a href="https://www.youtube.com/playlist?list=PLb0I9lRsMeAocVTSJmUfq7kM0vngYsTQT" target="_blank" rel="noopener"><b>Rode Boekje play-alongs</b><span>${nl?'Koralen voor cornet in twee stemmen, op YouTube.':'Chorales for cornet in two voices, on YouTube.'}</span></a>
+ </div>
+</div></section>`};
+
+/* ---------- search ---------- */
+function index(){const r=[];
+ KLANK.forEach(k=>r.push({n:t(k.n)+' · '+t(k.i),k:'klank'}));
+ PA.forEach(p=>r.push({n:t(p.n),k:'meespelen'}));
+ TOPICS.forEach(tp=>tp.l.forEach(([n])=>r.push({n:t(n),k:'leren'})));
+ Object.entries(USERS).forEach(([k,x])=>r.push({n:t(x.h)+' · '+t(x.s),k}));
+
+ TEACH.forEach(x=>r.push({n:t(x.n),k:'docenten'}));
+ return r}
+
+/* ---------- shell ---------- */
+let pendingQ='';
+const USR=['beginners','herintreders','senioren','docenten'],LIB=['meespelen','klank','leren','tutor'];
+function chrome(){
+ document.documentElement.lang=L;
+ $('#protobar').textContent=u().proto;
+ $('#q').placeholder=u().search;$('#q').setAttribute('aria-label',u().search);
+ $('#lang').innerHTML=LANGS.map(([c,l])=>`<option value="${c}" ${c===L?'selected':''} ${UI[c]?'':'disabled'}>${l}${UI[c]?'':' · '+esc(u().soon)}</option>`).join('');
+ const nl=L==='nl';
+ $('#foot').innerHTML=`<div><b>Bandroom</b><p>${nl?'Gratis leeromgeving voor harmonie, fanfare en brassband in Noordwest-Europa.':'Free learning environment for wind, fanfare and brass bands in north-west Europe.'}</p><p style="font-size:14px">bandroom.eu · ${esc(u().proto)}</p></div>
+ <div><b>${nl?'Voor wie':'Who for'}</b>${USR.map(k=>`<a href="#${k}">${esc(u().nav[k])}</a>`).join('')}</div>
+ <div><b>${nl?'Bibliotheek':'Library'}</b>${[...LIB,'over'].map(k=>`<a href="#${k}">${esc(u().nav[k])}</a>`).join('')}</div>
+ <div><b>${nl?'Taal':'Language'}</b>${LANGS.map(([c,l])=>UI[c]?`<a href="#" data-l="${c}">${l==='NL'?'Nederlands':'English'}</a>`:`<a aria-disabled="true" style="opacity:.5">${{DE:'Deutsch',FY:'Frysk',FR:'Français'}[l]} · ${esc(u().soon)}</a>`).join('')}</div>`;
+}
+function route(){
+ let h=location.hash.slice(1);if(!V[h])h='home';
+ const ln=k=>`<a href="#${k}" class="${k===h?'on':''}">${esc(u().nav[k])}</a>`;
+ $('#nav').innerHTML=`<span class="grp">${USR.map(ln).join('')}</span><span class="grp lib">${LIB.map(ln).join('')}</span>`;
+ $('#main').innerHTML=V[h]();
+ if(h==='tutor'&&pendingQ){$('#askq').value=pendingQ;pendingQ=''}
+ $('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
+ document.title='Bandroom · '+u().nav[h];
+}
+function rerender(keepScroll){const y=scrollY;route();if(keepScroll)scrollTo(0,y)}
+
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-l]');if(g&&!g.disabled){e.preventDefault();L=g.dataset.l;try{localStorage.setItem('br-lang',L)}catch(x){}chrome();rerender(true);return}
+ const kf=e.target.closest('[data-kf]');if(kf){klankF=kf.dataset.kf;rerender(true);return}
+ const pf=e.target.closest('[data-pf]');if(pf){paF=pf.dataset.pf;rerender(true);return}
+ const tb=e.target.closest('[data-tab]');if(tb){tab[tb.dataset.tab]=+tb.dataset.i;rerender(true);return}
+ const ak=e.target.closest('[data-ask]');if(ak){pendingQ=ak.textContent;location.hash='tutor';return}
+ if(e.target.closest('[data-scroll]')){document.querySelector('.doors').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});return}
+ if(e.target.closest('[data-play]')){toast(u().toastPlay);return}
+ if(e.target.closest('[data-lesson]')){toast(u().toastLesson);return}
+ const s=e.target.closest('[data-sugg]');if(s){$('#askq').value=s.textContent;$('#askq').focus();return}
+ const r=e.target.closest('[data-go]');if(r){$('#res').classList.remove('show');$('#q').value='';$('#hits').innerHTML='';if(location.hash==='#'+r.dataset.go)rerender();else location.hash=r.dataset.go;scrollTo(0,0);return}
+ if(!e.target.closest('.search'))$('#res').classList.remove('show');
+});
+document.addEventListener('submit',e=>{if(e.target.id==='ask'){e.preventDefault();const q=$('#askq').value.trim();if(!q)return;const m=$('#msgs');
+ const a=document.createElement('div');a.className='m u';a.textContent=q;m.append(a);
+ const b=document.createElement('div');b.className='m a';b.textContent=L==='nl'?'In de echte site antwoordt de assistent hier, met links naar de lessen en klankvoorbeelden die bij je vraag passen.':'On the real site the assistant answers here, with links to the lessons and sound models that fit your question.';m.append(b);$('#askq').value=''}});
+$('#lang').addEventListener('change',e=>{L=e.target.value;try{localStorage.setItem('br-lang',L)}catch(x){}chrome();rerender(true)});
+$('#sbtn').addEventListener('click',()=>{const r=$('#res');const o=!r.classList.contains('show');r.classList.toggle('show',o);$('#sbtn').setAttribute('aria-expanded',o);if(o)$('#q').focus()});
+$('#menu').addEventListener('click',()=>{const n=$('#nav');n.classList.toggle('open');$('#menu').setAttribute('aria-expanded',n.classList.contains('open'))});
+$('#q').addEventListener('input',()=>{const q=$('#q').value.trim().toLowerCase();const r=$('#hits');if(q.length<2){r.innerHTML='';return}
+ const hits=index().filter(x=>x.n.toLowerCase().includes(q)).slice(0,8);
+ r.innerHTML=hits.length?hits.map(x=>`<button data-go="${x.k}" >${esc(x.n)}<small>${esc(u().nav[x.k])}</small></button>`).join(''):`<div style="padding:10px 12px">${esc(u().noRes)}</div>`;
+ });
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+chrome();route();
+}
+</script>
+</body>
+</html>
