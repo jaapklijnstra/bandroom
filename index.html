@@ -31,7 +31,8 @@ button,input,select{font:inherit}
 header{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--bg)}
 :root header{background:light-dark(#161a22,#0c0e12);color:#fff}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px Archivo,sans-serif;color:#fff}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 28px Archivo,sans-serif;color:#fff}
+.logo svg{width:42px!important;height:42px!important}
 .logo svg{width:34px;height:34px}
 nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:1340px;margin:0 auto;padding:8px max(5vw,16px)}
 .row2{background:light-dark(#232833,#171a21);border-top:1px solid #ffffff14}
@@ -41,10 +42,15 @@ nav a.on{background:var(--red);color:#fff}
 .tools{display:flex;gap:8px;align-items:center}
 .search{position:relative}
 .menu{display:none;background:none;border:1px solid #ffffff44;color:#fff;border-radius:8px;min-height:44px;padding:0 14px;font-weight:700}
-.lang{appearance:none;background:#ffffff12;color:#fff;border:1px solid #ffffff33;border-radius:8px;min-height:42px;padding:0 12px;font-weight:700;font-size:15px;cursor:pointer}
+.lang{appearance:none;background:#ffffff12;color:#fff;border:1px solid #ffffff33;border-radius:8px;min-height:40px;padding:0 12px;font-weight:700;font-size:15px;cursor:pointer}
 .lang option{color:#161a22;background:#fff}
-.sbtn{background:none;border:1px solid #ffffff33;color:#fff;border-radius:8px;width:44px;height:42px;display:grid;place-items:center;cursor:pointer}
-.results input{width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px;margin-bottom:4px}
+.util{background:light-dark(#0e1117,#08090c);border-bottom:1px solid #ffffff14}
+.uin{max-width:1340px;margin:0 auto;padding:6px max(5vw,16px);display:flex;justify-content:flex-end}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.search{display:flex;align-items:center}
+.search .mg{position:absolute;left:11px;color:#aab1bf;pointer-events:none}
+.search input{width:min(60vw,280px);min-height:40px;border-radius:8px;border:1px solid #ffffff33;background:#ffffff12;color:#fff;padding:0 12px 0 36px;font-size:16px}
+.search input::placeholder{color:#aab1bf}
 .logo{flex:none}
 @media(max-width:440px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .proto{background:var(--brass);color:#1a1400;font-size:14px;text-align:center;padding:5px 16px;font-weight:600}
@@ -170,7 +176,7 @@ footer a:hover{color:#fff}
 @media(max-width:820px){footer .wrap{grid-template-columns:1fr 1fr}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;max-width:min(92vw,560px);box-shadow:0 8px 30px #0005;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
 .toast.show{opacity:1}
-.results{position:absolute;right:0;top:48px;width:min(92vw,380px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px #0006;padding:6px;display:none;z-index:40}
+.results{position:absolute;right:0;top:46px;width:min(92vw,380px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px #0006;padding:6px;display:none;z-index:40}
 .results.show{display:block}
 .results button{display:block;width:100%;text-align:start;background:none;border:0;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--ink)}
 .results button:hover{background:var(--panel)}
@@ -204,15 +210,17 @@ footer a:hover{color:#fff}
 <body>
 <div class="proto" id="protobar">Prototype van bandroom.eu. Alle inhoud is voorbeeldinhoud.</div>
 <header>
+  <div class="util"><div class="uin">
+      <div class="tools">
+      <div class="search"><svg class="mg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Zoeken" aria-label="Zoeken" autocomplete="off"><div class="results" id="res"><div id="hits"></div></div></div>
+      <select class="lang" id="lang" aria-label="Taal"></select>
+    </div>
+  </div></div>
   <div class="top">
     <a class="logo" href="#home" aria-label="Bandroom home">
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#b3172b"/><path d="M8 24h14l8-8v16l-8-6H8z" fill="#efb320"/><circle cx="12" cy="24" r="3" fill="#fff"/><path d="M20 12h4v6h-4z" fill="#fff"/></svg>
       Bandroom
     </a>
-    <div class="tools">
-      <div class="search"><button class="sbtn" id="sbtn" aria-label="Zoeken" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><div class="results" id="res"><input id="q" type="search" placeholder="Zoeken" aria-label="Zoeken" autocomplete="off"><div id="hits"></div></div></div>
-      <select class="lang" id="lang" aria-label="Taal"></select>
-    </div>
   </div>
   <div class="row2"><nav id="nav" aria-label="Doelgroepen"></nav></div>
 </header>
@@ -703,8 +711,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='ask'){e.preventDefault(
  const a=document.createElement('div');a.className='m u';a.textContent=q;m.append(a);
  const b=document.createElement('div');b.className='m a';b.textContent=L==='nl'?'In de echte site antwoordt de assistent hier, met links naar de lessen en klankvoorbeelden die bij je vraag passen.':'On the real site the assistant answers here, with links to the lessons and sound models that fit your question.';m.append(b);$('#askq').value=''}});
 $('#lang').addEventListener('change',e=>{L=e.target.value;try{localStorage.setItem('br-lang',L)}catch(x){}chrome();rerender(true)});
-$('#sbtn').addEventListener('click',()=>{const r=$('#res');const o=!r.classList.contains('show');r.classList.toggle('show',o);$('#sbtn').setAttribute('aria-expanded',o);if(o)$('#q').focus()});
-$('#q').addEventListener('input',()=>{const q=$('#q').value.trim().toLowerCase();const r=$('#hits');if(q.length<2){r.innerHTML='';return}
+$('#q').addEventListener('input',()=>{const q=$('#q').value.trim().toLowerCase();const r=$('#hits');$('#res').classList.toggle('show',q.length>=2);if(q.length<2){r.innerHTML='';return}
  const hits=index().filter(x=>x.n.toLowerCase().includes(q)).slice(0,8);
  r.innerHTML=hits.length?hits.map(x=>`<button data-go="${x.k}" >${esc(x.n)}<small>${esc(u().nav[x.k])}</small></button>`).join(''):`<div style="padding:10px 12px">${esc(u().noRes)}</div>`;
  });
