@@ -28,8 +28,8 @@ button,input,select{font:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 
 /* header */
-header{position:relative;z-index:20;background:var(--ink);color:var(--bg)}
-:root header{background:light-dark(#161a22,#0c0e12);color:#fff}
+body>header{position:relative;z-index:20;background:var(--ink);color:var(--bg)}
+:root body>header{background:light-dark(#161a22,#0c0e12);color:#fff}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 28px Archivo,sans-serif;color:#fff}
 .logo svg{width:42px!important;height:42px!important}
@@ -211,6 +211,28 @@ body.inenv>header,body.inenv>#protobar,body.inenv>footer{display:none}
  .eb span{font-size:.8em}
  .ent .pic{max-width:300px;order:0}
 }
+.hero.start{min-height:0;display:block;padding-block:clamp(20px,5vw,56px)}
+.hero.start .wrap{display:block;max-width:760px}
+.start .kick{font:800 14px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin:0}
+.start h1{font:800 clamp(30px,5vw,48px)/1.05 Archivo,sans-serif;margin:6px 0 10px;color:#fff}
+.start .sub{font-size:clamp(16px,2vw,19px);line-height:1.45;color:#ffe9ea;margin:0}
+.steps3{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.steps3>li{display:flex;gap:12px;background:var(--card);color:var(--ink);border-radius:14px;padding:14px}
+.steps3 .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 16px Archivo,sans-serif}
+.steps3>li>div{flex:1;min-width:0}
+.steps3 h2{font:800 19px/1.2 Archivo,sans-serif;margin:4px 0 10px}
+.steps3 .later{background:#ffffff1f;color:#fff}.steps3 .later .n{background:var(--brass);color:#1a1400}.steps3 .later h2{margin-bottom:4px}.steps3 .later p{margin:0;color:#ffe9ea;font-size:15px}
+.lchips{display:flex;flex-wrap:wrap;gap:8px}
+.lchip{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 15px 'Source Sans 3',sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px}
+.lchip.on{background:var(--red);border-color:var(--red);color:#fff}
+.hero .steps3 .soon{margin:8px 0 0;font-size:13px;color:var(--soft)}
+.gpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gp{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:6px;min-height:56px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);text-decoration:none;color:var(--ink)}
+.gp:hover,.gp:focus-visible{border-color:var(--red)}
+.gp b{font:800 16px/1.15 Archivo,sans-serif}.gp small{grid-column:1;color:var(--soft);font-size:13px;line-height:1.2}
+.gp span{grid-row:1/3;grid-column:2;color:var(--red);font-size:24px;font-weight:700}
+body.onhome>header .row2{display:none}
+.stepl{font:800 13px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin:0 0 4px}
 .themes{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:16px}
 .themes div{border-top:3px solid var(--red);padding-top:10px}
 .themes b{display:block;font:700 19px Archivo,sans-serif;margin-bottom:4px}
@@ -685,17 +707,20 @@ const WEEK=`<svg viewBox="0 0 320 180" aria-hidden="true">
 
 /* ---------- views ---------- */
 const V={};
-V.home=()=>{const nl=L==='nl';return `
-<section class="hero band"><div class="wrap">
- <div>
-  <div class="hgrid">${[['meespelen','along',nl?'Meespelen':'Play along',nl?'Speel thuis mee met een orkest of de originele clip.':'Play along at home with a band or the original clip.'],
-    ['klank','listen',nl?'Klankvoorbeelden':'Sound models',nl?'Hoor hoe je instrument kan klinken, en speel het na.':'Hear how your instrument can sound, and copy it.'],
-    ['leren','learn',nl?'Theorie':'Theory',nl?'Korte achtergronden over klank, techniek en oefenen.':'Short background on sound, technique and practising.'],
-    ['tutor','chat',nl?'AI-assistent':'AI assistant',nl?'Stel je eigen vraag, op elk moment.':'Ask your own question, any time.']]
-   .map(([h,i,a,b])=>`<a class="ht" href="#${h}"><span class="ic">${ICON[i]}</span><b>${a}</b><span>${b}</span></a>`).join('')}</div>
-  <div class="facts">${(nl?['Gratis','Geen account','Telefoon, laptop of tv']:['Free','No account','Phone, laptop or TV']).map(x=>`<span>${ICON.check}${x}</span>`).join('')}</div>
+V.home=()=>{const nl=L==='nl';const grp=[...Object.keys(PH).filter(k=>TH[k]),'docenten'];return `
+<section class="hero start band"><div class="wrap">
+ <div class="intro">
+  <p class="kick">Bandroom</p>
+  <h1>${nl?'De leeromgeving voor blazers':'The learning environment for wind players'}</h1>
+  <p class="sub">${nl?'Klankvoorbeelden, meespelen, theorie en een AI-assistent, gebouwd op actuele kennis van akoestiek, motorisch leren en media. Gratis, voor hout en koper in harmonie, fanfare en brassband.':'Sound models, play-alongs, theory and an AI assistant, built on current knowledge of acoustics, motor learning and media. Free, for woodwind and brass in wind, fanfare and brass bands.'}</p>
  </div>
- <div>${SCENE.replace('aria-label=""',`aria-label="${nl?'Een speler met cornet speelt thuis mee met een orkest op de tv':'A cornet player at home plays along with a band on the TV'}"`)}</div>
+ <ol class="steps3">
+  <li><span class="n">1</span><div><h2>${nl?'Kies je taal':'Choose your language'}</h2>
+   <div class="lchips">${LANGS.filter(([c])=>UI[c]).map(([c])=>`<button class="lchip ${c===L?'on':''}" data-l="${c}">${{nl:'Nederlands',en:'English'}[c]}</button>`).join('')}</div><p class="soon">${nl?'Deutsch, Frysk en Français volgen binnenkort.':'Deutsch, Frysk and Français coming soon.'}</p></div></li>
+  <li><span class="n">2</span><div><h2>${nl?'Wie ben je?':'Who are you?'}</h2>
+   <div class="gpick">${grp.map(k=>`<a class="gp" href="#${k}"><b>${esc(u().nav[k])}</b><small>${k==='docenten'?(nl?'en dirigenten':'and conductors'):esc(t(PH[k].age))}</small><span aria-hidden="true">›</span></a>`).join('')}</div></div></li>
+  <li class="later"><span class="n">3</span><div><h2>${nl?'Wat speel je?':'What do you play?'}</h2><p>${nl?'Daarna kies je je instrument en ben je in je eigen leeromgeving.':'Then you choose your instrument and enter your own learning environment.'}</p></div></li>
+ </ol>
 </div></section>`};
 
 let klankF='all';
@@ -860,6 +885,7 @@ let inst=null;try{inst=localStorage.getItem('br-inst')}catch(e){}
 const insObj=()=>inst==='nog'?UNK:INS.find(x=>x.id===inst)||null;
 const wpPart=()=>{const nl=L==='nl';if(!inst||inst==='nog')return'';if(inst==='sax')return nl?'Voor jouw saxofoon is er een altsaxpartij in Es.':'There is an alto sax part in Eb for your saxophone.';if(inst==='trompet')return nl?'Voor jouw instrument is er een trompetpartij in Bes.':'There is a trumpet part in Bb for your instrument.';return nl?'Een partij voor jouw instrument volgt. Nu zijn er partijen voor altsax (Es) en trompet (Bes).':'A part for your instrument will follow. Parts now exist for alto sax (Eb) and trumpet (Bb).'};
 V.instrument=()=>{const nl=L==='nl';const kid=env==='basisschool';return `<section class="band pick"><div class="wrap">
+ <p class="stepl">${nl?'Stap 3 van 3':'Step 3 of 3'}</p>
  <h1>${kid?(nl?'Welk instrument speel jij?':'Which instrument do you play?'):(nl?'Wat speel je?':'What do you play?')}</h1>
  <p class="lead">${nl?'Kies één keer, dan krijg je klankvoorbeelden, partijen en lessen voor jouw instrument. We onthouden het op dit apparaat; je kunt het altijd wijzigen.':'Choose once and get sound models, parts and lessons for your instrument. We remember it on this device; you can always change it.'}</p>
  ${[['hout',nl?'Houtblazers':'Woodwind'],['koper',nl?'Koperblazers':'Brass']].map(([f,n])=>`<h2>${n}</h2><div class="insg">${INS.filter(x=>x.f===f).map(x=>`<button class="ins ${x.id===inst?'on':''}" data-ins="${x.id}">${x.g}<b>${esc(t(x.n))}</b><span>${nl?'in':'in'} ${x.k}</span></button>`).join('')}</div>`).join('')}
@@ -1035,7 +1061,7 @@ function route(){
  const raw=location.hash.slice(1);let h=raw,ph=null;const m=raw.match(/^([a-z]+)-([a-z]+)$/);
  if(PH[raw]){ph=raw;if(!inst)h='instrument'}else if(m&&PH[m[1]]&&V[m[2]]&&!PH[m[2]]){ph=m[1];h=m[2]}
  if(!V[h])h='home';
- env=ph;document.body.classList.toggle('inenv',!!ph);document.querySelector('body>header').classList.remove('open');$('#mbtn').setAttribute('aria-expanded','false');
+ env=ph;document.body.classList.toggle('inenv',!!ph);document.body.classList.toggle('onhome',h==='home'&&!ph);document.querySelector('body>header').classList.remove('open');$('#mbtn').setAttribute('aria-expanded','false');
  const ln=k=>`<a href="#${k}" class="${k===h?'on':''}">${esc(u().nav[k])}</a>`;
  $('#nav').innerHTML=USR.map(ln).join('');
  $('#ulinks').innerHTML=['over','wetenschap'].map(ln).join('');
