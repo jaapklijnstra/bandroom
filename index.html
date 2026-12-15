@@ -231,7 +231,16 @@ body.inenv>header,body.inenv>#protobar,body.inenv>footer{display:none}
 .gp:hover,.gp:focus-visible{border-color:var(--red)}
 .gp b{font:800 16px/1.15 Archivo,sans-serif}.gp small{grid-column:1;color:var(--soft);font-size:13px;line-height:1.2}
 .gp span{grid-row:1/3;grid-column:2;color:var(--red);font-size:24px;font-weight:700}
-body.onhome>header,body.onhome>footer{display:none}body.onhome .hero.start{min-height:100vh;min-height:100dvh}.hlinks{display:flex;gap:18px;margin:18px 0 0;font-size:14px}.hlinks a{color:#ffe9ea;text-decoration:underline;text-underline-offset:3px}
+body.onhome>header,body.onhome>footer{display:none}
+.hero.start{background:var(--bg);color:var(--ink)}
+.hero.start .kick,.hero.start h1{color:var(--ink)}
+.hero.start .sub{color:var(--soft)}
+.start .lchip{border-color:var(--line);color:var(--ink)}
+.start .lchip.on{background:var(--red);border-color:var(--red);color:#fff}
+.steps3 .gli{background:none;padding:0}
+.start .gp{background:var(--card);border-color:var(--line)}
+.start .gp b{color:var(--ink)}.start .gp small{color:var(--soft)}
+body.onhome .hero.start{min-height:100vh;min-height:100dvh}.hlinks{display:flex;gap:18px;margin:18px 0 0;font-size:14px}.hlinks a{color:#ffe9ea;text-decoration:underline;text-underline-offset:3px}
 .stepl{font:800 13px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin:0 0 4px}
 .themes{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:16px}
 .themes div{border-top:3px solid var(--red);padding-top:10px}
@@ -710,7 +719,7 @@ const V={};
 V.home=()=>{const nl=L==='nl';const grp=[...Object.keys(PH).filter(k=>TH[k]),'docenten'];return `
 <section class="hero start band"><div class="wrap">
  <div class="intro">
-  <p class="kick"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#fff"/><path d="M8 24h14l8-8v16l-8-6H8z" fill="#efb320"/><circle cx="12" cy="24" r="3" fill="#b3172b"/><path d="M20 12h4v6h-4z" fill="#b3172b"/></svg>Bandroom</p>
+  <p class="kick"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#b3172b"/><path d="M8 24h14l8-8v16l-8-6H8z" fill="#efb320"/><circle cx="12" cy="24" r="3" fill="#fff"/><path d="M20 12h4v6h-4z" fill="#fff"/></svg>Bandroom</p>
   <h1>${nl?'De leeromgeving voor blazers':'The learning environment for wind players'}</h1>
   <p class="sub">${nl?'Klankvoorbeelden, meespelen, theorie en een AI-assistent, gebouwd op actuele kennis van akoestiek, motorisch leren en media.':'Sound models, play-alongs, theory and an AI assistant, built on current knowledge of acoustics, motor learning and media.'}</p>
   <div class="lchips">${LANGS.filter(([c])=>UI[c]).map(([c])=>`<button class="lchip ${c===L?'on':''}" data-l="${c}">${{nl:'Nederlands',en:'English'}[c]}</button>`).join('')}</div>
