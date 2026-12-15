@@ -222,7 +222,7 @@ body.inenv>header,body.inenv>#protobar,body.inenv>footer{display:none}
 .steps3>li>div{flex:1;min-width:0}
 .steps3 h2{font:800 19px/1.2 Archivo,sans-serif;margin:4px 0 10px}
 .steps3 .later{background:#ffffff1f;color:#fff}.steps3 .later .n{background:var(--brass);color:#1a1400}.steps3 .later h2{margin-bottom:4px}.steps3 .later p{margin:0;color:#ffe9ea;font-size:15px}
-.lchips{display:flex;flex-wrap:wrap;gap:8px}
+.lchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.start .lchip{min-height:36px;padding:4px 14px;font-size:14px;border-color:#ffffff66;color:#fff}.start .lchip.on{background:#fff;border-color:#fff;color:var(--red)}
 .lchip{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 15px 'Source Sans 3',sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px}
 .lchip.on{background:var(--red);border-color:var(--red);color:#fff}
 .hero .steps3 .soon{margin:8px 0 0;font-size:13px;color:var(--soft)}
@@ -713,13 +713,12 @@ V.home=()=>{const nl=L==='nl';const grp=[...Object.keys(PH).filter(k=>TH[k]),'do
   <p class="kick"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#fff"/><path d="M8 24h14l8-8v16l-8-6H8z" fill="#efb320"/><circle cx="12" cy="24" r="3" fill="#b3172b"/><path d="M20 12h4v6h-4z" fill="#b3172b"/></svg>Bandroom</p>
   <h1>${nl?'De leeromgeving voor blazers':'The learning environment for wind players'}</h1>
   <p class="sub">${nl?'Klankvoorbeelden, meespelen, theorie en een AI-assistent, gebouwd op actuele kennis van akoestiek, motorisch leren en media.':'Sound models, play-alongs, theory and an AI assistant, built on current knowledge of acoustics, motor learning and media.'}</p>
+  <div class="lchips">${LANGS.filter(([c])=>UI[c]).map(([c])=>`<button class="lchip ${c===L?'on':''}" data-l="${c}">${{nl:'Nederlands',en:'English'}[c]}</button>`).join('')}</div>
  </div>
  <ol class="steps3">
-  <li><span class="n">1</span><div><h2>${nl?'Kies je taal':'Choose your language'}</h2>
-   <div class="lchips">${LANGS.filter(([c])=>UI[c]).map(([c])=>`<button class="lchip ${c===L?'on':''}" data-l="${c}">${{nl:'Nederlands',en:'English'}[c]}</button>`).join('')}</div><p class="soon">${nl?'Deutsch, Frysk en Français volgen binnenkort.':'Deutsch, Frysk and Français coming soon.'}</p></div></li>
-  <li><span class="n">2</span><div><h2>${nl?'Wie ben je?':'Who are you?'}</h2>
+  <li><span class="n">1</span><div><h2>${nl?'Wie ben je?':'Who are you?'}</h2>
    <div class="gpick">${grp.map(k=>`<a class="gp" href="#${k}"><b>${esc(u().nav[k])}</b><small>${k==='docenten'?(nl?'en dirigenten':'and conductors'):esc(t(PH[k].age))}</small><span aria-hidden="true">›</span></a>`).join('')}</div></div></li>
-  <li class="later"><span class="n">3</span><div><h2>${nl?'Wat speel je?':'What do you play?'}</h2><p>${nl?'Daarna kies je je instrument en ben je in je eigen leeromgeving.':'Then you choose your instrument and enter your own learning environment.'}</p></div></li>
+  <li class="later"><span class="n">2</span><div><h2>${nl?'Wat speel je?':'What do you play?'}</h2><p>${nl?'Daarna kies je je instrument en ben je in je eigen leeromgeving.':'Then you choose your instrument and enter your own learning environment.'}</p></div></li>
  </ol>
 </div></section>`};
 
@@ -885,7 +884,7 @@ let inst=null;try{inst=localStorage.getItem('br-inst')}catch(e){}
 const insObj=()=>inst==='nog'?UNK:INS.find(x=>x.id===inst)||null;
 const wpPart=()=>{const nl=L==='nl';if(!inst||inst==='nog')return'';if(inst==='sax')return nl?'Voor jouw saxofoon is er een altsaxpartij in Es.':'There is an alto sax part in Eb for your saxophone.';if(inst==='trompet')return nl?'Voor jouw instrument is er een trompetpartij in Bes.':'There is a trumpet part in Bb for your instrument.';return nl?'Een partij voor jouw instrument volgt. Nu zijn er partijen voor altsax (Es) en trompet (Bes).':'A part for your instrument will follow. Parts now exist for alto sax (Eb) and trumpet (Bb).'};
 V.instrument=()=>{const nl=L==='nl';const kid=env==='basisschool';return `<section class="band pick"><div class="wrap">
- <p class="stepl">${nl?'Stap 3 van 3':'Step 3 of 3'}</p>
+ <p class="stepl">${nl?'Stap 2 van 2':'Step 2 of 2'}</p>
  <h1>${kid?(nl?'Welk instrument speel jij?':'Which instrument do you play?'):(nl?'Wat speel je?':'What do you play?')}</h1>
  <p class="lead">${nl?'Kies één keer, dan krijg je klankvoorbeelden, partijen en lessen voor jouw instrument. We onthouden het op dit apparaat; je kunt het altijd wijzigen.':'Choose once and get sound models, parts and lessons for your instrument. We remember it on this device; you can always change it.'}</p>
  ${[['hout',nl?'Houtblazers':'Woodwind'],['koper',nl?'Koperblazers':'Brass']].map(([f,n])=>`<h2>${n}</h2><div class="insg">${INS.filter(x=>x.f===f).map(x=>`<button class="ins ${x.id===inst?'on':''}" data-ins="${x.id}">${x.g}<b>${esc(t(x.n))}</b><span>${nl?'in':'in'} ${x.k}</span></button>`).join('')}</div>`).join('')}
