@@ -109,6 +109,17 @@ nav a.on{background:var(--red);color:#fff}
 .tsz{display:flex;gap:8px;align-items:center;margin-top:20px;flex-wrap:wrap}
 .tsz button{min-width:64px;min-height:52px;border-radius:12px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:1em;cursor:pointer}
 .tsz button.on{border-color:var(--red);background:var(--red);color:#fff}
+.wp{background:var(--panel)}
+.wph{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.wph .lead{margin:0;max-width:62ch}
+.songs{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.songs a{background:var(--card);border:2px solid var(--line);border-radius:var(--rad);padding:14px 16px;text-decoration:none;color:var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
+.songs a:hover{border-color:var(--red)}
+.songs .pi{grid-row:span 2;width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center}
+.songs .pi svg{width:18px;height:18px;margin-left:2px}
+.songs b{font-family:var(--hf),Archivo,sans-serif;font-size:1.05em;line-height:1.15}
+.songs span:last-child{color:var(--soft);font-size:.85em}
+.ph-middelbaar .songs b{text-transform:uppercase;font-weight:400}
 .themes{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:16px}
 .themes div{border-top:3px solid var(--red);padding-top:10px}
 .themes b{display:block;font:700 19px Archivo,sans-serif;margin-bottom:4px}
@@ -346,7 +357,7 @@ const KLANK=[
 const PA=[
 {g:'koralen',n:{nl:'Rode Boekje: koralen voor cornet',en:'Rode Boekje: chorales for cornet'},d:{nl:'Tien koralen, eerste en tweede stem, met klankvoorbeeld en bladmuziek in beeld.',en:'Ten chorales, first and second voice, with sound model and sheet music on screen.'},m:{nl:'10 video\'s',en:'10 videos'},c:'#b3172b',url:'https://www.youtube.com/playlist?list=PLb0I9lRsMeAocVTSJmUfq7kM0vngYsTQT',real:1},
 {g:'koralen',n:{nl:'Koralen voor de hele bezetting',en:'Chorales for the full band'},d:{nl:'Elk koraal per stem: hoog koper, laag koper, hout, slagwerk.',en:'Each chorale per voice: high brass, low brass, woodwind, percussion.'},m:{nl:'per stem',en:'per voice'},c:'#1c3a5a'},
-{g:'pop',n:{nl:'Pop met de originele clip',en:'Pop with the original clip'},d:{nl:'De echte muziekvideo, met jouw partij synchroon in beeld en printbare bladmuziek.',en:'The real music video, with your part in sync on screen and printable sheet music.'},m:{nl:'Bes en Es',en:'Bb and Eb'},c:'#5b2a6e'},
+{g:'pop',n:{nl:'Pop met de originele clip (WindPlayer)',en:'Pop with the original clip (WindPlayer)'},d:{nl:'De echte muziekvideo, met jouw partij synchroon in beeld en printbare bladmuziek. 16 nummers, voor altsax en trompet.',en:'The real music video, with your part in sync on screen and printable sheet music. 16 songs, for alto sax and trumpet.'},m:{nl:'Bes en Es',en:'Bb and Eb'},c:'#5b2a6e',url:'https://windplayer.nl',real:1,lbl:{nl:'Naar WindPlayer',en:'Go to WindPlayer'}},
 {g:'methode',n:{nl:'Methode-oefeningen, niveau A',en:'Method exercises, level A'},d:{nl:'Eerst het klankvoorbeeld, dan samen, dan alleen met begeleiding.',en:'First the sound model, then together, then alone with backing.'},m:{nl:'24 oefeningen',en:'24 exercises'},c:'#0f6a6a'},
 {g:'orkest',n:{nl:'Concertrepertoire per partij',en:'Concert repertoire per part'},d:{nl:'De dirigent deelt één link: elke speler oefent thuis met de eigen partij.',en:'The conductor shares one link: every player practises their own part at home.'},m:{nl:'per partij',en:'per part'},c:'#8a5a12'},
 {g:'zomer',n:{nl:'Zomerlijst: elke week een nieuw stuk',en:'Summer list: a new piece every week'},d:{nl:'Acht weken meespelen tijdens het zomerreces, zodat je in september fit terugkomt.',en:'Eight weeks of playing along over the summer break, so you return fit in September.'},m:{nl:'8 weken',en:'8 weeks'},c:'#b3172b'}
@@ -614,7 +625,7 @@ V.meespelen=()=>{const nl=L==='nl';const list=PA.filter(p=>paF==='all'||p.g===pa
  nl?'Speel thuis in het orkest, wanneer je wilt, ook in de lange zomerstop. Van koralen tot pop met de originele clip.':'Play in the band at home, whenever you like, also during the long summer break. From chorales to pop with the original clip.')+
 `<section class="band"><div class="wrap">
 <div class="filters">${[{id:'all',nl:u().all,en:u().all},...PAG].map(f=>`<button class="chip ${paF===f.id?'on':''}" data-pf="${f.id}">${esc(t(f))}</button>`).join('')}</div>
-<div class="grid">${list.map(p=>`<article class="card">${thumb(p.c,t(PAG.find(g=>g.id===p.g)),t(p.m))}<div class="b"><h3>${esc(t(p.n))}</h3><p>${esc(t(p.d))}</p>${p.real?`<div class="tags"><a class="btn r" style="min-height:44px;font-size:16px" href="${p.url}" target="_blank" rel="noopener">${nl?'Bekijk op YouTube':'Watch on YouTube'}</a></div>`:''}</div></article>`).join('')}</div>
+<div class="grid">${list.map(p=>`<article class="card">${thumb(p.c,t(PAG.find(g=>g.id===p.g)),t(p.m))}<div class="b"><h3>${esc(t(p.n))}</h3><p>${esc(t(p.d))}</p>${p.real?`<div class="tags"><a class="btn r" style="min-height:44px;font-size:16px" href="${p.url}" target="_blank" rel="noopener">${p.lbl?esc(t(p.lbl)):(nl?'Bekijk op YouTube':'Watch on YouTube')}</a></div>`:''}</div></article>`).join('')}</div>
 </div></section>
 <section class="band panel"><div class="wrap split">
  <div><h2>${nl?'Zo speel je mee':'How to play along'}</h2><p class="lead">${nl?'Elke play-along heeft dezelfde opbouw, zodat je steeds zelfstandiger wordt.':'Every play-along follows the same steps, so you grow more independent each time.'}</p></div>
@@ -734,6 +745,13 @@ pensioen:{v:'--bg:#fffaf1;--ink:#2a1c10;--soft:#5a4534;--red:#b3172b;--acc2:#1c3
 
 let stars=[0,0,0,0,0,0,0],psz=21;
 try{stars=JSON.parse(localStorage.getItem('br-stars'))||stars;psz=+localStorage.getItem('br-psz')||21}catch(e){}
+const WP='https://windplayer.nl/';
+const SONGS={apt:['APT.','ROSÉ & Bruno Mars'],babydoll:['Babydoll','Jamie Miller'],'beautiful-things':['Beautiful Things','Benson Boone'],'belong-together':['Belong Together','Mark Ambor'],'birds-of-a-feather':['Birds of a Feather','Billie Eilish'],'carry-you-home':['Carry You Home','Alex Warren'],'die-with-a-smile':['Die With A Smile','Lady Gaga & Bruno Mars'],engelbewaarder:['Engelbewaarder','Marco Schuitmaker'],'eye-of-the-tiger':['Eye of the Tiger','Survivor'],'fever-dream':['Fever Dream','Alex Warren'],golden:['GOLDEN','K-Pop Demon Hunters'],'ik-ga-zwemmen':['Ik Ga Zwemmen','Mart Hoogkamer'],'queen-of-my-castle':['Queen of My Castle','INNA'],'self-aware':['Self Aware','Temper City'],'the-emptiness-machine':['The Emptiness Machine','Linkin Park'],'the-fate-of-ophelia':['The Fate of Ophelia','Taylor Swift']};
+const WPX={
+basisschool:{h:{nl:'Speel je lievelingsliedje!',en:'Play your favourite song!'},s:{nl:'Met WindPlayer speel je mee met de echte clip op de tv. Jouw noten lopen mee op het scherm.',en:'With WindPlayer you play along with the real music video on the TV. Your notes scroll along on screen.'},l:['ik-ga-zwemmen','golden','apt','eye-of-the-tiger','babydoll','birds-of-a-feather']},
+middelbaar:{h:{nl:'Speel de hits met WindPlayer',en:'Play the hits with WindPlayer'},s:{nl:'De originele clip op de tv, jouw partij synchroon op je laptop of telefoon, en bladmuziek om te printen. Voor altsax (Es) en trompet (Bes).',en:'The original video on the TV, your part in sync on your laptop or phone, and sheet music to print. For alto sax (Eb) and trumpet (Bb).'},l:['babydoll','apt','the-fate-of-ophelia','golden','die-with-a-smile','the-emptiness-machine','fever-dream','beautiful-things']},
+student:{h:{nl:'WindPlayer: je band op je laptop',en:'WindPlayer: your band on your laptop'},s:{nl:'Pop met de originele clip, je partij synchroon in beeld, en downloads voor als je offline bent. Speel alleen of met huisgenoten.',en:'Pop with the original video, your part in sync on screen, and downloads for when you\'re offline. Play alone or with housemates.'},l:['die-with-a-smile','birds-of-a-feather','self-aware','belong-together','carry-you-home','queen-of-my-castle']}
+};
 const LV=[['b',{nl:'Ik begin net',en:'I\'m just starting'}],['h',{nl:'Ik speel weer',en:'I\'m playing again'}],['g',{nl:'Ik speel al jaren',en:'I\'ve played for years'}]];
 let lv='b';
 const phasePage=id=>()=>{const nl=L==='nl';const P=PH[id];const Z=TH[id];const w=WHO.find(x=>x.id===P.pl[lv]);
@@ -750,6 +768,7 @@ const phasePage=id=>()=>{const nl=L==='nl';const P=PH[id];const Z=TH[id];const w
  </div>
  <div class="pic">${Z.svg}</div>
 </div></section>
+${WPX[id]?(()=>{const X=WPX[id];return `<section class="band wp"><div class="wrap"><div class="wph"><div><h2>${esc(t(X.h))}</h2><p class="lead">${esc(t(X.s))}</p></div><a class="btn r" href="${WP}" target="_blank" rel="noopener">${nl?'Alle 16 nummers op WindPlayer':'All 16 songs on WindPlayer'}</a></div><div class="songs">${X.l.map(k=>`<a href="${WP}songs/${k}/" target="_blank" rel="noopener"><span class="pi">${ICON.play}</span><b>${esc(SONGS[k][0])}</b><span>${esc(SONGS[k][1])}</span></a>`).join('')}</div></div></section>`})():''}
 <section class="band"><div class="wrap">
  <h2>${nl?'Wat speelt er in deze fase':'What matters at this stage'}</h2>
  <div class="themes">${P.th.map(([a,b])=>`<div><b>${esc(t(a))}</b><span>${esc(t(b))}</span></div>`).join('')}</div>
