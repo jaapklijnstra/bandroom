@@ -231,7 +231,7 @@ body.inenv>header,body.inenv>#protobar,body.inenv>footer{display:none}
 .gp:hover,.gp:focus-visible{border-color:var(--red)}
 .gp b{font:800 16px/1.15 Archivo,sans-serif}.gp small{grid-column:1;color:var(--soft);font-size:13px;line-height:1.2}
 .gp span{grid-row:1;grid-column:2;color:var(--red);font-size:24px;font-weight:700}
-body.onhome>header,body.onhome>footer{display:none}.hero.start .claim{font:700 clamp(19px,2.4vw,24px)/1.3 Archivo,sans-serif;color:var(--red);margin:28px 0 0}
+body.onhome>header,body.onhome>footer{display:none}.khead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.hero.start .khead .kick{margin:0}.hero.start .about{color:var(--soft);font-size:15px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.hero.start .claim{font:700 clamp(19px,2.4vw,24px)/1.3 Archivo,sans-serif;color:var(--red);margin:28px 0 0}
 .start .gpick{display:flex;flex-wrap:wrap;gap:8px}
 .start .gp{display:inline-flex;gap:8px;min-height:40px;padding:6px 12px 6px 14px;border-radius:999px}
 .start .gp b{font-size:15px}.start .gp span{font-size:18px}
@@ -448,11 +448,11 @@ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 
 const UI={
 nl:{proto:'Prototype · voorbeeldinhoud',search:'Zoeken',noRes:'Niets gevonden',
-nav:{home:'Home',basisschool:'Basisschool',middelbaar:'Middelbare school',student:'Student',volwassen:'Volwassen',kindergroot:'Kinderen groot',pensioen:'Pensioen',docenten:'Docenten',klank:'Klankvoorbeelden',meespelen:'Meespelen',leren:'Theorie',tutor:'AI-assistent',over:'Visie',wetenschap:'Wetenschap'},
+nav:{home:'Home',basisschool:'Basisschool',middelbaar:'Middelbare school',student:'Student',volwassen:'Volwassen',kindergroot:'Kinderen groot',pensioen:'Pensioen',docenten:'Docenten',klank:'Klankvoorbeelden',meespelen:'Meespelen',leren:'Theorie',tutor:'AI-assistent',over:'Over Bandroom',wetenschap:'Wetenschap'},
 toastPlay:'In de echte site start hier de video op YouTube.',toastLesson:'In de echte site opent hier de les: video, uitleg en een korte zelftoets.',
 soon:'Binnenkort',all:'Alles',min:'min'},
 en:{proto:'Prototype · sample content',search:'Search',noRes:'Nothing found',
-nav:{home:'Home',basisschool:'Primary school',middelbaar:'Secondary school',student:'Student',volwassen:'Adult',kindergroot:'Kids grown up',pensioen:'Retired',docenten:'Teachers',klank:'Sound models',meespelen:'Play along',leren:'Theory',tutor:'AI assistant',over:'Vision',wetenschap:'Science'},
+nav:{home:'Home',basisschool:'Primary school',middelbaar:'Secondary school',student:'Student',volwassen:'Adult',kindergroot:'Kids grown up',pensioen:'Retired',docenten:'Teachers',klank:'Sound models',meespelen:'Play along',leren:'Theory',tutor:'AI assistant',over:'About Bandroom',wetenschap:'Science'},
 toastPlay:'On the real site this starts the video on YouTube.',toastLesson:'On the real site this opens the lesson: video, explanation and a short self-check.',
 soon:'Coming soon',all:'All',min:'min'}
 };
@@ -723,7 +723,7 @@ const V={};
 V.home=()=>{const nl=L==='nl';const grp=[...Object.keys(PH).filter(k=>TH[k]),'docenten'];return `
 <section class="hero start band"><div class="wrap">
  <div class="intro">
-  <p class="kick"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#b3172b"/><path d="M8 24h14l8-8v16l-8-6H8z" fill="#efb320"/><circle cx="12" cy="24" r="3" fill="#fff"/><path d="M20 12h4v6h-4z" fill="#fff"/></svg>Bandroom</p>
+  <div class="khead"><p class="kick"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#b3172b"/><path d="M8 24h14l8-8v16l-8-6H8z" fill="#efb320"/><circle cx="12" cy="24" r="3" fill="#fff"/><path d="M20 12h4v6h-4z" fill="#fff"/></svg>Bandroom</p><a class="about" href="#over">${esc(u().nav.over)}</a></div>
   <h1>${nl?'De leeromgeving voor blazers':'The learning environment for wind players'}</h1>
   <p class="sub">${nl?'Klankvoorbeelden, meespelen, theorie en een AI-assistent.':'Sound models, play-alongs, theory and an AI assistant.'}</p>
   <div class="lchips">${LANGS.filter(([c])=>UI[c]).map(([c])=>`<button class="lchip ${c===L?'on':''}" data-l="${c}">${{nl:'Nederlands',en:'English'}[c]}</button>`).join('')}</div>
@@ -1004,42 +1004,35 @@ ${SCIG.map((g,i)=>`<section class="sg" id="g${i}"><h2>${i+1} ${esc(t(g.n))}</h2>
 </div></section>`};
 
 V.over=()=>{const nl=L==='nl';const T=(a,b)=>nl?a:b;return head('over',
- T('Visie','Vision'),
- T('Waarom Bandroom er is, wat het beoogt, en hoe het de orkesten in Noordwest-Europa versterkt.','Why Bandroom exists, what it aims for, and how it strengthens bands across north-west Europe.'))+
+ T('Over Bandroom','About Bandroom'),
+ T('Het doel, de werkwijze, wie het maakt, wie het kan gebruiken en wie het steunt.','The aim, the way it is made, who makes it, who can use it and who supports it.'))+
 `<section class="band"><div class="wrap doc">
-<h2>1 ${T('Wat Bandroom beoogt','What Bandroom aims for')}</h2>
-<p class="big1">${T('Zelfstandige spelers die hun leven lang blijven spelen, en daarmee hun orkest voeden. Voor de hele sector: meer en betere spelers in minder tijd.','Autonomous players who keep playing for life and feed their bands. For the whole sector: more and better players in less time.')}</p>
-<div class="aims">${(nl?[['Sneller leren','Met klankvoorbeelden, voorbeelduren, AI-assistentie en oefenen volgens motorisch leren.'],['Meer rendement per docent en dirigent','Wat eenmaal gemaakt is, helpt iedereen.'],['Minder uitval','Geen speler staat er tussen de lessen alleen voor, en spelen is een plezier.'],['Meer spelers voor het leven','Van jonge beginners tot laatbloeiers, herintreders en senioren.']]:[['Faster learning','Through sound models, model hours, AI assistance and practice based on motor learning.'],['More output per teacher and conductor','What is made once helps everyone.'],['Less drop-out','No player is left alone between lessons, and playing is a pleasure.'],['More lifelong players','From young beginners to late starters, returners and seniors.']]).map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
-<p class="note">${T('De eerste twee volgen uit wat we weten over leren. De laatste twee zijn doelen, die we vanaf het begin meten.','The first two follow from what we know about learning. The last two are goals, measured from the start.')}</p>
+<h2>1 ${T('Het doel van de site','The aim of the site')}</h2>
+<p class="big1">${T('Zelfstandige spelers die hun leven lang blijven spelen, en daarmee hun orkest voeden.','Autonomous players who keep playing for life and feed their bands.')}</p>
+<p>${T('Bandroom is het repetitielokaal thuis: een gratis leeromgeving voor alle blazers in harmonie, fanfare en brassband in Noordwest-Europa. Je leert sneller, je speelt met meer plezier, en docenten en dirigenten houden tijd over voor wat alleen zij kunnen geven. Voor de sector betekent dat meer en betere spelers in minder tijd.','Bandroom is the band room at home: a free learning environment for all wind players in wind, fanfare and brass bands across north-west Europe. You learn faster, you play with more joy, and teachers and conductors keep time for what only they can give. For the sector this means more and better players in less time.')}</p>
+<p>${T('Bandroom is een extra laag naast de les en het orkest, een open buffet: niemand hoeft het te gebruiken, je pakt wat je wilt.','Bandroom is an extra layer next to lessons and the band, an open buffet: nobody has to use it, you take what you like.')}</p>
 
-<h2>2 ${T('De sector','The sector')}</h2>
-<p>${T('Harmonieën, fanfares en brassbands spelen in bijna elke stad en elk dorp van Noordwest-Europa, van Nederland en Vlaanderen tot Duitsland en het Verenigd Koninkrijk. Ze bestaan dankzij spelers die leren spelen en blijven spelen. Bandroom helpt precies daar: tussen de lessen en repetities door, en in de lange zomerstop.','Wind, fanfare and brass bands play in almost every town and village of north-west Europe, from the Netherlands and Flanders to Germany and the United Kingdom. They exist thanks to players who learn to play and keep playing. Bandroom helps exactly there: between lessons and rehearsals, and over the long summer break.')}</p>
-<h3>2.1 ${T('Voor alle blazers in de HaFaBra-wereld','For all wind players in the band world')}</h3>
-<p>${T('Bandroom is er voor alle blazers, hout en koper, en moet vooral bruikbaar zijn in de dagelijkse praktijk van harmonie, fanfare en brassband: in de les, thuis en op de repetitie. Veel kennis delen alle blazers, zoals luisteren naar klankvoorbeelden, slim oefenen, samenspel en repertoire. Waar het per instrument verschilt, krijgt elke instrumentgroep eigen klankvoorbeelden, lessen en partijen.','Bandroom is for all wind players, woodwind and brass, and above all must be useful in the daily practice of wind, fanfare and brass bands: in lessons, at home and in rehearsal. Much knowledge is shared by all wind players, such as listening to sound models, smart practice, ensemble playing and repertoire. Where instruments differ, each group gets its own sound models, lessons and parts.')}</p>
+<h2>2 ${T('De manier van maken','How it is made')}</h2>
+<h3>2.1 ${T('Klankvoorbeelden','Sound models')}</h3>
+<p>${T('Korte opnames van goede spelers, per instrument, zo gemaakt dat je ze direct kunt naspelen.','Short recordings by good players, per instrument, made so you can copy them straight away.')}</p>
+<h3>2.2 ${T('Play-alongs','Play-alongs')}</h3>
+<p>${T('Koralen, methodestukken en orkestrepertoire met je eigen partij. Bij pop kijk je naar de originele clip, met je partij synchroon in beeld; zo blijft de muziek echt en blijft het auteursrecht bij de makers.','Chorales, method pieces and band repertoire with your own part. For pop you watch the original video with your part in sync on screen, so the music stays real and the copyright stays with its makers.')}</p>
+<h3>2.3 ${T('Korte lessen en de AI-assistent','Short lessons and the AI assistant')}</h3>
+<p>${T('Lessen van 2 tot 5 minuten, gebaseerd op actuele kennis van akoestiek, motorisch leren en mediagebruik. De AI-assistent beantwoordt vragen op elk moment, op basis van dezelfde kennis.','Lessons of 2 to 5 minutes, based on current knowledge of acoustics, motor learning and media use. The AI assistant answers questions at any time, from the same knowledge.')}</p>
+<h3>2.4 ${T('Techniek','Technology')}</h3>
+<p>${T('Eerst gemaakt voor de telefoon. Video\'s staan op YouTube; Bandroom ordent en linkt ze. Geen account nodig, en de site draait op gratis hosting, zodat bijna alle middelen naar inhoud gaan.','Made for the phone first. Videos live on YouTube; Bandroom organises and links them. No account needed, and the site runs on free hosting, so nearly all resources go to content.')}</p>
 
-<h2>3 ${T('De visie: het repetitielokaal thuis','The vision: the band room at home')}</h2>
-<p>${T('Je leert een instrument bespelen door vaak te horen hoe het kan klinken en dat na te doen. Klankvoorbeelden en play-alongs maken dat mogelijk, overal en op elk moment, voor bijna geen kosten. Bandroom bundelt de beste praktijk uit heel Europa, gebaseerd op actuele kennis van akoestiek, motorisch leren en mediagebruik.','You learn an instrument by hearing often how it can sound and copying it. Sound models and play-alongs make that possible anywhere, any time, at almost no cost. Bandroom brings together the best practice from across Europe, based on current knowledge of acoustics, motor learning and media use.')}</p>
-<h3>3.1 ${T('Een open buffet','An open buffet')}</h3>
-<p>${T('Bandroom is een extra laag naast de les en het orkest. Niemand hoeft het te gebruiken; je pakt wat je wilt.','Bandroom is an extra layer next to lessons and the band. Nobody has to use it; you take what you like.')}</p>
-<h3>3.2 ${T('Vier kwaliteiten','Four qualities')}</h3>
-<p>${T('Gratis, zonder account. Hoge kwaliteit, met de beste praktijk van overal. Zo snel mogelijk leren. En zoveel mogelijk plezier, met muziek die je mooi vindt.','Free, without an account. High quality, with the best practice from everywhere. The fastest possible learning. And as much pleasure as possible, with music you love.')}</p>
-<h3>3.3 ${T('Docenten en dirigenten vermenigvuldigd','Teachers and conductors multiplied')}</h3>
-<p>${T('Bandroom neemt het routinewerk over, zodat de schaarse uren van docenten en dirigenten gaan naar wat alleen zij kunnen geven.','Bandroom takes over the routine, so the scarce hours of teachers and conductors go to what only they can give.')}</p>
+<h2>3 ${T('De organisatie','The organisation')}</h2>
+<p><b>Jaap Klijnstra</b>, ${T('initiatiefnemer. Onderzoeker en docent op het gebied van koperakoestiek, motorisch leren en de cultuur van blaasorkesten (jaapklijnstra.nl), en maker van WindPlayer (windplayer.nl).','founder. Researcher and teacher in brass acoustics, motor learning and wind band culture (jaapklijnstra.nl), and maker of WindPlayer (windplayer.nl).')}</p>
+<p>${T('Medewerkers: Bandroom wordt nu door één persoon gemaakt. Spelers, docenten, dirigenten en makers die willen meewerken zijn welkom.','Team: Bandroom is made by one person for now. Players, teachers, conductors and makers who want to take part are welcome.')}</p>
 
-<h2>4 ${T('Achter de schermen','Behind the scenes')}</h2>
-<p>${T('Een kenniscentrum verzamelt actuele kennis en goede praktijk, toetst die, houdt onderzoek en lesadvies apart, en maakt er nieuwe klankvoorbeelden, play-alongs en lessen van. Landelijke bonden en verenigingen zijn de natuurlijke partners om het te organiseren en met één link elk orkest, elk lid en elke ouder te bereiken.','A knowledge centre gathers current knowledge and good practice, checks it, keeps research apart from teaching advice, and turns it into new sound models, play-alongs and lessons. National federations and bands are the natural partners to organise it and, with one link, reach every band, member and parent.')}</p>
+<h2>4 ${T('Het potentiële gebruik','Potential use')}</h2>
+<p>${T('Iedere blazer in een harmonie, fanfare of brassband, van basisschoolleerling tot gepensioneerde; hun docenten en dirigenten; en ouders van jonge spelers. Eerst in Nederland en Vlaanderen, daarna in heel Noordwest-Europa, met Duits, Fries en Frans als volgende talen.','Every wind player in a wind, fanfare or brass band, from primary school pupil to retiree; their teachers and conductors; and parents of young players. First in the Netherlands and Flanders, then across north-west Europe, with German, Frisian and French as the next languages.')}</p>
+<p>${T('Gebruik: thuis tussen de lessen door, in de les zelf, op de repetitie, en in de lange zomerstop.','Use: at home between lessons, in the lesson itself, at rehearsal, and during the long summer break.')}</p>
+<p>${T('Dat het werkt, laat een klein voorbeeld zien: één klankvoorbeeld voor cornet uit de reeks Rode Boekje werd sinds juli 2025 608 keer bekeken, samen 25,7 kijkuren (YouTube Studio, december 2026).','A small example shows it works: one cornet sound model from the Rode Boekje series was viewed 608 times since July 2025, 25.7 watch hours in total (YouTube Studio, December 2026).')}</p>
 
-<h2>5 ${T('Onderzoek','Research')}</h2>
-<p><b>${T('Onderzoek richt zich op de drempels om een speler voor het leven te worden, en op hoe je die wegneemt.','Research focuses on the barriers to becoming a lifelong player, and on how to remove them.')}</b> ${T('Een voorbeeld: de uren die nodig zijn om te horen hoe je instrument kan klinken. Luisteren en meespelen met voorbeelden via YouTube is de goedkoopste en snelste manier om de beste praktijk te verspreiden.','An example: the hours needed to hear how your instrument can sound. Listening and playing along with models on YouTube is the cheapest and fastest way to spread best practice.')}</p>
-<div class="btns"><a class="btn r" href="#wetenschap">${T('Naar de wetenschap','Go to the science')}</a></div>
-</div></section>
-<section class="band panel"><div class="wrap">
- <h2>${T('Voorbeelden die nu al werken','Examples that already work')}</h2>
- <div class="ex" style="margin-top:16px">
-  <a href="https://www.windplayer.nl" target="_blank" rel="noopener"><b>windplayer.nl</b><span>${T('Pop-play-alongs met de originele clip, de partij synchroon in beeld en bladmuziek.','Pop play-alongs with the original clip, the part in sync on screen and sheet music.')}</span></a>
-  <a href="https://www.jaapklijnstra.nl" target="_blank" rel="noopener"><b>jaapklijnstra.nl</b><span>${T('Akoestiek, motorisch leren en oefenen voor koperblazers en hun docenten.','Acoustics, motor learning and practice for brass players and their teachers.')}</span></a>
-  <a href="https://www.youtube.com/playlist?list=PLb0I9lRsMeAocVTSJmUfq7kM0vngYsTQT" target="_blank" rel="noopener"><b>Rode Boekje play-alongs</b><span>${T('Koralen voor cornet in twee stemmen, op YouTube.','Chorales for cornet in two voices, on YouTube.')}</span></a>
- </div>
+<h2>5 ${T('Sponsoren en partners','Sponsors and partners')}</h2>
+<p>${T('Bandroom heeft nog geen sponsoren. Landelijke bonden, fondsen, muziekscholen en instrumentenbouwers zijn natuurlijke partners: om Bandroom te dragen, en om met één link elk orkest, elk lid en elke ouder te bereiken.','Bandroom has no sponsors yet. National federations, funds, music schools and instrument makers are natural partners: to support Bandroom, and to reach every band, member and parent with one link.')}</p>
 </div></section>`};
 
 /* ---------- search ---------- */
