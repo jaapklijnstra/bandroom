@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bandroom prototype</title>
-<meta name="claude:search" content="Clickable prototype of Bandroom, a free learning website for wind and brass band players, teachers and conductors. The home page opens with four entries, play-along, sound models, theory and AI assistant, next to the illustration. Visitors can also start from their own group, beginners, returners, seniors or teachers, each with a start plan, steps and questions, or go straight to sound models, play-alongs, short lessons and an AI tutor, in Dutch or English. Red and brass colours with an illustrated living room where a player plays along with a band on the TV.">
+<meta name="claude:search" content="Clickable prototype of Bandroom, a free learning website for wind and brass band players, teachers and conductors. The home page opens with four entries, play-along, sound models, theory and AI assistant, next to the illustration. A menu row leads to pages per group, beginners, returners, seniors and teachers, each with a start plan, steps and questions. In Dutch or English. Red and brass colours with an illustrated living room where a player plays along with a band on the TV.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -56,7 +56,8 @@ nav a.on{background:var(--red);color:#fff}
 .proto{background:var(--brass);color:#1a1400;font-size:14px;text-align:center;padding:5px 16px;font-weight:600}
 
 /* hero */
-.hero{background:var(--red);color:#fff}
+.hero{background:var(--red);color:#fff;min-height:calc(100vh - 220px);display:grid;align-items:center}
+.hero .wrap{width:100%}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero p{font-size:19px;color:#ffe9ea}
 .hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -533,26 +534,6 @@ V.home=()=>{const nl=L==='nl';return `
   <div class="facts">${(nl?['Gratis','Geen account','Telefoon, laptop of tv']:['Free','No account','Phone, laptop or TV']).map(x=>`<span>${ICON.check}${x}</span>`).join('')}</div>
  </div>
  <div>${SCENE.replace('aria-label=""',`aria-label="${nl?'Een speler met cornet speelt thuis mee met een orkest op de tv':'A cornet player at home plays along with a band on the TV'}"`)}</div>
-</div></section>
-
-<section class="band"><div class="wrap">
- <h2>${nl?'Voor wie is Bandroom?':'Who is Bandroom for?'}</h2>
- <div class="doors">${[['beginners',USERS.beginners.c,'seed',USERS.beginners.h,USERS.beginners.s],['herintreders',USERS.herintreders.c,'back',USERS.herintreders.h,USERS.herintreders.s],['senioren',USERS.senioren.c,'heart',USERS.senioren.h,USERS.senioren.s],['docenten','#0f5c5c','teach',{nl:'Docenten',en:'Teachers'},{nl:'En dirigenten',en:'And conductors'}]]
-  .map(([h,c,i,a,b])=>`<a class="door" href="#${h}" style="background:${c}"><span class="big">${ICON[i]}</span><b>${esc(t(a))}</b><span>${esc(t(b))}</span><em>${nl?'Begin hier':'Start here'} &rarr;</em></a>`).join('')}</div>
-</div></section>
-
-<section class="band week"><div class="wrap split">
- <div class="tv">${WEEK}</div>
- <div>
-  <h2>${nl?'Deze week: koraal in twee stemmen':'This week: a chorale in two voices'}</h2>
-  <p>${nl?'Luister eerst naar het klankvoorbeeld, speel dan de eerste of tweede stem mee. Zet hem op de tv en je speelt in je eigen huiskamer met een orkest.':'Listen to the sound model first, then play the first or second voice. Put it on the TV and you are playing with a band in your living room.'}</p>
-  <div class="btns"><a class="btn y" href="https://www.youtube.com/playlist?list=PLb0I9lRsMeAocVTSJmUfq7kM0vngYsTQT" target="_blank" rel="noopener">${nl?'Open op YouTube':'Open on YouTube'}</a><a class="btn w" href="#meespelen">${nl?'Alle play-alongs':'All play-alongs'}</a></div>
- </div>
-</div></section>
-
-<section class="band"><div class="wrap">
- <h2>${nl?'Zo werkt Bandroom':'How Bandroom works'}</h2>
- <div class="prin" style="margin-top:18px">${PRIN.map(p=>`<div><b>${esc(t(p.n))}</b><span>${esc(t(p.d))}</span></div>`).join('')}</div>
 </div></section>`};
 
 let klankF='all';
