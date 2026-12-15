@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bandroom prototype</title>
-<meta name="claude:search" content="Clickable prototype of Bandroom, a free learning website for wind and brass band players, teachers and conductors. The home page opens with four entries, play-along, sound models, theory and AI assistant, next to the illustration. A menu row leads to pages per group, beginners, returners, seniors and teachers, each with a start plan, steps and questions. In Dutch or English. Red and brass colours with an illustrated living room where a player plays along with a band on the TV.">
+<meta name="claude:search" content="Includes a vision page and a science page with the papers behind it. Clickable prototype of Bandroom, a free learning website for wind and brass band players, teachers and conductors. The home page opens with four entries, play-along, sound models, theory and AI assistant, next to the illustration. A menu row leads to pages per group, beginners, returners, seniors and teachers, each with a start plan, steps and questions. In Dutch or English. Red and brass colours with an illustrated living room where a player plays along with a band on the TV.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -45,7 +45,26 @@ nav a.on{background:var(--red);color:#fff}
 .lang{appearance:none;background:#ffffff12;color:#fff;border:1px solid #ffffff33;border-radius:8px;min-height:40px;padding:0 12px;font-weight:700;font-size:15px;cursor:pointer}
 .lang option{color:#161a22;background:#fff}
 .util{background:light-dark(#0e1117,#08090c);border-bottom:1px solid #ffffff14}
-.uin{max-width:1340px;margin:0 auto;padding:6px max(5vw,16px);display:flex;justify-content:flex-end}
+.uin{max-width:1340px;margin:0 auto;padding:6px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ulinks{display:flex;gap:4px}
+.ulinks a{color:#cfd4de;text-decoration:none;font-weight:600;font-size:15px;padding:8px 10px;border-radius:8px;min-height:40px;display:flex;align-items:center}
+.ulinks a:hover{color:#fff;background:#ffffff14}
+.ulinks a.on{color:#fff;background:#ffffff22}
+.sci{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.sci article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.sci .k{font-size:13px;font-weight:700;background:var(--panel);border-radius:6px;padding:3px 8px;color:var(--soft)}
+.sci small{color:var(--soft);font-size:15px}
+.sci p{color:var(--soft);font-size:16px;margin:0 0 6px}
+.sci .btn{margin-top:auto;min-height:44px;font-size:16px}
+.sci .soon{margin-top:auto;font-weight:700;color:var(--red);font-size:15px}
+.doc{max-width:860px}
+.doc h2{margin-top:1.4em}.doc h2:first-child{margin-top:0}
+.doc h3{margin-top:1.1em}
+.big1{font-size:clamp(19px,2vw,23px);font-weight:600}
+.aims{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin:18px 0 6px}
+.aims div{border-top:3px solid var(--red);padding-top:10px}
+.aims b{display:block;font:700 18px Archivo,sans-serif;margin-bottom:4px}
+.aims span{color:var(--soft);font-size:16px}
 .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .search{display:flex;align-items:center}
 .search .mg{position:absolute;left:11px;color:#aab1bf;pointer-events:none}
@@ -212,6 +231,7 @@ footer a:hover{color:#fff}
 <div class="proto" id="protobar">Prototype van bandroom.eu. Alle inhoud is voorbeeldinhoud.</div>
 <header>
   <div class="util"><div class="uin">
+      <div class="ulinks" id="ulinks"></div>
       <div class="tools">
       <div class="search"><svg class="mg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Zoeken" aria-label="Zoeken" autocomplete="off"><div class="results" id="res"><div id="hits"></div></div></div>
       <select class="lang" id="lang" aria-label="Taal"></select>
@@ -249,11 +269,11 @@ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 
 const UI={
 nl:{proto:'Prototype van bandroom.eu. Alle inhoud is voorbeeldinhoud.',search:'Zoeken',noRes:'Niets gevonden',
-nav:{home:'Home',beginners:'Beginners',herintreders:'Herintreders',senioren:'Senioren',docenten:'Docenten',klank:'Klankvoorbeelden',meespelen:'Meespelen',leren:'Theorie',tutor:'AI-assistent',over:'Over'},
+nav:{home:'Home',beginners:'Beginners',herintreders:'Herintreders',senioren:'Senioren',docenten:'Docenten',klank:'Klankvoorbeelden',meespelen:'Meespelen',leren:'Theorie',tutor:'AI-assistent',over:'Visie',wetenschap:'Wetenschap'},
 toastPlay:'In de echte site start hier de video op YouTube.',toastLesson:'In de echte site opent hier de les: video, uitleg en een korte zelftoets.',
 soon:'Binnenkort',all:'Alles',min:'min'},
 en:{proto:'Prototype of bandroom.eu. All content is sample content.',search:'Search',noRes:'Nothing found',
-nav:{home:'Home',beginners:'Beginners',herintreders:'Returners',senioren:'Seniors',docenten:'Teachers',klank:'Sound models',meespelen:'Play along',leren:'Theory',tutor:'AI assistant',over:'About'},
+nav:{home:'Home',beginners:'Beginners',herintreders:'Returners',senioren:'Seniors',docenten:'Teachers',klank:'Sound models',meespelen:'Play along',leren:'Theory',tutor:'AI assistant',over:'Vision',wetenschap:'Science'},
 toastPlay:'On the real site this starts the video on YouTube.',toastLesson:'On the real site this opens the lesson: video, explanation and a short self-check.',
 soon:'Coming soon',all:'All',min:'min'}
 };
@@ -562,7 +582,7 @@ V.meespelen=()=>{const nl=L==='nl';const list=PA.filter(p=>paF==='all'||p.g===pa
 V.leren=()=>{const nl=L==='nl';return head('leren',
  nl?'Theoretische achtergronden':'Theoretical background',
  nl?'Korte lessen van 2 tot 5 minuten. Elke les begint met iets om te spelen en eindigt met iets dat je daarna zelf kunt.':'Short lessons of 2 to 5 minutes. Every lesson starts with something to play and ends with something you can then do on your own.')+
-`<section class="band"><div class="wrap"><div class="topics">${TOPICS.map((tp,i)=>`<div class="topic"><h3><i>${i+1}</i>${esc(t(tp.n))}</h3><ul>${tp.l.map(([n,m])=>`<li><button data-lesson>${esc(t(n))}</button><span>${m} ${u().min}</span></li>`).join('')}</ul></div>`).join('')}</div>
+`<section class="band"><div class="wrap">${tabs2('leren')}<div class="topics">${TOPICS.map((tp,i)=>`<div class="topic"><h3><i>${i+1}</i>${esc(t(tp.n))}</h3><ul>${tp.l.map(([n,m])=>`<li><button data-lesson>${esc(t(n))}</button><span>${m} ${u().min}</span></li>`).join('')}</ul></div>`).join('')}</div>
 <p class="note">${nl?'Voorbeeldtitels.':'Sample titles.'}</p></div></section>`};
 
 let tab={beginners:0};
@@ -614,30 +634,58 @@ V.docenten=()=>{const nl=L==='nl';const card=(x,i)=>`<div class="tile"><span cla
 <section class="band week"><div class="wrap split">
  <div><h2>${nl?'Docenten worden niet vervangen, maar vermenigvuldigd':'Teachers are not replaced but multiplied'}</h2></div>
  <div><p>${nl?'Wat eenmaal gemaakt is, helpt iedere leerling. Geef lessen en play-alongs mee als huiswerk, en gebruik de les om te luisteren naar deze leerling, vandaag, en de aandacht naar de klank te sturen.':'What is made once helps every pupil. Set lessons and play-alongs as homework, and use the lesson to listen to this pupil, today, and point their attention to the sound.'}</p>
- <a class="btn y" href="#leren">${nl?'Bekijk de lessen':'See the lessons'}</a></div>
+ <div class="btns"><a class="btn y" href="#leren">${nl?'Bekijk de lessen':'See the lessons'}</a><a class="btn w" href="#wetenschap">${nl?'Wetenschap':'Science'}</a></div></div>
 </div></section>`};
 
-V.over=()=>{const nl=L==='nl';return head('over',
- nl?'Over Bandroom':'About Bandroom',
- nl?'Bandroom is een gratis digitale leeromgeving voor iedereen die speelt in harmonie, fanfare of brassband, in heel Noordwest-Europa.':'Bandroom is a free digital learning environment for everyone who plays in a wind, fanfare or brass band, across north-west Europe.')+
-`<section class="band"><div class="wrap split" style="align-items:start">
- <div>
-  <h2>${nl?'Waarom':'Why'}</h2>
-  <p>${nl?'Je leert spelen door te horen hoe het kan klinken en dat na te doen, vaak en kort. Met klankvoorbeelden en play-alongs kan dat overal en op elk moment. Bandroom brengt het beste lesmateriaal uit heel Europa samen, gebaseerd op wat we nu weten over akoestiek en motorisch leren.':'You learn to play by hearing how it can sound and copying it, often and briefly. With sound models and play-alongs, that works anywhere and any time. Bandroom brings together the best teaching material from across Europe, based on what we now know about acoustics and motor learning.'}</p>
-  <p>${nl?'Het doel: zelfstandige spelers die hun leven lang blijven spelen, en daarmee hun orkest versterken.':'The aim: autonomous players who keep playing for life, and strengthen their band.'}</p>
- </div>
- <div>
-  <h2>${nl?'Achter de schermen':'Behind the scenes'}</h2>
-  <p>${nl?'Een kenniscentrum verzamelt actuele kennis en goede praktijk, toetst die, houdt onderzoek en lesadvies apart, en maakt er nieuwe klankvoorbeelden, play-alongs en lessen van.':'A knowledge centre gathers current knowledge and good practice, checks it, keeps research apart from teaching advice, and turns it into new sound models, play-alongs and lessons.'}</p>
-  <p>${nl?'Video\'s staan op YouTube; de site ordent en linkt ze. Talen: Nederlands en Engels eerst, Duits, Fries en Frans volgen.':'Videos live on YouTube; the site organises and links them. Languages: Dutch and English first, German, Frisian and French to follow.'}</p>
- </div>
+const SCI=[
+{g:{nl:'Boek',en:'Book'},n:'Breathing, lips, tongue – and the sound?',a:'Klijnstra (2026)',d:{nl:'Reviewversie, december 2026, in het Engels. Over adem, lippen, tong en klank: wat akoestisch onderzoek laat zien en wat dat betekent voor spelen en lesgeven.',en:'Review version, December 2026. On breath, lips, tongue and sound: what acoustic research shows and what it means for playing and teaching.'},l:{nl:'Pdf volgt',en:'PDF to follow'}},
+{g:{nl:'Docentenstuk',en:'Teacher paper'},n:'De eerste drie maanden op trompet, cornet of bugel',a:'Klijnstra',d:{nl:'Akoestiek en motorisch leren toegepast op een cursus van tien repetities voor beginners en herintreders. Voortgang gemeten in voorbeelduren.',en:'Acoustics and motor learning applied to a ten-rehearsal course for beginners and returners. Progress measured in model hours.'},l:{nl:'Pdf volgt',en:'PDF to follow'}},
+{g:{nl:'Visiestuk',en:'Vision paper'},n:{nl:'Het repetitielokaal thuis',en:'The band room at home'},a:'Klijnstra (2026)',d:{nl:'Een gratis digitale leeromgeving met klankvoorbeelden, play-alongs en actuele kennis, voor sneller leren en meer spelers voor het leven.',en:'A free digital learning environment with sound models, play-alongs and current knowledge, for faster learning and more lifelong players.'},h:'#over',l:{nl:'Lees de samenvatting',en:'Read the summary'}},
+{g:{nl:'Artikelen',en:'Articles'},n:{nl:'Akoestiek en motorisch leren op jaapklijnstra.nl',en:'Acoustics and motor learning on jaapklijnstra.nl'},a:'Klijnstra',d:{nl:'De lip als klep, resonantie en het vastklikken van tonen, oefentijd en motorisch leren, en een mondstukgids.',en:'The lip as a valve, resonance and slotting, practice time and motor learning, and a mouthpiece guide.'},h:'https://www.jaapklijnstra.nl',l:{nl:'Naar de artikelen',en:'Go to the articles'}},
+{g:{nl:'Onderzoeksoverzichten',en:'Research digests'},n:{nl:'Per onderwerp in twee pagina\'s',en:'Two pages per topic'},a:'Bandroom',d:{nl:'Wat onderzoek laat zien over klank, oefenen en samenspelen, en apart wat dat betekent voor je les.',en:'What research shows about sound, practice and playing together, and separately what it means for your lessons.'},l:{nl:'Volgt',en:'Coming soon'}}
+];
+const tabs2=(on)=>{const nl=L==='nl';return `<div class="filters">${[['leren',nl?'Korte lessen':'Short lessons'],['wetenschap',nl?'Wetenschap':'Science']].map(([k,n])=>`<a class="chip ${k===on?'on':''}" href="#${k}">${n}</a>`).join('')}</div>`};
+V.wetenschap=()=>{const nl=L==='nl';return head('wetenschap',
+ nl?'Wetenschap':'Science',
+ nl?'De stukken achter Bandroom. Onderzoek en lesadvies staan apart, zodat je altijd weet waar een advies op rust.':'The papers behind Bandroom. Research and teaching advice are kept apart, so you always know what advice rests on.')+
+`<section class="band"><div class="wrap">${tabs2('wetenschap')}
+<div class="sci">${SCI.map(x=>`<article><span class="k">${esc(t(x.g))}</span><h3>${esc(t(x.n))}</h3><small>${esc(x.a)}</small><p>${esc(t(x.d))}</p>${x.h?`<a class="btn o" href="${x.h}" ${x.h.startsWith('http')?'target="_blank" rel="noopener"':''}>${esc(t(x.l))}</a>`:`<span class="soon">${esc(t(x.l))}</span>`}</article>`).join('')}</div>
+</div></section>`};
+
+V.over=()=>{const nl=L==='nl';const T=(a,b)=>nl?a:b;return head('over',
+ T('Visie','Vision'),
+ T('Waarom Bandroom er is, wat het beoogt, en hoe het de orkesten in Noordwest-Europa versterkt.','Why Bandroom exists, what it aims for, and how it strengthens bands across north-west Europe.'))+
+`<section class="band"><div class="wrap doc">
+<h2>1 ${T('Wat Bandroom beoogt','What Bandroom aims for')}</h2>
+<p class="big1">${T('Zelfstandige spelers die hun leven lang blijven spelen, en daarmee hun orkest voeden. Voor de hele sector: meer en betere spelers in minder tijd.','Autonomous players who keep playing for life and feed their bands. For the whole sector: more and better players in less time.')}</p>
+<div class="aims">${(nl?[['Sneller leren','Met klankvoorbeelden, voorbeelduren, AI-assistentie en oefenen volgens motorisch leren.'],['Meer rendement per docent en dirigent','Wat eenmaal gemaakt is, helpt iedereen.'],['Minder uitval','Geen speler staat er tussen de lessen alleen voor, en spelen is een plezier.'],['Meer spelers voor het leven','Van jonge beginners tot laatbloeiers, herintreders en senioren.']]:[['Faster learning','Through sound models, model hours, AI assistance and practice based on motor learning.'],['More output per teacher and conductor','What is made once helps everyone.'],['Less drop-out','No player is left alone between lessons, and playing is a pleasure.'],['More lifelong players','From young beginners to late starters, returners and seniors.']]).map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
+<p class="note">${T('De eerste twee volgen uit wat we weten over leren. De laatste twee zijn doelen, die we vanaf het begin meten.','The first two follow from what we know about learning. The last two are goals, measured from the start.')}</p>
+
+<h2>2 ${T('De sector','The sector')}</h2>
+<p>${T('Harmonieën, fanfares en brassbands spelen in bijna elke stad en elk dorp van Noordwest-Europa, van Nederland en Vlaanderen tot Duitsland en het Verenigd Koninkrijk. Ze bestaan dankzij spelers die leren spelen en blijven spelen. Bandroom helpt precies daar: tussen de lessen en repetities door, en in de lange zomerstop.','Wind, fanfare and brass bands play in almost every town and village of north-west Europe, from the Netherlands and Flanders to Germany and the United Kingdom. They exist thanks to players who learn to play and keep playing. Bandroom helps exactly there: between lessons and rehearsals, and over the long summer break.')}</p>
+
+<h2>3 ${T('De visie: het repetitielokaal thuis','The vision: the band room at home')}</h2>
+<p>${T('Je leert een instrument bespelen door vaak te horen hoe het kan klinken en dat na te doen. Klankvoorbeelden en play-alongs maken dat mogelijk, overal en op elk moment, voor bijna geen kosten. Bandroom bundelt de beste praktijk uit heel Europa, gebaseerd op actuele kennis van akoestiek, motorisch leren en mediagebruik.','You learn an instrument by hearing often how it can sound and copying it. Sound models and play-alongs make that possible anywhere, any time, at almost no cost. Bandroom brings together the best practice from across Europe, based on current knowledge of acoustics, motor learning and media use.')}</p>
+<h3>3.1 ${T('Een open buffet','An open buffet')}</h3>
+<p>${T('Bandroom is een extra laag naast de les en het orkest. Niemand hoeft het te gebruiken; je pakt wat je wilt.','Bandroom is an extra layer next to lessons and the band. Nobody has to use it; you take what you like.')}</p>
+<h3>3.2 ${T('Vier kwaliteiten','Four qualities')}</h3>
+<p>${T('Gratis, zonder account. Hoge kwaliteit, met de beste praktijk van overal. Zo snel mogelijk leren. En zoveel mogelijk plezier, met muziek die je mooi vindt.','Free, without an account. High quality, with the best practice from everywhere. The fastest possible learning. And as much pleasure as possible, with music you love.')}</p>
+<h3>3.3 ${T('Docenten en dirigenten vermenigvuldigd','Teachers and conductors multiplied')}</h3>
+<p>${T('Bandroom neemt het routinewerk over, zodat de schaarse uren van docenten en dirigenten gaan naar wat alleen zij kunnen geven.','Bandroom takes over the routine, so the scarce hours of teachers and conductors go to what only they can give.')}</p>
+
+<h2>4 ${T('Achter de schermen','Behind the scenes')}</h2>
+<p>${T('Een kenniscentrum verzamelt actuele kennis en goede praktijk, toetst die, houdt onderzoek en lesadvies apart, en maakt er nieuwe klankvoorbeelden, play-alongs en lessen van. Landelijke bonden en verenigingen zijn de natuurlijke partners om het te organiseren en met één link elk orkest, elk lid en elke ouder te bereiken.','A knowledge centre gathers current knowledge and good practice, checks it, keeps research apart from teaching advice, and turns it into new sound models, play-alongs and lessons. National federations and bands are the natural partners to organise it and, with one link, reach every band, member and parent.')}</p>
+
+<h2>5 ${T('Onderzoek','Research')}</h2>
+<p><b>${T('Onderzoek richt zich op de drempels om een speler voor het leven te worden, en op hoe je die wegneemt.','Research focuses on the barriers to becoming a lifelong player, and on how to remove them.')}</b> ${T('Een voorbeeld: de uren die nodig zijn om te horen hoe je instrument kan klinken. Luisteren en meespelen met voorbeelden via YouTube is de goedkoopste en snelste manier om de beste praktijk te verspreiden.','An example: the hours needed to hear how your instrument can sound. Listening and playing along with models on YouTube is the cheapest and fastest way to spread best practice.')}</p>
+<div class="btns"><a class="btn r" href="#wetenschap">${T('Naar de wetenschap','Go to the science')}</a></div>
 </div></section>
 <section class="band panel"><div class="wrap">
- <h2>${nl?'Voorbeelden die nu al werken':'Examples that already work'}</h2>
+ <h2>${T('Voorbeelden die nu al werken','Examples that already work')}</h2>
  <div class="ex" style="margin-top:16px">
-  <a href="https://www.windplayer.nl" target="_blank" rel="noopener"><b>windplayer.nl</b><span>${nl?'Pop-play-alongs met de originele clip, de partij synchroon in beeld en bladmuziek.':'Pop play-alongs with the original clip, the part in sync on screen and sheet music.'}</span></a>
-  <a href="https://www.jaapklijnstra.nl" target="_blank" rel="noopener"><b>jaapklijnstra.nl</b><span>${nl?'Akoestiek, motorisch leren en oefenen voor koperblazers en hun docenten.':'Acoustics, motor learning and practice for brass players and their teachers.'}</span></a>
-  <a href="https://www.youtube.com/playlist?list=PLb0I9lRsMeAocVTSJmUfq7kM0vngYsTQT" target="_blank" rel="noopener"><b>Rode Boekje play-alongs</b><span>${nl?'Koralen voor cornet in twee stemmen, op YouTube.':'Chorales for cornet in two voices, on YouTube.'}</span></a>
+  <a href="https://www.windplayer.nl" target="_blank" rel="noopener"><b>windplayer.nl</b><span>${T('Pop-play-alongs met de originele clip, de partij synchroon in beeld en bladmuziek.','Pop play-alongs with the original clip, the part in sync on screen and sheet music.')}</span></a>
+  <a href="https://www.jaapklijnstra.nl" target="_blank" rel="noopener"><b>jaapklijnstra.nl</b><span>${T('Akoestiek, motorisch leren en oefenen voor koperblazers en hun docenten.','Acoustics, motor learning and practice for brass players and their teachers.')}</span></a>
+  <a href="https://www.youtube.com/playlist?list=PLb0I9lRsMeAocVTSJmUfq7kM0vngYsTQT" target="_blank" rel="noopener"><b>Rode Boekje play-alongs</b><span>${T('Koralen voor cornet in twee stemmen, op YouTube.','Chorales for cornet in two voices, on YouTube.')}</span></a>
  </div>
 </div></section>`};
 
@@ -649,6 +697,8 @@ function index(){const r=[];
  Object.entries(USERS).forEach(([k,x])=>r.push({n:t(x.h)+' · '+t(x.s),k}));
 
  TEACH.forEach(x=>r.push({n:t(x.n),k:'docenten'}));
+ SCI.forEach(x=>r.push({n:t(x.n),k:'wetenschap'}));
+ r.push({n:u().nav.over,k:'over'});
  return r}
 
 /* ---------- shell ---------- */
@@ -662,13 +712,14 @@ function chrome(){
  const nl=L==='nl';
  $('#foot').innerHTML=`<div><b>Bandroom</b><p>${nl?'Gratis leeromgeving voor harmonie, fanfare en brassband in Noordwest-Europa.':'Free learning environment for wind, fanfare and brass bands in north-west Europe.'}</p><p style="font-size:14px">bandroom.eu · ${esc(u().proto)}</p></div>
  <div><b>${nl?'Voor wie':'Who for'}</b>${USR.map(k=>`<a href="#${k}">${esc(u().nav[k])}</a>`).join('')}</div>
- <div><b>${nl?'Bibliotheek':'Library'}</b>${[...LIB,'over'].map(k=>`<a href="#${k}">${esc(u().nav[k])}</a>`).join('')}</div>
+ <div><b>${nl?'Bibliotheek':'Library'}</b>${[...LIB,'wetenschap','over'].map(k=>`<a href="#${k}">${esc(u().nav[k])}</a>`).join('')}</div>
  <div><b>${nl?'Taal':'Language'}</b>${LANGS.map(([c,l])=>UI[c]?`<a href="#" data-l="${c}">${l==='NL'?'Nederlands':'English'}</a>`:`<a aria-disabled="true" style="opacity:.5">${{DE:'Deutsch',FY:'Frysk',FR:'Français'}[l]} · ${esc(u().soon)}</a>`).join('')}</div>`;
 }
 function route(){
  let h=location.hash.slice(1);if(!V[h])h='home';
  const ln=k=>`<a href="#${k}" class="${k===h?'on':''}">${esc(u().nav[k])}</a>`;
  $('#nav').innerHTML=USR.map(ln).join('');
+ $('#ulinks').innerHTML=['over','wetenschap'].map(ln).join('');
  $('#main').innerHTML=V[h]();
  if(h==='tutor'&&pendingQ){$('#askq').value=pendingQ;pendingQ=''}
  document.title='Bandroom · '+u().nav[h];
