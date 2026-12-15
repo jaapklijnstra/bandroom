@@ -166,6 +166,22 @@ body.inenv>header,body.inenv>#protobar,body.inenv>footer{display:none}
  .pagehead{padding-block:18px}
  .pagehead p{font-size:16px}
 }
+.pick h1{font-size:clamp(32px,5vw,52px)}
+.pick h2{margin-top:26px}
+.insg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));margin-top:12px}
+.ins{background:var(--card);border:2px solid var(--line);border-radius:var(--rad,14px);padding:16px 12px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-height:150px;font:inherit}
+.ins svg{width:64px;height:64px;color:var(--red)}
+.ins b{font-family:var(--hf),Archivo,sans-serif;font-size:1.05em;line-height:1.15}
+.ins span{color:var(--soft);font-size:.85em}
+.ins:hover,.ins.on{border-color:var(--red)}
+.ins.on{box-shadow:0 0 0 3px var(--red) inset}
+.ph-basisschool .ins{border-width:3px;box-shadow:0 5px 0 #0001}
+.echip{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;padding:4px 12px 4px 6px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:700;font-size:.85em;background:var(--bg)}
+.echip svg{width:30px;height:30px;color:var(--red)}
+.echip:hover{border-color:var(--red)}
+.wpnote{margin:8px 0 0;font-weight:700;color:var(--red)}
+.wpnote a{color:inherit}
+@media(max-width:700px){.echip{min-height:36px;font-size:.75em;padding:2px 8px 2px 4px}.echip svg{width:24px;height:24px}.insg{grid-template-columns:repeat(2,minmax(0,1fr))}.ins{min-height:120px}.ins svg{width:48px;height:48px}}
 .themes{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:16px}
 .themes div{border-top:3px solid var(--red);padding-top:10px}
 .themes b{display:block;font:700 19px Archivo,sans-serif;margin-bottom:4px}
@@ -654,12 +670,12 @@ V.home=()=>{const nl=L==='nl';return `
 </div></section>`};
 
 let klankF='all';
-V.klank=()=>{const nl=L==='nl';const list=KLANK.filter(k=>klankF==='all'||k.f===klankF);return head('klank',
+V.klank=()=>{const nl=L==='nl';const I=insObj();const kf=(klankF==='all'&&I&&I.f)?'mine':klankF;const list=KLANK.filter(k=>kf==='all'||kf==='alle'||(kf==='mine'?KLI[k.i.nl]===inst:k.f===kf));return head('klank',
  nl?'Klankvoorbeelden':'Sound models',
  nl?'Je leert een klank door hem vaak te horen. Elk voorbeeld is kort, per instrument, en zo gemaakt dat je hem direct kunt naspelen.':'You learn a sound by hearing it often. Every model is short, per instrument, and made so you can copy it straight away.')+
 `<section class="band"><div class="wrap">
-<div class="filters" role="group">${[{id:'all',nl:u().all,en:u().all},...FAM].map(f=>`<button class="chip ${klankF===f.id?'on':''}" data-kf="${f.id}">${esc(t(f))}</button>`).join('')}</div>
-<div class="grid">${list.map(k=>`<article class="card">${thumb(k.c,t(k.i),k.m)}<div class="b"><h3>${esc(t(k.n))}</h3><p>${esc(t(k.d))}</p><div class="tags"><span>${esc(t(FAM.find(f=>f.id===k.f)))}</span><span>${esc(t(k.i))}</span></div></div></article>`).join('')}</div>
+<div class="filters" role="group">${[...(I&&I.f?[{id:'mine',nl:'Mijn instrument: '+t(I.n),en:'My instrument: '+t(I.n)}]:[]),{id:'all',nl:u().all,en:u().all},...FAM].map(f=>`<button class="chip ${(kf===f.id||(kf==='alle'&&f.id==='all'))?'on':''}" data-kf="${f.id}">${esc(t(f))}</button>`).join('')}</div>
+${list.length?'':`<p class="lead">${nl?'De klankvoorbeelden voor jouw instrument volgen binnenkort. Kies hieronder Alles om de andere te bekijken.':'Sound models for your instrument are coming soon. Choose All to see the others.'}</p>`}<div class="grid">${list.map(k=>`<article class="card">${thumb(k.c,t(k.i),k.m)}<div class="b"><h3>${esc(t(k.n))}</h3><p>${esc(t(k.d))}</p><div class="tags"><span>${esc(t(FAM.find(f=>f.id===k.f)))}</span><span>${esc(t(k.i))}</span></div></div></article>`).join('')}</div>
 <p class="note">${nl?'Voorbeeldinhoud. Video\'s staan op YouTube; Bandroom ordent en linkt ze.':'Sample content. Videos live on YouTube; Bandroom organises and links them.'}</p>
 </div></section>`};
 
@@ -668,7 +684,7 @@ V.meespelen=()=>{const nl=L==='nl';const list=PA.filter(p=>paF==='all'||p.g===pa
  nl?'Meespelen':'Play along',
  nl?'Speel thuis in het orkest, wanneer je wilt, ook in de lange zomerstop. Van koralen tot pop met de originele clip.':'Play in the band at home, whenever you like, also during the long summer break. From chorales to pop with the original clip.')+
 `<section class="band"><div class="wrap">
-<div class="filters">${[{id:'all',nl:u().all,en:u().all},...PAG].map(f=>`<button class="chip ${paF===f.id?'on':''}" data-pf="${f.id}">${esc(t(f))}</button>`).join('')}</div>
+${(()=>{const I=insObj();return I&&I.k?`<p class="wpnote">${nl?'Partijen voor':'Parts for'} ${esc(t(I.n))}: ${nl?'stemming':'pitch'} ${I.k}. <a href="${env?'#'+env+'-instrument':'#instrument'}">${nl?'Wijzig':'Change'}</a></p>`:''})()}<div class="filters">${[{id:'all',nl:u().all,en:u().all},...PAG].map(f=>`<button class="chip ${paF===f.id?'on':''}" data-pf="${f.id}">${esc(t(f))}</button>`).join('')}</div>
 <div class="grid">${list.map(p=>`<article class="card">${thumb(p.c,t(PAG.find(g=>g.id===p.g)),t(p.m))}<div class="b"><h3>${esc(t(p.n))}</h3><p>${esc(t(p.d))}</p>${p.real?`<div class="tags"><a class="btn r" style="min-height:44px;font-size:16px" href="${p.url}" target="_blank" rel="noopener">${p.lbl?esc(t(p.lbl)):(nl?'Bekijk op YouTube':'Watch on YouTube')}</a></div>`:''}</div></article>`).join('')}</div>
 </div></section>
 <section class="band panel"><div class="wrap split">
@@ -796,6 +812,30 @@ basisschool:{h:{nl:'Speel je lievelingsliedje!',en:'Play your favourite song!'},
 middelbaar:{h:{nl:'Speel de hits met WindPlayer',en:'Play the hits with WindPlayer'},s:{nl:'De originele clip op de tv, jouw partij synchroon op je laptop of telefoon, en bladmuziek om te printen. Voor altsax (Es) en trompet (Bes).',en:'The original video on the TV, your part in sync on your laptop or phone, and sheet music to print. For alto sax (Eb) and trumpet (Bb).'},l:['babydoll','apt','the-fate-of-ophelia','golden','die-with-a-smile','the-emptiness-machine','fever-dream','beautiful-things']},
 student:{h:{nl:'WindPlayer: je band op je laptop',en:'WindPlayer: your band on your laptop'},s:{nl:'Pop met de originele clip, je partij synchroon in beeld, en downloads voor als je offline bent. Speel alleen of met huisgenoten.',en:'Pop with the original video, your part in sync on screen, and downloads for when you\'re offline. Play alone or with housemates.'},l:['die-with-a-smile','birds-of-a-feather','self-aware','belong-together','carry-you-home','queen-of-my-castle']}
 };
+const IG=(p)=>`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const INS=[
+{id:'fluit',f:'hout',k:'C',n:{nl:'Dwarsfluit',en:'Flute'},g:IG('<path d="M6 30l52-8M6 36l52-8"/><circle cx="24" cy="29" r="2"/><circle cx="32" cy="28" r="2"/><circle cx="40" cy="27" r="2"/><circle cx="48" cy="25" r="2"/>')},
+{id:'hobo',f:'hout',k:'C',n:{nl:'Hobo en fagot',en:'Oboe and bassoon'},g:IG('<path d="M32 4v4M29 8h6l2 46h-10z"/><path d="M27 54c0 4 10 4 10 0"/><circle cx="32" cy="22" r="1.6"/><circle cx="32" cy="30" r="1.6"/><circle cx="32" cy="38" r="1.6"/>')},
+{id:'klarinet',f:'hout',k:'Bes',n:{nl:'Klarinet',en:'Clarinet'},g:IG('<path d="M30 4h4v6h-4zM29 10h6l1 40h-8z"/><path d="M28 50l-6 10h20l-6-10"/><circle cx="32" cy="20" r="1.6"/><circle cx="32" cy="28" r="1.6"/><circle cx="32" cy="36" r="1.6"/>')},
+{id:'sax',f:'hout',k:'Es',n:{nl:'Saxofoon',en:'Saxophone'},g:IG('<path d="M22 6l8 6v30c0 10 6 14 12 14s10-6 10-14v-8"/><path d="M46 34h12"/><path d="M14 4l8 2"/><circle cx="30" cy="20" r="2"/><circle cx="30" cy="28" r="2"/><circle cx="30" cy="36" r="2"/>')},
+{id:'trompet',f:'koper',k:'Bes',n:{nl:'Trompet, cornet en bugel',en:'Trumpet, cornet and flugelhorn'},g:IG('<path d="M4 32h34"/><path d="M38 24l20-8v32l-20-8z"/><path d="M14 32c0 8 4 12 10 12s10-4 10-12"/><path d="M18 32V20M24 32V20M30 32V20"/>')},
+{id:'hoorn',f:'koper',k:'F',n:{nl:'Hoorn',en:'Horn'},g:IG('<circle cx="28" cy="32" r="16"/><circle cx="28" cy="32" r="8"/><path d="M40 42l12 10 6-4-8-14"/><path d="M12 32H4"/>')},
+{id:'trombone',f:'koper',k:'C',n:{nl:'Trombone',en:'Trombone'},g:IG('<path d="M4 26h44M4 38h44M48 26c6 0 6 12 0 12"/><path d="M12 26l-6-10h16l-6 10"/><path d="M30 26v12"/>')},
+{id:'euph',f:'koper',k:'Bes',n:{nl:'Bariton en euphonium',en:'Baritone and euphonium'},g:IG('<rect x="18" y="22" width="20" height="30" rx="10"/><path d="M38 30c8-4 10-14 8-24h12c2 12-4 26-20 30"/><path d="M24 22v-8M30 22v-8M36 22v-8"/><path d="M18 36h-10"/>')},
+{id:'tuba',f:'koper',k:'Bes',n:{nl:'Tuba en bas',en:'Tuba and bass'},g:IG('<rect x="14" y="20" width="26" height="36" rx="12"/><path d="M40 28c4-8 4-16 2-24h18c2 14-6 28-20 32"/><path d="M22 20v-8M28 20v-8M34 20v-8"/><path d="M14 40H6"/>')}
+];
+const UNK={id:'nog',n:{nl:'Ik weet het nog niet',en:'I don\'t know yet'},g:IG('<circle cx="32" cy="32" r="24"/><path d="M24 24c0-6 4-9 8-9s8 3 8 8c0 6-8 7-8 13"/><circle cx="32" cy="46" r="1.5"/>')};
+const KLI={Cornet:'trompet',Trombone:'trombone',Bugel:'trompet',Euphonium:'euph',Hoorn:'hoorn',Tuba:'tuba',Klarinet:'klarinet',Altsaxofoon:'sax',Dwarsfluit:'fluit'};
+let inst=null;try{inst=localStorage.getItem('br-inst')}catch(e){}
+const insObj=()=>inst==='nog'?UNK:INS.find(x=>x.id===inst)||null;
+const wpPart=()=>{const nl=L==='nl';if(!inst||inst==='nog')return'';if(inst==='sax')return nl?'Voor jouw saxofoon is er een altsaxpartij in Es.':'There is an alto sax part in Eb for your saxophone.';if(inst==='trompet')return nl?'Voor jouw instrument is er een trompetpartij in Bes.':'There is a trumpet part in Bb for your instrument.';return nl?'Een partij voor jouw instrument volgt. Nu zijn er partijen voor altsax (Es) en trompet (Bes).':'A part for your instrument will follow. Parts now exist for alto sax (Eb) and trumpet (Bb).'};
+V.instrument=()=>{const nl=L==='nl';const kid=env==='basisschool';return `<section class="band pick"><div class="wrap">
+ <h1>${kid?(nl?'Welk instrument speel jij?':'Which instrument do you play?'):(nl?'Wat speel je?':'What do you play?')}</h1>
+ <p class="lead">${nl?'Kies één keer, dan krijg je klankvoorbeelden, partijen en lessen voor jouw instrument. We onthouden het op dit apparaat; je kunt het altijd wijzigen.':'Choose once and get sound models, parts and lessons for your instrument. We remember it on this device; you can always change it.'}</p>
+ ${[['hout',nl?'Houtblazers':'Woodwind'],['koper',nl?'Koperblazers':'Brass']].map(([f,n])=>`<h2>${n}</h2><div class="insg">${INS.filter(x=>x.f===f).map(x=>`<button class="ins ${x.id===inst?'on':''}" data-ins="${x.id}">${x.g}<b>${esc(t(x.n))}</b><span>${nl?'in':'in'} ${x.k}</span></button>`).join('')}</div>`).join('')}
+ ${kid?`<div class="insg" style="margin-top:18px"><button class="ins ${inst==='nog'?'on':''}" data-ins="nog">${UNK.g}<b>${esc(t(UNK.n))}</b><span>${nl?'maak kennis met alle instrumenten':'meet all the instruments'}</span></button></div>`:''}
+</div></section>`};
+
 const LV=[['b',{nl:'Ik begin net',en:'I\'m just starting'}],['h',{nl:'Ik speel weer',en:'I\'m playing again'}],['g',{nl:'Ik speel al jaren',en:'I\'ve played for years'}]];
 let lv='b';
 const phasePage=id=>()=>{const nl=L==='nl';const P=PH[id];const Z=TH[id];const w=WHO.find(x=>x.id===P.pl[lv]);
@@ -811,7 +851,7 @@ const phasePage=id=>()=>{const nl=L==='nl';const P=PH[id];const Z=TH[id];const w
  </div>
  <div class="pic">${Z.svg}</div>
 </div></section>
-${WPX[id]?(()=>{const X=WPX[id];return `<section class="band wp"><div class="wrap"><div class="wph"><div><h2>${esc(t(X.h))}</h2><p class="lead">${esc(t(X.s))}</p></div><a class="btn r" href="${WP}" target="_blank" rel="noopener">${nl?'Alle 16 nummers op WindPlayer':'All 16 songs on WindPlayer'}</a></div><div class="songs">${X.l.map(k=>`<a href="${WP}songs/${k}/" target="_blank" rel="noopener"><span class="pi">${ICON.play}</span><b>${esc(SONGS[k][0])}</b><span>${esc(SONGS[k][1])}</span></a>`).join('')}</div></div></section>`})():''}
+${WPX[id]?(()=>{const X=WPX[id];return `<section class="band wp"><div class="wrap"><div class="wph"><div><h2>${esc(t(X.h))}</h2><p class="lead">${esc(t(X.s))}</p>${wpPart()?`<p class="wpnote">${esc(wpPart())}</p>`:''}</div><a class="btn r" href="${WP}" target="_blank" rel="noopener">${nl?'Alle 16 nummers op WindPlayer':'All 16 songs on WindPlayer'}</a></div><div class="songs">${X.l.map(k=>`<a href="${WP}songs/${k}/" target="_blank" rel="noopener"><span class="pi">${ICON.play}</span><b>${esc(SONGS[k][0])}</b><span>${esc(SONGS[k][1])}</span></a>`).join('')}</div></div></section>`})():''}
 <section class="band"><div class="wrap">
  <h2>${nl?'Wat speelt er in deze fase':'What matters at this stage'}</h2>
  <div class="themes">${P.th.map(([a,b])=>`<div><b>${esc(t(a))}</b><span>${esc(t(b))}</span></div>`).join('')}</div>
@@ -964,7 +1004,7 @@ function chrome(){
 }
 function route(){
  const raw=location.hash.slice(1);let h=raw,ph=null;const m=raw.match(/^([a-z]+)-([a-z]+)$/);
- if(PH[raw])ph=raw;else if(m&&PH[m[1]]&&V[m[2]]&&!PH[m[2]]){ph=m[1];h=m[2]}
+ if(PH[raw]){ph=raw;if(!inst)h='instrument'}else if(m&&PH[m[1]]&&V[m[2]]&&!PH[m[2]]){ph=m[1];h=m[2]}
  if(!V[h])h='home';
  env=ph;document.body.classList.toggle('inenv',!!ph);
  const ln=k=>`<a href="#${k}" class="${k===h?'on':''}">${esc(u().nav[k])}</a>`;
@@ -973,13 +1013,14 @@ function route(){
  const inner=V[h]();
  $('#main').innerHTML=ph?envWrap(ph,h,inner):inner;
  if(h==='tutor'&&pendingQ){$('#askq').value=pendingQ;pendingQ=''}
- document.title='Bandroom · '+(ph?t(PH[ph].h)+(h!==ph?' · '+u().nav[h]:''):u().nav[h]);
+ document.title='Bandroom · '+(ph?t(PH[ph].h)+(h!==ph&&u().nav[h]?' · '+u().nav[h]:''):(u().nav[h]||''));
 }
 function envWrap(ph,h,inner){const nl=L==='nl',Z=TH[ph],P=PH[ph];
  return `<div class="ph ph-${ph}" style='${Z.v}${Z.big?`;--fs:${psz}px`:''}'>
 <header class="eh"><div class="ehi">
  <a class="elogo" href="#${ph}"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--red)"/><path d="M8 24h14l8-8v16l-8-6H8z" fill="var(--acc2)"/><circle cx="12" cy="24" r="3" fill="#fff"/></svg><span><b>Bandroom</b><small>${esc(t(P.h))}</small></span></a>
  <nav class="en" aria-label="${esc(t(P.h))}">${Z.e.map(([k,a])=>`<a href="#${ph}-${k}" class="${k===h?'on':''}">${esc(t(a))}</a>`).join('')}</nav>
+ ${(()=>{const I=insObj();return `<a class="echip" href="#${ph}-instrument">${I?I.g+esc(t(I.n)):(nl?'Kies je instrument':'Choose your instrument')}</a>`})()}
  <a class="eback" href="#home">${nl?'Andere leeftijd':'Other age group'}</a>
 </div></header>
 ${inner}
@@ -989,10 +1030,11 @@ function rerender(keepScroll){const y=scrollY;route();if(keepScroll)scrollTo(0,y
 
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-l]');if(g&&!g.disabled){e.preventDefault();L=g.dataset.l;try{localStorage.setItem('br-lang',L)}catch(x){}chrome();rerender(true);return}
- const kf=e.target.closest('[data-kf]');if(kf){klankF=kf.dataset.kf;rerender(true);return}
+ const kf=e.target.closest('[data-kf]');if(kf){klankF=kf.dataset.kf==='mine'?'all':(kf.dataset.kf==='all'?'alle':kf.dataset.kf);rerender(true);return}
  const pf=e.target.closest('[data-pf]');if(pf){paF=pf.dataset.pf;rerender(true);return}
  const sb=e.target.closest('[data-star]');if(sb){stars[+sb.dataset.star]=stars[+sb.dataset.star]?0:1;try{localStorage.setItem('br-stars',JSON.stringify(stars))}catch(x){}rerender(true);return}
  const pz=e.target.closest('[data-psz]');if(pz){psz=+pz.dataset.psz;try{localStorage.setItem('br-psz',psz)}catch(x){}rerender(true);return}
+ const ib=e.target.closest('[data-ins]');if(ib){inst=ib.dataset.ins;try{localStorage.setItem('br-inst',inst)}catch(x){}const tg='#'+(env||'home');if(location.hash===tg)rerender();else location.hash=tg;scrollTo(0,0);return}
  const lb=e.target.closest('[data-lv]');if(lb){lv=lb.dataset.lv;rerender(true);return}
  const ak=e.target.closest('[data-ask]');if(ak){pendingQ=ak.textContent;location.hash=env?env+'-tutor':'tutor';return}
  if(e.target.closest('[data-scroll]')){document.querySelector('.doors').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});return}
