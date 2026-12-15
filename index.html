@@ -213,7 +213,7 @@ body.inenv>header,body.inenv>#protobar,body.inenv>footer{display:none}
 }
 .hero.start{min-height:0;display:block;padding-block:clamp(20px,5vw,56px)}
 .hero.start .wrap{display:block;max-width:760px}
-.start .kick{font:800 14px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin:0}
+.start .kick{display:flex;align-items:center;gap:10px;font:800 24px Archivo,sans-serif;color:#fff;margin:0 0 14px}.start .kick svg{width:36px;height:36px}
 .start h1{font:800 clamp(30px,5vw,48px)/1.05 Archivo,sans-serif;margin:6px 0 10px;color:#fff}
 .start .sub{font-size:clamp(16px,2vw,19px);line-height:1.45;color:#ffe9ea;margin:0}
 .steps3{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
@@ -231,7 +231,7 @@ body.inenv>header,body.inenv>#protobar,body.inenv>footer{display:none}
 .gp:hover,.gp:focus-visible{border-color:var(--red)}
 .gp b{font:800 16px/1.15 Archivo,sans-serif}.gp small{grid-column:1;color:var(--soft);font-size:13px;line-height:1.2}
 .gp span{grid-row:1/3;grid-column:2;color:var(--red);font-size:24px;font-weight:700}
-body.onhome>header .row2{display:none}
+body.onhome>header{display:none}
 .stepl{font:800 13px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin:0 0 4px}
 .themes{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:16px}
 .themes div{border-top:3px solid var(--red);padding-top:10px}
@@ -710,7 +710,7 @@ const V={};
 V.home=()=>{const nl=L==='nl';const grp=[...Object.keys(PH).filter(k=>TH[k]),'docenten'];return `
 <section class="hero start band"><div class="wrap">
  <div class="intro">
-  <p class="kick">Bandroom</p>
+  <p class="kick"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#fff"/><path d="M8 24h14l8-8v16l-8-6H8z" fill="#efb320"/><circle cx="12" cy="24" r="3" fill="#b3172b"/><path d="M20 12h4v6h-4z" fill="#b3172b"/></svg>Bandroom</p>
   <h1>${nl?'De leeromgeving voor blazers':'The learning environment for wind players'}</h1>
   <p class="sub">${nl?'Klankvoorbeelden, meespelen, theorie en een AI-assistent, gebouwd op actuele kennis van akoestiek, motorisch leren en media. Gratis, voor hout en koper in harmonie, fanfare en brassband.':'Sound models, play-alongs, theory and an AI assistant, built on current knowledge of acoustics, motor learning and media. Free, for woodwind and brass in wind, fanfare and brass bands.'}</p>
  </div>
