@@ -405,6 +405,7 @@ footer a:hover{color:#fff}
 .sweep{animation:sw 6s linear infinite}
 @keyframes sw{from{transform:translateX(0)}to{transform:translateX(-300px)}}
 .hero.start .khead{margin-bottom:28px}.hero.start .lchips{margin-top:24px}.hero.start .steps3{margin-top:40px}.start .gpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.start .gp{min-height:48px;justify-content:space-between;gap:4px;padding:6px 10px 6px 14px}.start .gp b{white-space:nowrap;font-size:clamp(13px,3.6vw,15px)}
+.lflag{width:56px;height:40px;padding:4px;border-radius:10px;border:2px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center}.lflag svg{width:100%;height:100%;border-radius:4px;display:block}.lflag.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
 </style>
 </head>
 <body>
@@ -457,6 +458,8 @@ nav:{home:'Home',basisschool:'Primary school',middelbaar:'Secondary school',stud
 toastPlay:'On the real site this starts the video on YouTube.',toastLesson:'On the real site this opens the lesson: video, explanation and a short self-check.',
 soon:'Coming soon',all:'All',min:'min'}
 };
+const FLAG={nl:'<svg viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="6" fill="#21468b"/><rect width="9" height="4" fill="#fff"/><rect width="9" height="2" fill="#ae1c28"/></svg>',
+en:'<svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fu"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#fu)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>'};
 const LANGS=[['nl','NL'],['en','EN'],['de','DE'],['fy','FY'],['fr','FR']];
 let L='nl';
 try{L=localStorage.getItem('br-lang')||'nl'}catch(e){}
@@ -727,7 +730,7 @@ V.home=()=>{const nl=L==='nl';const grp=[...Object.keys(PH).filter(k=>TH[k]),'do
   <div class="khead"><p class="kick"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#b3172b"/><path d="M8 24h14l8-8v16l-8-6H8z" fill="#efb320"/><circle cx="12" cy="24" r="3" fill="#fff"/><path d="M20 12h4v6h-4z" fill="#fff"/></svg>Bandroom</p><a class="about" href="#over">${esc(u().nav.over)}</a></div>
   <h1>${nl?'De leeromgeving voor blazers':'The learning environment for wind players'}</h1>
   <p class="sub">${nl?'Klankvoorbeelden, meespelen, theorie en een AI-assistent.':'Sound models, play-alongs, theory and an AI assistant.'}</p>
-  <div class="lchips">${LANGS.filter(([c])=>UI[c]).map(([c])=>`<button class="lchip ${c===L?'on':''}" data-l="${c}">${{nl:'Nederlands',en:'English'}[c]}</button>`).join('')}</div>
+  <div class="lchips">${LANGS.filter(([c])=>UI[c]).map(([c])=>`<button class="lflag ${c===L?'on':''}" data-l="${c}" aria-label="${{nl:'Nederlands',en:'English'}[c]}" aria-pressed="${c===L}" title="${{nl:'Nederlands',en:'English'}[c]}">${FLAG[c]}</button>`).join('')}</div>
  </div>
  <ol class="steps3">
   <li class="gli"><div><div class="gpick">${grp.map(k=>`<a class="gp" href="#${k}"><b>${esc(u().nav[k])}</b><span aria-hidden="true">›</span></a>`).join('')}</div></div></li>
