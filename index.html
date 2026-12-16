@@ -1104,7 +1104,7 @@ function route(){
  const inner=V[h]();
  $('#main').innerHTML=ph?envWrap(ph,h,inner):inner;
  if(h==='tutor'&&pendingQ){$('#askq').value=pendingQ;pendingQ=''}
- document.title='Bandroom · '+(ph?t(PH[ph].h)+(h!==ph&&u().nav[h]?' · '+u().nav[h]:''):(u().nav[h]||''));
+ document.title=(!ph&&h==='home')?'Bandroom':'Bandroom · '+(ph?t(PH[ph].h)+(h!==ph&&u().nav[h]?' · '+u().nav[h]:''):(u().nav[h]||''));
 }
 function envWrap(ph,h,inner){const nl=L==='nl',Z=TH[ph],P=PH[ph];
  return `<div class="ph ph-${ph}" style='${Z.v}${Z.big?`;--fs:${psz}px`:''}'>
