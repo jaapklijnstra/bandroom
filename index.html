@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bandroom</title>
+<title>Bandroom: de leeromgeving voor blazers</title>
+<meta name="description" content="Gratis leeromgeving voor blazers in harmonie, fanfare en brassband: klankvoorbeelden, meespelen met play-alongs, theorie en een AI-assistent. Leer sneller en speel met meer plezier.">
+<link rel="canonical" href="https://bandroom.eu/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bandroom.eu/">
+<meta property="og:title" content="Bandroom: de leeromgeving voor blazers">
+<meta property="og:description" content="Klankvoorbeelden, meespelen, theorie en een AI-assistent voor blazers in harmonie, fanfare en brassband.">
+<meta property="og:image" content="https://bandroom.eu/icon-512.png">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -1088,7 +1095,7 @@ function route(){
  const inner=V[h]();
  $('#main').innerHTML=ph?envWrap(ph,h,inner):inner;
  if(h==='tutor'&&pendingQ){$('#askq').value=pendingQ;pendingQ=''}
- document.title=(!ph&&h==='home')?'Bandroom':'Bandroom · '+(ph?t(PH[ph].h)+(h!==ph&&u().nav[h]?' · '+u().nav[h]:''):(u().nav[h]||''));
+ document.title=(!ph&&h==='home')?'Bandroom: '+(L==='nl'?'de leeromgeving voor blazers':'the learning environment for wind players'):'Bandroom · '+(ph?t(PH[ph].h)+(h!==ph&&u().nav[h]?' · '+u().nav[h]:''):(u().nav[h]||''));
 }
 function envWrap(ph,h,inner){const nl=L==='nl',Z=TH[ph],P=PH[ph];
  return `<div class="ph ph-${ph}" style='${Z.v}${Z.big?`;--fs:${psz}px`:''}'>
