@@ -1084,8 +1084,12 @@ function chrome(){
  <div><b>${nl?'Bibliotheek':'Library'}</b>${[...LIB,'wetenschap','over'].map(k=>`<a href="#${k}">${esc(u().nav[k])}</a>`).join('')}</div>
  <div><b>${nl?'Taal':'Language'}</b>${LANGS.map(([c,l])=>UI[c]?`<a href="#" data-l="${c}">${l==='NL'?'Nederlands':'English'}</a>`:`<a aria-disabled="true" style="opacity:.5">${{DE:'Deutsch',FY:'Frysk',FR:'Français'}[l]} · ${esc(u().soon)}</a>`).join('')}</div>`;
 }
+function isRoute(k){const m=k.match(/^([a-z]+)-([a-z]+)$/);return k==='home'||!!V[k]||!!(m&&PH[m[1]]&&V[m[2]]&&!PH[m[2]])}
+function cur(){return decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,'')||'home'}
+function go(k){k=k.replace(/^#/,'')||'home';if(cur()===k)rerender();else{history.pushState(null,'',k==='home'?'/':'/'+k+'/');route()}scrollTo(0,0)}
+function linkify(){document.querySelectorAll('a[href^="#"]').forEach(a=>{const k=a.getAttribute('href').slice(1);if(k&&isRoute(k))a.setAttribute('href',k==='home'?'/':'/'+k+'/')})}
 function route(){
- const raw=location.hash.slice(1);let h=raw,ph=null;const m=raw.match(/^([a-z]+)-([a-z]+)$/);
+ const raw=cur();let h=raw,ph=null;const m=raw.match(/^([a-z]+)-([a-z]+)$/);
  if(PH[raw]){ph=raw;if(!inst)h='instrument'}else if(m&&PH[m[1]]&&V[m[2]]&&!PH[m[2]]){ph=m[1];h=m[2]}
  if(!V[h])h='home';
  env=ph;document.body.classList.toggle('inenv',!!ph);document.body.classList.toggle('onhome',h==='home'&&!ph);document.querySelector('body>header').classList.remove('open');$('#mbtn').setAttribute('aria-expanded','false');
@@ -1095,6 +1099,7 @@ function route(){
  const inner=V[h]();
  $('#main').innerHTML=ph?envWrap(ph,h,inner):inner;
  if(h==='tutor'&&pendingQ){$('#askq').value=pendingQ;pendingQ=''}
+ linkify();
  document.title=(!ph&&h==='home')?'Bandroom: '+(L==='nl'?'de leeromgeving voor blazers':'the learning environment for wind players'):'Bandroom · '+(ph?t(PH[ph].h)+(h!==ph&&u().nav[h]?' · '+u().nav[h]:''):(u().nav[h]||''));
 }
 function envWrap(ph,h,inner){const nl=L==='nl',Z=TH[ph],P=PH[ph];
@@ -1116,15 +1121,16 @@ document.addEventListener('click',e=>{
  const pf=e.target.closest('[data-pf]');if(pf){paF=pf.dataset.pf;rerender(true);return}
  const sb=e.target.closest('[data-star]');if(sb){stars[+sb.dataset.star]=stars[+sb.dataset.star]?0:1;try{localStorage.setItem('br-stars',JSON.stringify(stars))}catch(x){}rerender(true);return}
  const pz=e.target.closest('[data-psz]');if(pz){psz=+pz.dataset.psz;try{localStorage.setItem('br-psz',psz)}catch(x){}rerender(true);return}
- const ib=e.target.closest('[data-ins]');if(ib){inst=ib.dataset.ins;try{localStorage.setItem('br-inst',inst)}catch(x){}const tg='#'+(env||'home');if(location.hash===tg)rerender();else location.hash=tg;scrollTo(0,0);return}
+ const ib=e.target.closest('[data-ins]');if(ib){inst=ib.dataset.ins;try{localStorage.setItem('br-inst',inst)}catch(x){}go(env||'home');return}
  const lb=e.target.closest('[data-lv]');if(lb){lv=lb.dataset.lv;rerender(true);return}
- const ak=e.target.closest('[data-ask]');if(ak){pendingQ=ak.textContent;location.hash=env?env+'-tutor':'tutor';return}
+ const ak=e.target.closest('[data-ask]');if(ak){pendingQ=ak.textContent;go(env?env+'-tutor':'tutor');return}
  if(e.target.closest('[data-scroll]')){document.querySelector('.doors').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});return}
  const jp=e.target.closest('[data-jump]');if(jp){e.preventDefault();document.getElementById(jp.dataset.jump)?.scrollIntoView({block:'start'});return}
  if(e.target.closest('[data-play]')){toast(u().toastPlay);return}
  if(e.target.closest('[data-lesson]')){toast(u().toastLesson);return}
  const s=e.target.closest('[data-sugg]');if(s){$('#askq').value=s.textContent;$('#askq').focus();return}
- const r=e.target.closest('[data-go]');if(r){$('#res').classList.remove('show');$('#q').value='';$('#hits').innerHTML='';if(location.hash==='#'+r.dataset.go)rerender();else location.hash=r.dataset.go;scrollTo(0,0);return}
+ const r=e.target.closest('[data-go]');if(r){$('#res').classList.remove('show');$('#q').value='';$('#hits').innerHTML='';go(r.dataset.go);return}
+ const ia=e.target.closest('a[href^="/"]');if(ia&&!ia.target&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){const k=ia.getAttribute('href').replace(/^\/+|\/+$/g,'')||'home';if(isRoute(k)){e.preventDefault();go(k);return}}
  if(!e.target.closest('.search'))$('#res').classList.remove('show');
 });
 document.addEventListener('submit',e=>{if(e.target.id==='ask'){e.preventDefault();const q=$('#askq').value.trim();if(!q)return;const m=$('#msgs');
@@ -1136,8 +1142,11 @@ $('#q').addEventListener('input',()=>{const q=$('#q').value.trim().toLowerCase()
  const hits=index().filter(x=>x.n.toLowerCase().includes(q)).slice(0,8);
  r.innerHTML=hits.length?hits.map(x=>`<button data-go="${x.k}" >${esc(x.n)}<small>${esc(u().nav[x.k])}</small></button>`).join(''):`<div style="padding:10px 12px">${esc(u().noRes)}</div>`;
  });
-addEventListener('hashchange',()=>{route();scrollTo(0,0)});
-chrome();route();
+function legacy(){const k=location.hash.slice(1);if(k&&isRoute(k)){history.replaceState(null,'',k==='home'?'/':'/'+k+'/');return true}return false}
+addEventListener('hashchange',()=>{if(legacy()){route();scrollTo(0,0)}});
+addEventListener('popstate',()=>route());
+legacy();chrome();route();
+window.brRoutes=()=>({top:Object.keys(V).filter(k=>k!=='home'&&k!=='instrument'&&!PH[k]),phases:Object.keys(PH),lib:LIB});
 }
 </script>
 </body>
